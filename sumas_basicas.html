@@ -33,21 +33,23 @@
         /* --- 工具栏 --- */
         .toolbar {
             max-width: 1100px; width: 90%; margin: 20px auto 0 auto;
-            display: flex; justify-content: center; gap: 15px;
+            display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;
         }
 
         .btn-action {
             padding: 10px 25px; border-radius: 25px; border: 2px solid #1a4a8e;
             background: white; color: #1a4a8e; font-weight: 700; cursor: pointer;
-            transition: 0.3s;
+            transition: 0.3s; font-size: 14px;
         }
+        .btn-action:hover { background: #eff6ff; }
         .btn-action.active { background: #1a4a8e; color: white; }
 
         /* --- 表格区域 --- */
         .main-container {
-            max-width: 1100px; width: 95%; margin: 20px auto 50px auto;
+            max-width: 1100px; width: 95%; margin: 20px auto 30px auto;
             background: white; padding: 25px; border-radius: 15px;
             box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-sizing: border-box;
         }
 
         .row-container {
@@ -93,7 +95,314 @@
             color: #f1c40f; font-size: 18px;
         }
 
-        .footer { background: #1a4a8e; color: white; text-align: center; padding: 20px; font-size: 13px; }
+        /* =========================================================
+           调整后模块 1：10 以内带斜线分合大表 (/\ 树枝分合式)
+           ========================================================= */
+        .section-block {
+            max-width: 1100px; width: 95%; margin: 0 auto 30px auto;
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            box-sizing: border-box;
+            border-top: 5px solid #1a4a8e;
+        }
+
+        .section-block.practice-block {
+            border-top-color: #f1c40f;
+            margin-bottom: 50px;
+        }
+
+        .block-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px;
+            padding-bottom: 14px; margin-bottom: 18px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        .block-title h2 {
+            margin: 0; color: #1a4a8e; font-size: 22px;
+        }
+        .block-title p {
+            margin: 4px 0 0 0; color: #64748b; font-size: 14px;
+        }
+
+        .block-controls {
+            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+        }
+
+        .btn-mini {
+            padding: 8px 18px; border-radius: 20px; border: 2px solid #1a4a8e;
+            background: white; color: #1a4a8e; font-weight: 700; font-size: 13px;
+            cursor: pointer; transition: 0.2s;
+        }
+        .btn-mini:hover { background: #eff6ff; }
+        .btn-mini.active { background: #1a4a8e; color: white; }
+        .btn-mini.btn-gold {
+            background: #f1c40f; border-color: #eab308; color: #1a4a8e;
+        }
+        .btn-mini.btn-gold:hover { background: #eab308; }
+        .btn-mini.btn-green {
+            background: #16a34a; border-color: #16a34a; color: white;
+        }
+        .btn-mini.btn-green:hover { background: #15803d; }
+
+        .vtable-scroll {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 2px solid #cbd5e1;
+        }
+
+        .vdecomp-table {
+            width: 100%;
+            min-width: 820px;
+            border-collapse: collapse;
+            text-align: center;
+            table-layout: fixed;
+            font-family: 'Segoe UI', 'PingFang SC', monospace;
+        }
+
+        .vdecomp-table th {
+            background: #1a4a8e;
+            color: #f1c40f;
+            font-size: 24px;
+            font-weight: 900;
+            padding: 12px 4px;
+            border-left: 1px solid #1e40af;
+            border-right: 1px solid #1e40af;
+        }
+
+        .vdecomp-table th.col-ten-head {
+            background: #f1c40f;
+            color: #1a4a8e;
+            border-color: #eab308;
+        }
+        .vdecomp-table th.col-ten-head span {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        /* 斜线行 (八字形分合线) */
+        .vdecomp-table tr.slash-row td {
+            padding: 0;
+            background: #f8fafc;
+            border-left: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 2px solid #cbd5e1;
+            height: 32px;
+        }
+        .vdecomp-table tr.slash-row td.col-ten-slash {
+            background: #fefce8;
+            border-bottom-color: #f59e0b;
+        }
+
+        /* 分合数字单元格 */
+        .vdecomp-table td.bond-cell {
+            padding: 4px 5px;
+            border-left: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #e2e8f0;
+            background: #ffffff;
+            vertical-align: middle;
+        }
+        .vdecomp-table td.bond-cell.col-ten-cell {
+            background: #fffbeb;
+        }
+        .vdecomp-table td.cell-empty {
+            background: #f8fafc;
+            border-left: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        /* 左右分合数字条：左数字在左斜线下方，右数字在右斜线下方 */
+        .bond-pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            border-radius: 8px;
+            padding: 4px 0;
+            cursor: pointer;
+            transition: all 0.15s;
+            position: relative;
+            border: 1.5px solid transparent;
+        }
+        .bond-pair:hover {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            transform: scale(1.04);
+            z-index: 5;
+        }
+        .bond-pair.is-ten-friend {
+            background: #fef3c7;
+            border-color: #f59e0b;
+        }
+        .bond-pair.is-ten-friend:hover {
+            background: #fde68a;
+        }
+
+        .bond-left {
+            font-size: 17px;
+            font-weight: 900;
+            color: #1d4ed8;
+            border-right: 1px dashed #cbd5e1;
+            line-height: 1.3;
+        }
+        .bond-right {
+            font-size: 17px;
+            font-weight: 900;
+            color: #c2410c;
+            line-height: 1.3;
+            position: relative;
+        }
+
+        /* 遮挡模式：遮住右侧凑数，方便提问“几和几合成顶部数字” */
+        .bond-pair.vp-hidden .bond-right {
+            color: transparent;
+        }
+        .bond-pair.vp-hidden .bond-right::after {
+            content: "?";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: #1a4a8e;
+            color: #f1c40f;
+            width: 24px;
+            height: 22px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* =========================================================
+           模块 2：配套竖着填数字的练习（保持原样）
+           ========================================================= */
+        .mode-select {
+            padding: 7px 14px;
+            border-radius: 20px;
+            border: 2px solid #1a4a8e;
+            color: #1a4a8e;
+            font-weight: 700;
+            font-size: 13px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .vfill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .vfill-card {
+            background: #f8fafc;
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            transition: 0.2s;
+        }
+        .vfill-card.card-solved {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .vfill-top-num {
+            width: 54px;
+            height: 44px;
+            border-radius: 12px;
+            background: #1a4a8e;
+            color: #f1c40f;
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 4px solid #f1c40f;
+            box-shadow: 0 3px 8px rgba(26, 74, 142, 0.15);
+        }
+        .vfill-top-num.is-ten {
+            background: #f1c40f;
+            color: #1a4a8e;
+            border-bottom-color: #1a4a8e;
+        }
+
+        .vfill-cols {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .vfill-stack {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            background: white;
+            padding: 8px 7px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+        }
+
+        .vfill-plus {
+            font-size: 13px;
+            font-weight: 900;
+            color: #e11d48;
+            line-height: 0.9;
+        }
+
+        .vfill-input {
+            width: 38px;
+            height: 36px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 800;
+            color: #1a4a8e;
+            background: #ffffff;
+            padding: 0;
+            transition: 0.15s;
+        }
+        .vfill-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            background: #fffbeb;
+            box-shadow: 0 0 0 3px rgba(241, 196, 15, 0.3);
+        }
+        .vfill-input.is-given {
+            background: #eff6ff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+        }
+        .vfill-input.is-ok {
+            background: #dcfce7;
+            border-color: #22c55e;
+            color: #15803d;
+        }
+        .vfill-input.is-err {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #b91c1c;
+        }
+
+        .vfill-feedback {
+            margin-top: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 15px;
+            min-height: 22px;
+        }
+
+        .footer { background: #1a4a8e; color: white; text-align: center; padding: 20px; font-size: 13px; margin-top: auto; }
 
         @media (max-width: 768px) {
             .eq-box { width: 65px; font-size: 14px; }
@@ -116,6 +425,51 @@
 
     <main class="main-container" id="tableBasica">
         </main>
+
+    <!-- =========================================================
+         调整后部分 1：10 以内带斜线的分合大表 (/\ 树枝分合式)
+         ========================================================= -->
+    <section class="section-block">
+        <div class="block-header">
+            <div class="block-title">
+                <h2>📊 10以内数的分合大表 (Descomposición 2–10)</h2>
+                <p>顺着两条斜线（/ \）往下看，左边的数和右边的数合起来就是顶部数字（第 10 列为凑十核心）</p>
+            </div>
+            <div class="block-controls">
+                <button type="button" class="btn-mini active" id="btnHighlightTen" onclick="toggleHighlightTen()">✨ 突出凑10好朋友</button>
+                <button type="button" class="btn-mini" id="btnMaskVertical" onclick="toggleMaskVertical()">🙈 遮挡抽查</button>
+            </div>
+        </div>
+
+        <div class="vtable-scroll">
+            <table class="vdecomp-table" id="verticalDecompTable"></table>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         部分 2：配套竖着填数字的练习（保留原样）
+         ========================================================= -->
+    <section class="section-block practice-block">
+        <div class="block-header">
+            <div class="block-title">
+                <h2>✍️ 配套竖着填数字练习 (Práctica Vertical: Rellena los números)</h2>
+                <p>顶部是目标总数，下方每竖列填两个加数，使上下两数相加等于顶部数字</p>
+            </div>
+            <div class="block-controls">
+                <select id="vfillMode" class="mode-select" onchange="generateVFillPractice()">
+                    <option value="mix">混合练习 (2~10 竖着拆数)</option>
+                    <option value="ten">凑十法专练 (重点练 10 的拆合)</option>
+                    <option value="adv">进阶练习 (6~10 竖着拆数)</option>
+                </select>
+                <button type="button" class="btn-mini active" onclick="checkVFillAll()">✅ 核对答案</button>
+                <button type="button" class="btn-mini btn-gold" onclick="revealVFillAll()">👁️ 显示答案</button>
+                <button type="button" class="btn-mini btn-green" onclick="generateVFillPractice()">🔄 换一批</button>
+            </div>
+        </div>
+
+        <div class="vfill-grid" id="vfillGrid"></div>
+        <div class="vfill-feedback" id="vfillFeedback"></div>
+    </section>
 
     <footer class="footer">© 2026 EMSI 马德里国际中文学校</footer>
 
@@ -162,6 +516,231 @@
             hideAllBtn.classList.add('active');
             showAllBtn.classList.remove('active');
         };
+
+        /* =========================================================
+           调整脚本 1：渲染带八字形斜线 (/ \) 的 2–10 分合大表
+           ========================================================= */
+        let highlightTen = true;
+        let maskVertical = false;
+
+        function renderVerticalDecompTable() {
+            const table = document.getElementById('verticalDecompTable');
+            const targets = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+            const maxRows = 9; // 数字 10 共有 1/9 到 9/1 共 9 组
+
+            // 1. 表头行：2 ~ 10
+            let theadHtml = '<thead><tr>';
+            targets.forEach(t => {
+                if (t === 10 && highlightTen) {
+                    theadHtml += `<th class="col-ten-head">10<span>凑十核心</span></th>`;
+                } else {
+                    theadHtml += `<th>${t}</th>`;
+                }
+            });
+            theadHtml += '</tr></thead>';
+
+            // 2. 斜线行：每列顶部画出经典的八字形分合斜线 (/ \)
+            let tbodyHtml = '<tbody><tr class="slash-row">';
+            targets.forEach(t => {
+                const isTenCol = (t === 10 && highlightTen);
+                const lineColor = isTenCol ? '#d97706' : '#1a4a8e';
+                tbodyHtml += `
+                    <td class="${isTenCol ? 'col-ten-slash' : ''}">
+                        <svg viewBox="0 0 100 32" preserveAspectRatio="none" style="width:100%; height:30px; display:block;">
+                            <line x1="50" y1="2" x2="25" y2="30" stroke="${lineColor}" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="50" y1="2" x2="75" y2="30" stroke="${lineColor}" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </td>
+                `;
+            });
+            tbodyHtml += '</tr>';
+
+            // 3. 左右分合数字行
+            for (let r = 0; r < maxRows; r++) {
+                tbodyHtml += '<tr>';
+                targets.forEach(t => {
+                    const totalPairs = t - 1;
+                    const isTenCol = (t === 10 && highlightTen);
+                    if (r < totalPairs) {
+                        const leftNum = r + 1;
+                        const rightNum = t - leftNum;
+                        const tenCls = isTenCol ? ' is-ten-friend' : '';
+                        const maskCls = maskVertical ? ' vp-hidden' : '';
+                        tbodyHtml += `
+                            <td class="bond-cell${isTenCol ? ' col-ten-cell' : ''}">
+                                <div class="bond-pair${tenCls}${maskCls}" onclick="this.classList.toggle('vp-hidden')" title="${t} 可以分成 ${leftNum} 和 ${rightNum}">
+                                    <span class="bond-left">${leftNum}</span>
+                                    <span class="bond-right">${rightNum}</span>
+                                </div>
+                            </td>
+                        `;
+                    } else {
+                        tbodyHtml += `<td class="cell-empty"></td>`;
+                    }
+                });
+                tbodyHtml += '</tr>';
+            }
+            tbodyHtml += '</tbody>';
+
+            table.innerHTML = theadHtml + tbodyHtml;
+        }
+
+        function toggleHighlightTen() {
+            highlightTen = !highlightTen;
+            document.getElementById('btnHighlightTen').classList.toggle('active', highlightTen);
+            renderVerticalDecompTable();
+        }
+
+        function toggleMaskVertical() {
+            maskVertical = !maskVertical;
+            const btn = document.getElementById('btnMaskVertical');
+            btn.classList.toggle('active', maskVertical);
+            btn.textContent = maskVertical ? '👁️ 取消遮挡' : '🙈 遮挡抽查';
+            renderVerticalDecompTable();
+        }
+
+        /* =========================================================
+           脚本 2：配套竖着填数字的练习（保持原样）
+           ========================================================= */
+        let vfillData = [];
+
+        function generateVFillPractice() {
+            const mode = document.getElementById('vfillMode').value;
+            const grid = document.getElementById('vfillGrid');
+            document.getElementById('vfillFeedback').textContent = '';
+            vfillData = [];
+
+            let targetPool = [3, 4, 5, 6, 7, 8, 9, 10];
+            if (mode === 'ten') {
+                targetPool = [10, 10, 10, 10, 10, 9, 8, 10];
+            } else if (mode === 'adv') {
+                targetPool = [6, 7, 8, 9, 10, 8, 9, 10];
+            }
+
+            // 生成 8 张竖向填数卡
+            for (let c = 0; c < 8; c++) {
+                const target = targetPool[c % targetPool.length];
+                const allPairs = [];
+                for (let a = 1; a < target; a++) {
+                    allPairs.push([a, target - a]);
+                }
+                const picked = allPairs.sort(() => Math.random() - 0.5).slice(0, Math.min(3, allPairs.length));
+
+                const stacks = picked.map(([a, b]) => {
+                    // 0: 留空下面, 1: 留空上面, 2: 上下都留空（自主拆数）
+                    const pattern = Math.floor(Math.random() * 3);
+                    return {
+                        ansTop: a,
+                        ansBot: b,
+                        hideTop: pattern === 1 || pattern === 2,
+                        hideBot: pattern === 0 || pattern === 2
+                    };
+                });
+
+                vfillData.push({ target, stacks });
+            }
+
+            grid.innerHTML = vfillData.map((card, cIdx) => {
+                const isTen = card.target === 10;
+                const stacksHtml = card.stacks.map((st, sIdx) => {
+                    const topInput = st.hideTop
+                        ? `<input type="text" inputmode="numeric" maxlength="2" class="vfill-input" id="vfi-${cIdx}-${sIdx}-t" placeholder="?" onkeydown="if(event.key==='Enter') checkVFillAll()">`
+                        : `<input type="text" readonly class="vfill-input is-given" value="${st.ansTop}">`;
+                    const botInput = st.hideBot
+                        ? `<input type="text" inputmode="numeric" maxlength="2" class="vfill-input" id="vfi-${cIdx}-${sIdx}-b" placeholder="?" onkeydown="if(event.key==='Enter') checkVFillAll()">`
+                        : `<input type="text" readonly class="vfill-input is-given" value="${st.ansBot}">`;
+
+                    return `
+                        <div class="vfill-stack">
+                            ${topInput}
+                            <span class="vfill-plus">+</span>
+                            ${botInput}
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="vfill-card" id="vf-card-${cIdx}">
+                        <div class="vfill-top-num ${isTen ? 'is-ten' : ''}" title="目标数字：${card.target}">${card.target}</div>
+                        <div class="vfill-cols">${stacksHtml}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkVFillAll() {
+            let solvedCards = 0;
+
+            vfillData.forEach((card, cIdx) => {
+                let cardCorrect = true;
+
+                card.stacks.forEach((st, sIdx) => {
+                    let topVal = st.ansTop;
+                    let botVal = st.ansBot;
+                    const elT = st.hideTop ? document.getElementById(`vfi-${cIdx}-${sIdx}-t`) : null;
+                    const elB = st.hideBot ? document.getElementById(`vfi-${cIdx}-${sIdx}-b`) : null;
+
+                    if (elT) {
+                        elT.classList.remove('is-ok', 'is-err');
+                        topVal = parseInt(elT.value.trim(), 10);
+                    }
+                    if (elB) {
+                        elB.classList.remove('is-ok', 'is-err');
+                        botVal = parseInt(elB.value.trim(), 10);
+                    }
+
+                    const validNumbers = !Number.isNaN(topVal) && !Number.isNaN(botVal) &&
+                                         topVal >= 1 && botVal >= 1 &&
+                                         (topVal + botVal === card.target);
+
+                    if (validNumbers) {
+                        if (elT) elT.classList.add('is-ok');
+                        if (elB) elB.classList.add('is-ok');
+                    } else {
+                        cardCorrect = false;
+                        if (elT) elT.classList.add('is-err');
+                        if (elB) elB.classList.add('is-err');
+                    }
+                });
+
+                const cardEl = document.getElementById(`vf-card-${cIdx}`);
+                cardEl.classList.toggle('card-solved', cardCorrect);
+                if (cardCorrect) solvedCards++;
+            });
+
+            const fb = document.getElementById('vfillFeedback');
+            if (solvedCards === vfillData.length) {
+                fb.style.color = '#15803d';
+                fb.textContent = `🎉 ¡Muy bien! 全部答对：${solvedCards} / ${vfillData.length} 组！`;
+            } else {
+                fb.style.color = '#1a4a8e';
+                fb.textContent = `📊 当前答对 ${solvedCards} / ${vfillData.length} 组（每竖列上下两数相加需等于顶部数字）`;
+            }
+        }
+
+        function revealVFillAll() {
+            vfillData.forEach((card, cIdx) => {
+                card.stacks.forEach((st, sIdx) => {
+                    if (st.hideTop) {
+                        const elT = document.getElementById(`vfi-${cIdx}-${sIdx}-t`);
+                        elT.value = st.ansTop;
+                        elT.classList.remove('is-err');
+                        elT.classList.add('is-ok');
+                    }
+                    if (st.hideBot) {
+                        const elB = document.getElementById(`vfi-${cIdx}-${sIdx}-b`);
+                        elB.value = st.ansBot;
+                        elB.classList.remove('is-err');
+                        elB.classList.add('is-ok');
+                    }
+                });
+                document.getElementById(`vf-card-${cIdx}`).classList.add('card-solved');
+            });
+        }
+
+        // 初始化两个板块
+        renderVerticalDecompTable();
+        generateVFillPractice();
     </script>
 </body>
 </html>
