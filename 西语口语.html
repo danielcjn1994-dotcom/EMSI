@@ -329,7 +329,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 920px;
+      max-width: 980px;
       background: #1e293b;
       color: #fff;
       padding: 14px 20px;
@@ -627,6 +627,9 @@
       <div class="site-title">🎒 西班牙学校日常口语 300 句</div>
       <div class="header-actions">
         <button class="btn btn-primary" onclick="openAddModal()">➕ 添加新句子 / 新模块</button>
+        <button class="btn btn-outline" onclick="exportCustomData()">💾 备份新增数据</button>
+        <button class="btn btn-outline" onclick="triggerImportCustomData()">📂 导入备份</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="handleImportCustomData(event)" />
       </div>
     </div>
   </header>
@@ -638,7 +641,7 @@
     <!-- 搜索与批量选择工具条 -->
     <div class="toolbar">
       <div class="search-box">
-        <input type="text" id="searchInput" placeholder="搜索西语或中文关键词（如：厕所、铅笔、肚子疼...）" oninput="renderSentences()" />
+        <input type="text" id="searchInput" placeholder="搜索西语或中文关键词（如：厕所、铅笔、肚子疼、反击...）" oninput="renderSentences()" />
       </div>
       <div class="toolbar-actions">
         <button class="btn btn-outline" onclick="selectAllCurrent()">☑ 全选本模块</button>
@@ -659,6 +662,7 @@
     <div class="floating-btns">
       <button class="btn btn-primary" onclick="openSpeakPractice()">🙈 练习1：遮住西语说一说</button>
       <button class="btn btn-accent" onclick="openMatchPractice()">🔗 练习2：西汉连线题</button>
+      <button class="btn btn-outline" onclick="exportSelectedImage()">🖼️ 一键保存图片(PNG)</button>
       <button class="btn btn-danger-outline" onclick="clearAllSelected()">清空今日所选</button>
     </div>
   </div>
@@ -747,13 +751,13 @@
   </div>
 
   <script>
-    // 内置 6 大模块完整 300 句数据
+    // 内置 6 大模块完整 300 句数据（已按西班牙小学生真实口语习惯优化）
     const DEFAULT_DATA = [
       {
         id: "mod1",
         name: "1. 课堂求助与指令",
         items: [
-          { es: "¿Puedo ir al baño, por favor?", zh: "请问我可以去洗手间吗？" },
+          { es: "Profe, ¿puedo ir al baño?", zh: "老师，我可以去洗手间吗？" },
           { es: "¿Puedo beber agua?", zh: "我可以喝口水吗？" },
           { es: "¿Puedo tirar esto a la papelera?", zh: "我可以把这个扔进废纸篓吗？" },
           { es: "¿Puedo sacar punta al lápiz?", zh: "我可以去削铅笔吗？" },
@@ -770,21 +774,21 @@
           { es: "No veo bien la pizarra.", zh: "我看不清楚黑板。" },
           { es: "¿Me puedo sentar más delante?", zh: "我可以坐到前面一点吗？" },
           { es: "Profe, ¿qué página es?", zh: "老师，是第几页？" },
-          { es: "¿Qué ejercicio tenemos que hacer?", zh: "我们需要做哪一道练习题？" },
+          { es: "¿Qué ejercicio hay que hacer?", zh: "要做哪一道练习题？" },
           { es: "¿Qué hay que hacer aquí?", zh: "这里需要做什么？" },
           { es: "¿Cómo se dice esto en español?", zh: "这个用西班牙语怎么说？" },
           { es: "¿Cómo se escribe esta palabra?", zh: "这个单词怎么拼写？" },
           { es: "¿Qué significa esta palabra?", zh: "这个单词是什么意思？" },
-          { es: "¿Tenemos que copiar esto en el cuaderno?", zh: "我们需要把这个抄在笔记本上吗？" },
-          { es: "¿Lo hacemos con lápiz o con bolígrafo?", zh: "我们用铅笔做还是用圆珠笔做？" },
+          { es: "¿Hay que copiar esto en el cuaderno?", zh: "需要把这个抄在笔记本上吗？" },
+          { es: "¿Lo hacemos con lápiz o con boli?", zh: "我们用铅笔做还是用圆珠笔做？" },
           { es: "Ya he terminado.", zh: "我已经做完了。" },
           { es: "Ya he terminado, ¿qué hago ahora?", zh: "我已经做完了，我现在做什么？" },
           { es: "Todavía no he terminado.", zh: "我还没有做完。" },
-          { es: "Un momento, por favor, ya casi acabo.", zh: "请等一下，我马上就做完了。" },
+          { es: "¡Espera, profe, que ya casi acabo!", zh: "等一下老师，我马上就做完了！" },
           { es: "Perdón por llegar tarde.", zh: "对不起，我迟到了。" },
           { es: "¿Puedo pasar?", zh: "我可以进来吗？" },
           { es: "¿Puedo levantarme un momento?", zh: "我可以站起来一下吗？" },
-          { es: "¿Puedo ir a buscar mi mochila?", zh: "我可以去拿一下我的书包吗？" },
+          { es: "¿Puedo ir a por mi mochila?", zh: "我可以去拿一下我的书包吗？" },
           { es: "¿Me das otra hoja, por favor?", zh: "请问能再给我一张纸吗？" },
           { es: "Me he equivocado, ¿puedo borrarlo?", zh: "我写错了，我可以擦掉吗？" },
           { es: "¿Hay deberes para hoy?", zh: "今天有家庭作业吗？" },
@@ -813,31 +817,31 @@
           { es: "Se me ha olvidado la mochila en el coche.", zh: "我把书包忘在车里了。" },
           { es: "Se me han olvidado los deberes en casa.", zh: "我把家庭作业忘在家里了。" },
           { es: "Hoy no he traído el libro de lengua.", zh: "今天我没带语文书。" },
-          { es: "Hoy no he traído el cuaderno de matemáticas.", zh: "今天我没带数学笔记本。" },
-          { es: "No encuentro mi goma de borrar.", zh: "我找不到我的橡皮了。" },
+          { es: "Hoy no he traído el cuaderno de mates.", zh: "今天我没带数学笔记本。" },
+          { es: "No encuentro mi goma.", zh: "我找不到我的橡皮了。" },
           { es: "No encuentro mi lápiz por ningún lado.", zh: "我到处都找不到我的铅笔。" },
           { es: "¿Has visto mi regla azul?", zh: "你看见我的蓝色尺子了吗？" },
           { es: "He perdido mi sacapuntas.", zh: "我把卷笔刀弄丢了。" },
-          { es: "¿Me dejas tu goma un momento, por favor?", zh: "请问能借我用一下你的橡皮吗？" },
-          { es: "¿Me dejas un lápiz? Es que el mío no tiene punta.", zh: "能借我一支铅笔吗？因为我的铅笔没尖了。" },
-          { es: "¿Me prestas tu bolígrafo rojo?", zh: "能借我一下你的红圆珠笔吗？" },
-          { es: "¿Me prestas el pegamento de barra?", zh: "能借我一下固体胶棒吗？" },
+          { es: "¿Me dejas tu goma un momento?", zh: "能借我用一下你的橡皮吗？" },
+          { es: "¿Me dejas un lápiz? El mío no tiene punta.", zh: "能借我一支铅笔吗？我的没尖了。" },
+          { es: "¿Me dejas tu boli rojo?", zh: "能借我一下你的红圆珠笔吗？" },
+          { es: "¿Me dejas el pegamento?", zh: "能借我一下胶棒吗？" },
           { es: "¿Me dejas las tijeras para recortar esto?", zh: "能把剪刀借我剪一下这个吗？" },
           { es: "¿Tienes un lápiz de sobra?", zh: "你有多余的铅笔吗？" },
           { es: "¿Tienes una hoja en blanco que me puedas dar?", zh: "你有多余的白纸可以给我一张吗？" },
-          { es: "¿Me dejas tus lápices de colores?", zh: "能借我用一下你的彩色铅笔吗？" },
-          { es: "¿Me prestas el rotulador amarillo para subrayar?", zh: "能借我一下黄色水彩笔画线吗？" },
-          { es: "¿Puedo usar tu corrector, por favor?", zh: "请问我可以用一下你的涂改带吗？" },
+          { es: "¿Me dejas tus pinturas?", zh: "能借我用一下你的彩色铅笔吗？" },
+          { es: "¿Me dejas el subrayador amarillo?", zh: "能借我一下黄色荧光笔吗？" },
+          { es: "¿Me dejas el típex, por favor?", zh: "请问能借我用一下涂改带吗？" },
           { es: "Sí, claro, toma.", zh: "当然可以，拿着。" },
           { es: "Aquí tienes, cógelo.", zh: "给你，拿去用吧。" },
           { es: "Espera un segundo, ahora mismo te lo doy.", zh: "等一秒钟，我马上给你。" },
-          { es: "Muchas gracias, ahora te lo devuelvo.", zh: "非常感谢，我用完马上还你。" },
-          { es: "Toma, ya he terminado de usarlo. Gracias.", zh: "拿着，我已经用完了。谢谢。" },
-          { es: "De nada, no hay de qué.", zh: "不客气，没什么。" },
+          { es: "Gracias, ahora te lo devuelvo.", zh: "谢谢，我用完马上还你。" },
+          { es: "Toma, ya he terminado. ¡Gracias!", zh: "拿着，我已经用完了。谢谢！" },
+          { es: "De nada.", zh: "不客气。" },
           { es: "Se me ha roto la punta del lápiz.", zh: "我的铅笔芯断了。" },
           { es: "Se me ha roto la regla por la mitad.", zh: "我的尺子从中间断掉了。" },
-          { es: "No me funciona este bolígrafo.", zh: "这支圆珠笔写不出水了。" },
-          { es: "Este rotulador está seco, no pinta.", zh: "这支水彩笔干了，画不出颜色。" },
+          { es: "No pinta este boli.", zh: "这支圆珠笔写不出水了。" },
+          { es: "Este rotu está seco, no pinta.", zh: "这支水彩笔干了，画不出颜色。" },
           { es: "Se me ha acabado el pegamento.", zh: "我的胶棒用完了。" },
           { es: "Esto es mío, tiene mi nombre puesto.", zh: "这是我的，上面写着我的名字。" },
           { es: "¿De quién es este estuche que está en el suelo?", zh: "地上的这个文具盒是谁的？" },
@@ -847,7 +851,7 @@
           { es: "Mi mochila pesa muchísimo hoy.", zh: "今天我的书包重极了。" },
           { es: "Se me ha atascado la cremallera del estuche.", zh: "我文具盒的拉链卡住了。" },
           { es: "Se me han caído todos los lápices al suelo.", zh: "我所有的铅笔都掉在地上了。" },
-          { es: "¿Me recoges ese boli que ha rodado debajo de tu mesa?", zh: "能帮我捡一下滚到你桌子底下的那支笔吗？" },
+          { es: "¿Me recoges ese boli que está debajo de tu mesa?", zh: "能帮我捡一下你桌子底下的那支笔吗？" },
           { es: "Necesito una carpeta para guardar estas fichas.", zh: "我需要一个文件夹来装这些练习纸。" },
           { es: "¿Dónde tengo que guardar esta hoja?", zh: "我应该把这张纸收在哪里？" },
           { es: "Mételo dentro de la carpeta azul.", zh: "把它放进蓝色文件夹里。" },
@@ -857,7 +861,7 @@
           { es: "¿Me cambias este lápiz rojo por uno verde?", zh: "你能用一支绿铅笔和我换这支红铅笔吗？" },
           { es: "Cuidado, que se te va a caer el estuche.", zh: "小心，你的文具盒快要掉下去了。" },
           { es: "Guarda el estuche dentro de la mochila.", zh: "把文具盒收进书包里面。" },
-          { es: "¿Llevas la agenda escolar en la mochila?", zh: "你书包里带着家校联系本吗？" },
+          { es: "¿Llevas la agenda en la mochila?", zh: "你书包里带着家校联系本吗？" },
           { es: "Tengo que apuntar los deberes en la agenda.", zh: "我得把家庭作业记在家校联系本上。" }
         ]
       },
@@ -868,8 +872,8 @@
           { es: "¡Hola! ¿Puedo jugar con vosotros?", zh: "嗨！我可以和你们一起玩吗？（对男生或男女混合说）" },
           { es: "¡Hola! ¿Puedo jugar con vosotras?", zh: "嗨！我可以和你们一起玩吗？（只对女生说）" },
           { es: "¿A qué estáis jugando?", zh: "你们正在玩什么呀？" },
-          { es: "¿Me explicáis las reglas del juego?", zh: "你们能给我讲一下这个游戏的规则吗？" },
-          { es: "No sé jugar muy bien a esto, ¿me enseñáis?", zh: "我不太会玩这个，你们能教教我吗？" },
+          { es: "¿Me explicáis las reglas?", zh: "你们能给我讲一下规则吗？" },
+          { es: "No sé jugar muy bien, ¿me enseñáis?", zh: "我不太会玩，你们能教教我吗？" },
           { es: "¿Jugamos al escondite?", zh: "我们玩捉迷藏好吗？" },
           { es: "¿Jugamos al pilla-pilla?", zh: "我们玩抓人游戏好吗？" },
           { es: "¿Queréis saltar a la comba conmigo?", zh: "你们想和我一起跳绳吗？" },
@@ -881,7 +885,7 @@
           { es: "Yo voy primero, ¿vale?", zh: "我第一个来，好吗？" },
           { es: "¡Espera, que aún no estoy lista!", zh: "等等，我还没准备好呢！" },
           { es: "¡Ya estoy lista, empieza!", zh: "我准备好了，开始吧！" },
-          { es: "¡Vale, de acuerdo!", zh: "好，同意！" },
+          { es: "¡Vale, guay!", zh: "好呀，太棒了！" },
           { es: "¡No vale, has hecho trampa!", zh: "不算，你作弊/犯规了！" },
           { es: "¡Eso no es justo!", zh: "这不公平！" },
           { es: "¡Corre, que te pillan!", zh: "快跑，要被抓到了！" },
@@ -894,16 +898,16 @@
           { es: "¿Quieres ser mi pareja?", zh: "你想当我的搭档吗？" },
           { es: "¿Nos ponemos juntas en la fila?", zh: "我们排队时站在一起好吗？" },
           { es: "¿Te sientas conmigo en el banco?", zh: "你和我一起坐在长椅上吗？" },
-          { es: "¿Qué has traído hoy para desayunar?", zh: "你今天带了什么课间点心？" },
-          { es: "Yo he traído un bocadillo de jamón y un zumo.", zh: "我带了一个火腿三明治和一盒果汁。" },
-          { es: "¿Quieres un trozo de mi bocadillo?", zh: "你想吃一块我的三明治吗？" },
+          { es: "¿Qué has traído hoy para el recreo?", zh: "你今天带了什么课间点心？" },
+          { es: "He traído un bocata de jamón y un zumo.", zh: "我带了一个火腿三明治和一盒果汁。" },
+          { es: "¿Quieres un trozo de mi bocata?", zh: "你想吃一块我的三明治吗？" },
           { es: "¿Quieres una galleta? Tengo muchas.", zh: "你要吃一块饼干吗？我带了好多。" },
           { es: "¿Me das un poco de tus patatas?", zh: "能分我一点你的薯片吗？" },
-          { es: "¡Muchas gracias, está muy rico!", zh: "太感谢了，真好吃！" },
+          { es: "¡Gracias, está súper rico!", zh: "谢谢，超好吃！" },
           { es: "¿Vamos a beber agua a la fuente?", zh: "我们一起去饮水台喝水好吗？" },
-          { es: "¿Me acompañas al baño, por favor?", zh: "请问你能陪我一起去洗手间吗？" },
+          { es: "¿Me acompañas al baño?", zh: "你能陪我一起去洗手间吗？" },
           { es: "Mira lo que he traído hoy de casa.", zh: "你看我今天从家里带来了什么。" },
-          { es: "¿Intercambiamos cromos?", zh: "我们交换贴画/卡片好吗？" },
+          { es: "¿Cambiamos cromos?", zh: "我们交换贴画/卡片好吗？" },
           { es: "Este cromo ya lo tengo repe.", zh: "这张卡片我已经有重复的了。" },
           { es: "¿Vamos a hablar debajo de los árboles?", zh: "我们去树底下聊天好吗？" },
           { es: "¿Cuántos años tienes tú?", zh: "你几岁啦？" },
@@ -922,8 +926,8 @@
         name: "4. 身体不适与求助",
         items: [
           { es: "Profe, no me encuentro bien.", zh: "老师，我感觉不舒服。" },
-          { es: "Me siento un poco mareada.", zh: "我觉得有点头晕。" },
-          { es: "Me siento muy débil.", zh: "我觉得很虚弱、没力气。" },
+          { es: "Estoy un poco mareada.", zh: "我觉得有点头晕。" },
+          { es: "Estoy sin fuerzas.", zh: "我觉得浑身没力气。" },
           { es: "Me duele mucho la cabeza.", zh: "我头很疼。" },
           { es: "Me duele la barriga.", zh: "我肚子疼。" },
           { es: "Me duele la tripa.", zh: "我肚子疼。（西班牙儿童最常用口语）" },
@@ -937,7 +941,7 @@
           { es: "Me duele la espalda.", zh: "我背疼。" },
           { es: "Me duele el pecho al respirar.", zh: "我呼吸的时候胸口疼。" },
           { es: "Tengo ganas de vomitar.", zh: "我想吐。" },
-          { es: "Tengo ganas de ir al baño urgente.", zh: "我急着要去洗手间。" },
+          { es: "¡Profe, necesito ir al baño urgente!", zh: "老师，我急着要去洗手间！" },
           { es: "Creo que tengo fiebre.", zh: "我觉得我发烧了。" },
           { es: "Tengo mucha tos.", zh: "我咳嗽得很厉害。" },
           { es: "Tengo la nariz tapada y no puedo respirar bien.", zh: "我鼻子塞住了，呼吸不太顺畅。" },
@@ -981,7 +985,7 @@
           { es: "Tengo mucha sed.", zh: "我好渴。" },
           { es: "¿Qué hora es? ¿Falta mucho para comer?", zh: "几点了？离吃午饭还有很久吗？" },
           { es: "¿Qué hay hoy de comer en el comedor?", zh: "今天食堂午饭吃什么？" },
-          { es: "¿Qué tenemos de primer plato?", zh: "我们第一道菜吃什么？" },
+          { es: "¿Qué hay de primer plato?", zh: "第一道菜吃什么？" },
           { es: "¿Qué hay de segundo plato?", zh: "第二道菜是什么？" },
           { es: "¿Qué hay hoy de postre?", zh: "今天甜点是什么？" },
           { es: "¡Qué bien huele la comida hoy!", zh: "今天饭菜闻起来真香！" },
@@ -1002,7 +1006,7 @@
           { es: "Solo un poquito, por favor.", zh: "只要一点点，谢谢。" },
           { es: "¿Me pones un poco más de arroz, por favor?", zh: "请问能再给我盛一点米饭吗？" },
           { es: "¿Me das un trozo de pan, por favor?", zh: "请问能给我一块面包吗？" },
-          { es: "¿Me echas un poco más de agua en el vaso?", zh: "能再往我杯子里倒点水吗？" },
+          { es: "¿Me echas más agua, por favor?", zh: "请问能再给我倒点水吗？" },
           { es: "¿Me pasas la jarra del agua, por favor?", zh: "请问能把水壶递给我吗？" },
           { es: "¿Me pasas las servilletas?", zh: "能把餐巾纸递给我吗？" },
           { es: "Me falta un tenedor / una cuchara.", zh: "我少一把叉子 / 一把勺子。" },
@@ -1031,29 +1035,36 @@
       },
       {
         id: "mod6",
-        name: "6. 小矛盾与情绪表达",
+        name: "6. 防欺负、反击与情绪",
         items: [
-          { es: "¡Para ya, por favor!", zh: "快停下，拜托！" },
-          { es: "No me gusta eso que estás haciendo.", zh: "我不喜欢你正在做的这件事。" },
-          { es: "¡Déjame en paz!", zh: "别烦我！/ 让我安静一会儿！" },
-          { es: "¡Déjame tranquila, por favor!", zh: "拜托别打扰我！（女孩用）" },
-          { es: "No me toques.", zh: "别碰我。" },
-          { es: "No me empujes.", zh: "别推我。" },
-          { es: "No me grites al oído.", zh: "别对着我的耳朵大喊大叫。" },
-          { es: "No me quites mis cosas.", zh: "别拿走我的东西。" },
-          { es: "Devuélveme mi lápiz ahora mismo.", zh: "马上把我的铅笔还给我。" },
-          { es: "Eso es mío, no es tuyo.", zh: "那是我的，不是你的。" },
-          { es: "Yo estaba aquí primero.", zh: "是我先在这里的。" },
-          { es: "Yo estaba haciendo fila antes que tú.", zh: "我排在你前面。（被人插队时用）" },
+          { es: "¡Para ya!", zh: "够了！快停下！" },
+          { es: "¡Basta ya! ¡No tiene gracia!", zh: "够了！一点都不好笑！" },
+          { es: "¡Déjame en paz!", zh: "离我远点！/ 别烦我！" },
+          { es: "¡Déjame tranquila!", zh: "别打扰我！（女孩用，硬气版）" },
+          { es: "¡No me toques!", zh: "别碰我！" },
+          { es: "¡No me empujes!", zh: "别推我！" },
+          { es: "¡Quita de en medio!", zh: "让开！/ 走开！" },
+          { es: "¡Suéltalo! ¡Es mío!", zh: "松手！这是我的！" },
+          { es: "¡Devuélvemelo ya!", zh: "快还给我！" },
+          { es: "¡Eso es mío, no es tuyo!", zh: "那是我的，不是你的！" },
+          { es: "¡Qué pesado! / ¡Qué pesada!", zh: "你真烦人！（对男用pesado，对女用pesada）" },
+          { es: "¿A ti qué te importa?", zh: "关你什么事？" },
+          { es: "¿Y qué?", zh: "那又怎样？（怼嘲笑/挑刺）" },
+          { es: "¡Cállate!", zh: "闭嘴！" },
+          { es: "¡No me toques las narices!", zh: "别惹我！/ 别烦我！（地道安全版脏话平替）" },
+          { es: "¡Vete a la porra!", zh: "滚一边去！/ 去你的！（安全版反击）" },
+          { es: "¡Eres un payaso! / ¡Qué plasta eres!", zh: "你真是个小丑 / 烦人精！" },
+          { es: "¡Que se lo digo al profe / a la profe!", zh: "你再这样我真告诉老师了！（强硬警告）" },
+          { es: "¡Yo estaba aquí primero!", zh: "是我先在这里的！" },
           { es: "¡No te cueles en la fila!", zh: "别插队！" },
-          { es: "Profe, él me está molestando.", zh: "老师，他一直在打扰/欺负我。" },
+          { es: "Profe, él me está molestando.", zh: "老师，他一直在欺负我。" },
           { es: "Profe, ella me ha empujado en el patio.", zh: "老师，她在操场上推了我。" },
           { es: "Me ha quitado mi estuche y no me lo quiere dar.", zh: "他/她抢走了我的文具盒，而且不肯还给我。" },
           { es: "Se están riendo de mí.", zh: "他们在嘲笑我。" },
-          { es: "Me han dicho una palabrota.", zh: "他们对我说了脏话/难听的话。" },
+          { es: "Me han dicho una palabrota.", zh: "他们骂我了 / 对我说了脏话。" },
           { es: "No me dejan jugar con ellos.", zh: "他们不让我和他们一起玩。" },
-          { es: "No ha sido culpa mía.", zh: "这不是我的错。" },
-          { es: "Yo no he hecho nada malo.", zh: "我什么坏事也没做。" },
+          { es: "¡No ha sido culpa mía!", zh: "这不是我的错！" },
+          { es: "¡Eso no es verdad, yo no lo he roto!", zh: "这不是真的，不是我弄坏的！" },
           { es: "Perdón, ha sido sin querer.", zh: "对不起，我不是故意的。" },
           { es: "Lo siento mucho, ¿te has hecho daño?", zh: "非常抱歉，你弄疼/受伤了吗？" },
           { es: "No te enfades conmigo, por favor.", zh: "请你别生我的气了。" },
@@ -1064,7 +1075,7 @@
           { es: "Estoy enfadado contigo.", zh: "我在生你的气。（男孩用）" },
           { es: "Tengo mucho miedo de la tormenta.", zh: "我很害怕打雷暴风雨。" },
           { es: "Estoy muy nerviosa por el examen.", zh: "我因为考试感到非常紧张。（女孩用）" },
-          { es: "Estoy muy contenta porque he sacado buena nota.", zh: "我很开心，因为我考了好成绩。（女孩用）" },
+          { es: "Estoy súper contenta porque he sacado buena nota.", zh: "我超开心，因为我考了好成绩。（女孩用）" },
           { es: "Me siento sola en el recreo.", zh: "课间休息时我觉得很孤单。（女孩用）" },
           { es: "Quiero estar un rato sola.", zh: "我想自己一个人待一会儿。（女孩用）" },
           { es: "¿Por qué estás llorando?", zh: "你为什么在哭呀？" },
@@ -1072,22 +1083,16 @@
           { es: "No llores, todo va a salir bien.", zh: "别哭了，一切都会好起来的。" },
           { es: "No te preocupes, yo te ayudo.", zh: "别担心，我来帮你。" },
           { es: "¿Quieres ser mi amiga?", zh: "你想当我的好朋友吗？" },
-          { es: "Eres mi mejor amiga en el colegio.", zh: "你是我在学校里最好的朋友。" },
-          { es: "Me cae muy bien nuestra profesora.", zh: "我非常喜欢我们的老师。" },
-          { es: "No me parece bien lo que has hecho.", zh: "我觉得你做的这件事不对。" },
-          { es: "¡Eso no es verdad, yo no lo he roto!", zh: "这不是真的，不是我弄坏的！" },
-          { es: "Quiero hablar con la profesora.", zh: "我想和老师谈谈。" },
-          { es: "Necesito que me escuches un momento.", zh: "需要你听我说一下。" },
-          { es: "No quiero jugar más a este juego.", zh: "我想再玩这个游戏了。" },
-          { es: "Prefiero jugar a otra cosa.", zh: "我更想玩点别的。" },
-          { es: "Vamos a pedir ayuda al profesor de guardia.", zh: "我们去找值班老师帮忙吧。" },
-          { es: "Gracias por defenderme y ayudarme.", zh: "谢谢你维护我和帮助我。" },
-          { es: "¡Qué alegría verte hoy!", zh: "今天见到你真开心！" }
+          { es: "Eres mi mejor amiga en el cole.", zh: "你是我在学校里最好的朋友。" },
+          { es: "Quiero hablar con la profe.", zh: "我想和老师谈谈。" },
+          { es: "No quiero jugar más a este juego.", zh: "我不想再玩这个游戏了。" },
+          { es: "Vamos a pedir ayuda al profe de guardia.", zh: "我们去找值班老师帮忙吧。" }
         ]
       }
     ];
 
-    const STORAGE_KEY_DATA = "survival_es_modules_v1";
+    const STORAGE_KEY_DATA_OLD = "survival_es_modules_v1";
+    const STORAGE_KEY_DATA = "survival_es_modules_v2";
     const STORAGE_KEY_SELECTED = "survival_es_selected_v1";
 
     let modulesData = [];
@@ -1102,21 +1107,44 @@
     let selectedLeftIdx = null;
     let matchedPairs = [];
 
-    // 初始化数据
+    // 初始化数据（支持从 v1 自动迁移自定义数据到 v2，同时应用最新的内置 300 句）
     function init() {
-      const savedData = localStorage.getItem(STORAGE_KEY_DATA);
-      if (savedData) {
+      const savedDataV2 = localStorage.getItem(STORAGE_KEY_DATA);
+      if (savedDataV2) {
         try {
-          modulesData = JSON.parse(savedData);
+          modulesData = JSON.parse(savedDataV2);
         } catch (e) {
           modulesData = JSON.parse(JSON.stringify(DEFAULT_DATA));
         }
       } else {
         modulesData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+        // 检查是否存在旧版 v1 缓存，若有则把自定义模块和自定义句子自动迁移过来
+        const savedDataV1 = localStorage.getItem(STORAGE_KEY_DATA_OLD);
+        if (savedDataV1) {
+          try {
+            const oldModules = JSON.parse(savedDataV1);
+            const defaultModIds = new Set(DEFAULT_DATA.map(m => m.id));
+            oldModules.forEach(oldMod => {
+              if (!defaultModIds.has(oldMod.id)) {
+                modulesData.push(oldMod);
+              } else {
+                const targetMod = modulesData.find(m => m.id === oldMod.id);
+                if (targetMod && Array.isArray(oldMod.items)) {
+                  oldMod.items.forEach(oldItem => {
+                    if (oldItem.custom) {
+                      targetMod.items.unshift(oldItem);
+                    }
+                  });
+                }
+              }
+            });
+          } catch (e) {}
+        }
+        saveData();
       }
 
       // 给每条句子分配唯一 uid
-      modulesData.forEach((mod, mIdx) => {
+      modulesData.forEach((mod) => {
         mod.items.forEach((item, iIdx) => {
           if (!item.uid) {
             item.uid = `${mod.id}_${iIdx}`;
@@ -1346,7 +1374,6 @@
         alert("连线题至少需要勾选 2 个句子哦！");
         return;
       }
-      // 打乱后按每组 5 题分组
       const shuffled = [...list].sort(() => Math.random() - 0.5);
       matchRounds = [];
       for (let i = 0; i < shuffled.length; i += 5) {
@@ -1373,7 +1400,7 @@
       const leftList = roundItems.map((item, idx) => ({ ...item, origIdx: idx }));
       const rightList = [...leftList].sort(() => Math.random() - 0.5);
 
-      leftList.forEach((item, visualIdx) => {
+      leftList.forEach((item) => {
         const card = document.createElement("div");
         card.className = "match-card";
         card.dataset.origIdx = item.origIdx;
@@ -1412,7 +1439,6 @@
       }
 
       if (selectedLeftIdx === rightOrigIdx) {
-        // 匹配成功
         matchedPairs.push(rightOrigIdx);
         const leftCard = document.getElementById(`left_card_${selectedLeftIdx}`);
         leftCard.classList.remove("active");
@@ -1427,7 +1453,6 @@
           }
         }
       } else {
-        // 匹配错误
         rightCardEl.classList.add("wrong");
         setTimeout(() => rightCardEl.classList.remove("wrong"), 350);
       }
@@ -1567,6 +1592,309 @@
 
     function closeModal(id) {
       document.getElementById(id).classList.remove("open");
+    }
+
+    // ================= 一键生成高清 PNG 长图并自动保存 =================
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    // 支持西语按词换行、中文按字换行的混排工具
+    function wrapMixedText(ctx, text, maxWidth) {
+      const tokens = String(text).match(/[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ¡¿.,!?;:'"()-]+|\s+|./g) || [];
+      const lines = [];
+      let currentLine = "";
+
+      for (const token of tokens) {
+        const testLine = currentLine + token;
+        if (ctx.measureText(testLine).width > maxWidth && currentLine.trim() !== "") {
+          lines.push(currentLine.trimEnd());
+          currentLine = token.trimStart();
+        } else {
+          currentLine = testLine;
+        }
+      }
+      if (currentLine.trim() !== "") {
+        lines.push(currentLine.trimEnd());
+      }
+      return lines.length ? lines : [""];
+    }
+
+    function exportSelectedImage() {
+      const list = getSelectedItemsList();
+      if (list.length === 0) {
+        alert("请先勾选今天要导出的句子！");
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+
+      const fontFamily = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+      const esFont = `700 18px ${fontFamily}`;
+      const zhFont = `400 15px ${fontFamily}`;
+      const esLineHeight = 26;
+      const zhLineHeight = 23;
+
+      const width = 760;
+      const outerPad = 24;
+      const sheetPadX = 28;
+      const sheetPadTop = 28;
+      const sheetPadBottom = 24;
+      const headerHeight = 56;
+      const footerHeight = 42;
+      const cardGap = 12;
+
+      const sheetW = width - outerPad * 2;
+      const cardW = sheetW - sheetPadX * 2;
+      const textOffsetX = 16 + 28 + 14; // 左内边距 + 编号框 + 间距
+      const textMaxW = cardW - textOffsetX - 16;
+
+      // 第一步：测量每张卡片实际高度
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const layoutCards = list.map((item, idx) => {
+        ctx.font = esFont;
+        const esLines = wrapMixedText(ctx, item.es, textMaxW);
+        ctx.font = zhFont;
+        const zhLines = wrapMixedText(ctx, item.zh, textMaxW);
+
+        const h = 14 + esLines.length * esLineHeight + 5 + zhLines.length * zhLineHeight + 14;
+        return { num: idx + 1, esLines, zhLines, h };
+      });
+
+      const cardsTotalH = layoutCards.reduce((sum, c) => sum + c.h, 0) + Math.max(0, layoutCards.length - 1) * cardGap;
+      const sheetH = sheetPadTop + headerHeight + cardsTotalH + footerHeight + sheetPadBottom;
+      const totalH = sheetH + outerPad * 2;
+
+      // 第二步：按 2 倍分辨率绘制高清长图
+      const scale = 2;
+      canvas.width = width * scale;
+      canvas.height = totalH * scale;
+      ctx.scale(scale, scale);
+
+      // 外层浅灰底色
+      ctx.fillStyle = "#f1f5f9";
+      ctx.fillRect(0, 0, width, totalH);
+
+      // 白色主卡片底板
+      drawRoundRect(ctx, outerPad, outerPad, sheetW, sheetH, 20);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // 顶部标题与日期
+      const headerY = outerPad + sheetPadTop;
+      ctx.fillStyle = "#0f172a";
+      ctx.font = `700 22px ${fontFamily}`;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText("🎒 今日西语口语练习清单", outerPad + sheetPadX, headerY + 14);
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = `600 14px ${fontFamily}`;
+      ctx.textAlign = "right";
+      ctx.fillText(`${dateStr} · 共 ${list.length} 句`, outerPad + sheetW - sheetPadX, headerY + 14);
+
+      // 顶部分割线
+      ctx.beginPath();
+      ctx.moveTo(outerPad + sheetPadX, headerY + 38);
+      ctx.lineTo(outerPad + sheetW - sheetPadX, headerY + 38);
+      ctx.strokeStyle = "#e2e8f0";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 逐条绘制句子卡片
+      let curY = headerY + headerHeight;
+      const cardX = outerPad + sheetPadX;
+
+      layoutCards.forEach((card) => {
+        drawRoundRect(ctx, cardX, curY, cardW, card.h, 12);
+        ctx.fillStyle = "#f8fafc";
+        ctx.fill();
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // 蓝色序号块
+        const badgeX = cardX + 16;
+        const badgeY = curY + 14;
+        drawRoundRect(ctx, badgeX, badgeY, 28, 28, 8);
+        ctx.fillStyle = "#4f7cff";
+        ctx.fill();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `700 13px ${fontFamily}`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(card.num), badgeX + 14, badgeY + 14);
+
+        // 西语文本
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#0f172a";
+        ctx.font = esFont;
+        let textY = curY + 14;
+        card.esLines.forEach((line) => {
+          ctx.fillText(line, cardX + textOffsetX, textY);
+          textY += esLineHeight;
+        });
+
+        // 中文文本
+        textY += 5;
+        ctx.fillStyle = "#475569";
+        ctx.font = zhFont;
+        card.zhLines.forEach((line) => {
+          ctx.fillText(line, cardX + textOffsetX, textY);
+          textY += zhLineHeight;
+        });
+
+        curY += card.h + cardGap;
+      });
+
+      // 底部提示语
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = `400 13px ${fontFamily}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("每天大声读三遍，遇到场景勇敢说出口！", width / 2, curY - cardGap + 26);
+
+      // 第三步：直接触发 PNG 图片下载
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          alert("生成图片失败，请重试。");
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `今日西语口语_${dateStr}.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, "image/png");
+    }
+    // ================= 导出 / 导入自己上传的自定义数据 =================
+    function exportCustomData() {
+      const defaultModIds = new Set(DEFAULT_DATA.map(m => m.id));
+      const customModules = [];
+      const customSentences = [];
+
+      modulesData.forEach(mod => {
+        if (!defaultModIds.has(mod.id)) {
+          customModules.push(mod);
+        } else {
+          mod.items.forEach(item => {
+            if (item.custom) {
+              customSentences.push({
+                moduleId: mod.id,
+                item: item
+              });
+            }
+          });
+        }
+      });
+
+      if (customModules.length === 0 && customSentences.length === 0) {
+        alert("当前还没有自己添加的句子或模块，无需备份哦！");
+        return;
+      }
+
+      const backupPayload = {
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        customModules,
+        customSentences
+      };
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `西语口语_自定义备份_${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportCustomData() {
+      document.getElementById("importFileInput").click();
+    }
+
+    function handleImportCustomData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data || (!Array.isArray(data.customModules) && !Array.isArray(data.customSentences))) {
+            alert("备份文件格式不正确，请选择之前导出的 .json 备份文件！");
+            return;
+          }
+
+          let addedModCount = 0;
+          let addedSentenceCount = 0;
+
+          if (Array.isArray(data.customModules)) {
+            data.customModules.forEach(cMod => {
+              let existingMod = modulesData.find(m => m.id === cMod.id || m.name === cMod.name);
+              if (!existingMod) {
+                modulesData.push(cMod);
+                addedModCount++;
+                addedSentenceCount += (cMod.items ? cMod.items.length : 0);
+              } else if (Array.isArray(cMod.items)) {
+                cMod.items.forEach(cItem => {
+                  const exists = existingMod.items.some(it => it.uid === cItem.uid || (it.es === cItem.es && it.zh === cItem.zh));
+                  if (!exists) {
+                    existingMod.items.unshift(cItem);
+                    addedSentenceCount++;
+                  }
+                });
+              }
+            });
+          }
+
+          if (Array.isArray(data.customSentences)) {
+            data.customSentences.forEach(entry => {
+              const targetMod = modulesData.find(m => m.id === entry.moduleId) || modulesData[0];
+              const cItem = entry.item;
+              if (targetMod && cItem) {
+                const exists = targetMod.items.some(it => it.uid === cItem.uid || (it.es === cItem.es && it.zh === cItem.zh));
+                if (!exists) {
+                  targetMod.items.unshift(cItem);
+                  addedSentenceCount++;
+                }
+              }
+            });
+          }
+
+          saveData();
+          renderTabs();
+          renderSentences();
+          alert(`导入成功！共恢复 ${addedModCount} 个新模块、${addedSentenceCount} 条自定义句子（已自动跳过重复项）。`);
+        } catch (err) {
+          alert("读取备份文件失败，请确认文件没有损坏。");
+        } finally {
+          event.target.value = "";
+        }
+      };
+      reader.readAsText(file, "utf-8");
     }
 
     // 启动初始化
