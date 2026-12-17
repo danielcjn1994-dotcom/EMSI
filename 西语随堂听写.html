@@ -14,7 +14,7 @@
             --text-main: #1e293b;
         }
 
-        * { box-sizing: border-box; }
+- { box-sizing: border-box; }
         body {
             margin: 0; padding: 0;
             font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
@@ -307,6 +307,7 @@
                             </select>
                         </label>
                         <button class="btn-pill" onclick="downloadTXT()">📥 导出听写稿</button>
+                        <button class="btn-pill" onclick="exportAsImage()">🖼️ 导出为图片</button>
                     </div>
                 </div>
 
@@ -1002,6 +1003,216 @@
             const name = (board.name.trim() || 'EMSI句段听写').replace(/[\\/:*?"<>|]/g, '_');
             a.download = `${name}.txt`;
             a.click();
+        }
+
+        // --- 新增功能：将当天当前板块句段导出为高清图片 ---
+        function exportAsImage() {
+            const board = getActiveBoard();
+            const items = board.items;
+            if (items.length === 0) {
+                alert('当前板块没有可导出的内容！');
+                return;
+            }
+
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+            const boardName = board.name.trim() || 'EMSI句段听写';
+
+            const dpr = 2;
+            const width = 1000;
+            const padX = 40;
+            const cardW = width - padX * 2;
+            const cardPadX = 24;
+            const innerW = cardW - cardPadX * 2;
+            const gap = 16;
+            const headerH = 122;
+            const subBarH = 54;
+            const footerH = 48;
+            const esLineH = 30;
+            const zhLineH = 25;
+            const fontMain = "'Segoe UI', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif";
+
+            const measureCanvas = document.createElement('canvas');
+            const mCtx = measureCanvas.getContext('2d');
+
+            // 支持西语按词折行 + 中文按字折行
+            function wrapMixedText(ctx, text, maxWidth) {
+                if (!text) return [];
+                const paragraphs = text.split(/\r?\n/);
+                const allLines = [];
+
+                paragraphs.forEach(para => {
+                    if (!para) return;
+                    const tokens = para.match(/[a-zA-Z0-9áéíóúüñÁÉÍÓÚÜÑ¿¡.,;:!?'"()\-]+\s*|\s+|./g) || [];
+                    let currentLine = '';
+
+                    tokens.forEach(token => {
+                        const testLine = currentLine + token;
+                        if (ctx.measureText(testLine).width > maxWidth && currentLine !== '') {
+                            allLines.push(currentLine.trimEnd());
+                            currentLine = token.trimStart();
+                            // 处理单个超长词
+                            while (ctx.measureText(currentLine).width > maxWidth && currentLine.length > 1) {
+                                let cut = currentLine.length - 1;
+                                while (cut > 1 && ctx.measureText(currentLine.slice(0, cut)).width > maxWidth) {
+                                    cut--;
+                                }
+                                allLines.push(currentLine.slice(0, cut));
+                                currentLine = currentLine.slice(cut);
+                            }
+                        } else {
+                            currentLine = testLine;
+                        }
+                    });
+
+                    if (currentLine.trim()) {
+                        allLines.push(currentLine.trimEnd());
+                    }
+                });
+
+                return allLines;
+            }
+
+            // 预计算每条句段卡片高度
+            const layouts = items.map((item, idx) => {
+                mCtx.font = `600 19px ${fontMain}`;
+                const esLines = wrapMixedText(mCtx, item.es || '', innerW);
+
+                mCtx.font = `15.5px ${fontMain}`;
+                const zhLines = item.zh ? wrapMixedText(mCtx, item.zh, innerW) : [];
+
+                const badgeBlockH = 16 + 24 + 12;
+                const esBlockH = esLines.length * esLineH;
+                const zhBlockH = zhLines.length > 0 ? (8 + zhLines.length * zhLineH) : 0;
+                const height = badgeBlockH + esBlockH + zhBlockH + 18;
+
+                return {
+                    badgeText: `第 ${idx + 1} 句/段`,
+                    esLines,
+                    zhLines,
+                    height
+                };
+            });
+
+            const contentH = layouts.reduce((sum, l, i) => sum + l.height + (i < layouts.length - 1 ? gap : 0), 0);
+            const totalH = headerH + subBarH + contentH + 40 + footerH;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width * dpr;
+            canvas.height = totalH * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            // 背景
+            ctx.fillStyle = '#f5f7fa';
+            ctx.fillRect(0, 0, width, totalH);
+
+            // 顶部 Header
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, headerH);
+            ctx.fillStyle = '#f1c40f';
+            ctx.fillRect(0, headerH - 5, width, 5);
+
+            ctx.fillStyle = '#1a4a8e';
+            ctx.font = `bold 30px ${fontMain}`;
+            ctx.textAlign = 'center';
+            ctx.fillText('EMSI 西语句段随堂听写', width / 2, 48);
+
+            ctx.fillStyle = '#475569';
+            ctx.font = `600 18px ${fontMain}`;
+            ctx.fillText(boardName, width / 2, 82);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = `14px ${fontMain}`;
+            ctx.fillText(`日期：${dateStr}  |  共 ${items.length} 条句段`, width / 2, 106);
+
+            // 小标题栏
+            const subY = headerH + 20;
+            ctx.fillStyle = '#f1c40f';
+            ctx.fillRect(padX, subY, 5, 22);
+            ctx.fillStyle = '#1e293b';
+            ctx.font = `bold 18px ${fontMain}`;
+            ctx.textAlign = 'left';
+            ctx.fillText(`📖 ${boardName} · 听写句段 (${items.length})`, padX + 14, subY + 17);
+
+            function drawRoundRect(x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            // 绘制句段卡片
+            let curY = headerH + subBarH;
+            layouts.forEach(lay => {
+                const x = padX;
+                const y = curY;
+
+                drawRoundRect(x, y, cardW, lay.height, 14);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.stroke();
+
+                // 编号胶囊标签
+                ctx.font = `800 13px ${fontMain}`;
+                const badgeW = ctx.measureText(lay.badgeText).width + 20;
+                drawRoundRect(x + cardPadX, y + 16, badgeW, 24, 8);
+                ctx.fillStyle = '#eef2ff';
+                ctx.fill();
+
+                ctx.fillStyle = '#1a4a8e';
+                ctx.textAlign = 'left';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(lay.badgeText, x + cardPadX + 10, y + 28);
+
+                // 西语句段正文
+                ctx.textBaseline = 'alphabetic';
+                ctx.fillStyle = '#1a4a8e';
+                ctx.font = `600 19px ${fontMain}`;
+                let textY = y + 16 + 24 + 12 + 20;
+                lay.esLines.forEach(line => {
+                    ctx.fillText(line, x + cardPadX, textY);
+                    textY += esLineH;
+                });
+
+                // 中文翻译
+                if (lay.zhLines.length > 0) {
+                    textY += 4;
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = `15.5px ${fontMain}`;
+                    lay.zhLines.forEach(line => {
+                        ctx.fillText(line, x + cardPadX, textY);
+                        textY += zhLineH;
+                    });
+                }
+
+                curY += lay.height + gap;
+            });
+
+            // 底部 Footer
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillStyle = '#1a4a8e';
+            ctx.fillRect(0, totalH - footerH, width, footerH);
+            ctx.fillStyle = '#ffffff';
+            ctx.font = `14px ${fontMain}`;
+            ctx.textAlign = 'center';
+            ctx.fillText('© 2026 EMSI 马德里国际中文学校', width / 2, totalH - 19);
+
+            // 触发下载
+            const link = document.createElement('a');
+            const safeName = boardName.replace(/[\\/:*?"<>|]/g, '_');
+            link.download = `${safeName}_${dateStr}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
         }
 
         function backToMenu() {
