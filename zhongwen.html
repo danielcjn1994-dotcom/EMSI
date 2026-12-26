@@ -26,7 +26,7 @@
             --radius-sm: 10px;
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
@@ -181,7 +181,7 @@
             background: var(--emsi-gold);
         }
 
-        /* 2. 上下册切换 + 搜索 + 仅看已上线 + 统计 */
+        /* 2. 上下册切换 + 搜索 + 统计 */
         .filter-row {
             display: flex;
             flex-wrap: wrap;
@@ -592,7 +592,7 @@
             <!-- 1. 年级切换栏 -->
             <div class="grade-tabs" id="gradeTabs"></div>
 
-            <!-- 2. 上下册 + 跨年级搜索 + 仅看已上线 + 统计 -->
+            <!-- 2. 上下册 + 跨年级搜索 + 统计 -->
             <div class="filter-row">
                 <div class="semester-group" id="semesterGroup">
                     <button type="button" class="sem-btn active" data-sem="上册" onclick="setSemester('上册')">上册</button>
@@ -643,17 +643,26 @@
                         ]
                     },
                     {
-                        unit: "第三单元", tag: "综合性学习：遨游汉字王国",
+                        unit: "第一单元", tag: "识字",
                         lessons: [
-                            { num: "", title: "汉字真有趣", url: "" },
-                            { num: "", title: "我爱你，汉字", url: "" }
+                            { num: "1", title: "天地人", url: "" },
+                            { num: "2", title: "金木水火土", url: "" },
+                            { num: "3", title: "口耳目", url: "" },
+                            { num: "4", title: "日月水火", url: "" },
+                            { num: "5", title: "对韵歌", url: "" }
                         ]
                     },
                     {
-                        unit: "第六单元", tag: "综合性学习：难忘小学生活",
+                        unit: "第二单元", tag: "汉语拼音",
                         lessons: [
-                            { num: "", title: "回忆往事", url: "" },
-                            { num: "", title: "依依惜别", url: "" }
+                            { num: "1", title: "a o e", url: "" },
+                            { num: "2", title: "i u ü y w", url: "" },
+                            { num: "3", title: "b p m f", url: "" },
+                            { num: "4", title: "d t n l", url: "" },
+                            { num: "5", title: "g k h", url: "" },
+                            { num: "6", title: "j q x", url: "" },
+                            { num: "7", title: "z c s", url: "" },
+                            { num: "8", title: "zh ch sh r", url: "" }
                         ]
                     },
                     {
