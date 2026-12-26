@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMSI 小学语文课件目录 | EMSI 马德里国际中文学校</title>
+    <style>
+        /* =========================================================
+           EMSI 马德里国际中文学校 · 统一视觉规范（零外部依赖）
+           ========================================================= */
+        :root {
+            --emsi-blue: #1a4a8e;
+            --emsi-blue-dark: #12366b;
+            --emsi-blue-light: #e8f0fe;
+            --emsi-blue-soft: #f0f5ff;
+            --emsi-gold: #f1c40f;
+            --emsi-gold-soft: #fef9c3;
+            --bg-page: #f5f7fa;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --text-light: #94a3b8;
+            --border: #e2e8f0;
+            --radius-lg: 18px;
+            --radius-md: 14px;
+            --radius-sm: 10px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+        }
+
+        /* =========================================================
+           顶部深蓝渐变横幅
+           ========================================================= */
+        .hero-header {
+            background: linear-gradient(135deg, #1a4a8e 0%, #12366b 100%);
+            color: #ffffff;
+            border-bottom: 5px solid var(--emsi-gold);
+            padding: 22px 24px 26px;
+            box-shadow: 0 4px 16px rgba(18, 54, 107, 0.16);
+        }
+
+        .hero-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 160px 1fr 160px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 18px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            width: fit-content;
+            transition: all 0.2s ease;
+        }
+
+        .btn-home:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateX(-2px);
+        }
+
+        .hero-title-group {
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .hero-title span {
+            color: var(--emsi-gold);
+        }
+
+        .hero-subtitle {
+            margin-top: 6px;
+            font-size: 14.5px;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 500;
+            letter-spacing: 0.4px;
+        }
+
+        /* =========================================================
+           主内容容器与控制面板
+           ========================================================= */
+        .main-wrapper {
+            flex: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 24px auto 44px;
+            padding: 0 18px;
+        }
+
+        .control-panel {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 20px 22px 18px;
+            box-shadow: 0 6px 22px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        /* 1. 年级切换栏 */
+        .grade-tabs {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .grade-tab {
+            position: relative;
+            border: 1.5px solid var(--border);
+            background: #f8fafc;
+            color: #475569;
+            padding: 11px 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .grade-tab:hover {
+            border-color: var(--emsi-blue);
+            color: var(--emsi-blue);
+            background: #ffffff;
+        }
+
+        .grade-tab.active {
+            background: var(--emsi-blue);
+            border-color: var(--emsi-blue);
+            color: #ffffff;
+            box-shadow: 0 6px 14px rgba(26, 74, 142, 0.22);
+        }
+
+        .grade-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 24%;
+            right: 24%;
+            height: 3px;
+            border-radius: 3px;
+            background: var(--emsi-gold);
+        }
+
+        /* 2. 上下册切换 + 搜索 + 仅看已上线 + 统计 */
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 0;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .semester-group {
+            display: inline-flex;
+            background: #eef2f6;
+            padding: 4px;
+            border-radius: 50px;
+            gap: 4px;
+        }
+
+        .sem-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .sem-btn.active {
+            background: #ffffff;
+            color: var(--emsi-blue);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 240px;
+            max-width: 420px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 36px 9px 16px;
+            border-radius: 50px;
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: #ffffff;
+            border-color: var(--emsi-blue);
+            box-shadow: 0 0 0 3px rgba(26, 74, 142, 0.1);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: #e2e8f0;
+            color: #475569;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 12px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-clear.show {
+            display: inline-flex;
+        }
+
+        .filter-right {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .stats-badge {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .stats-badge strong {
+            color: var(--emsi-blue);
+            font-weight: 800;
+        }
+
+        /* 3. 本册单元快捷导航条 */
+        .unit-nav {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding-top: 14px;
+        }
+
+        .unit-nav-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-right: 4px;
+        }
+
+        .unit-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 13px;
+            border-radius: 50px;
+            background: #f1f5f9;
+            color: #334155;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.15s ease;
+        }
+
+        .unit-pill:hover {
+            background: var(--emsi-blue-light);
+            color: var(--emsi-blue);
+        }
+
+        /* =========================================================
+           单元展示区与响应式卡片网格
+           ========================================================= */
+        .unit-section {
+            margin-bottom: 28px;
+            scroll-margin-top: 20px;
+        }
+
+        .unit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 0 4px;
+        }
+
+        .unit-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .unit-bar {
+            width: 5px;
+            height: 22px;
+            border-radius: 4px;
+            background: var(--emsi-blue);
+        }
+
+        .unit-title {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--emsi-blue);
+        }
+
+        .unit-tag {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 20px;
+            background: var(--emsi-gold-soft);
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+
+        .unit-count {
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 3px 11px;
+            border-radius: 20px;
+            background: var(--emsi-blue-light);
+            color: var(--emsi-blue);
+        }
+
+        .lesson-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        /* 卡片统一干净亮白样式 */
+        .lesson-card {
+            display: flex;
+            flex-direction: column;
+            padding: 16px 18px;
+            border-radius: var(--radius-md);
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            color: var(--text-main);
+            text-decoration: none;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--emsi-blue);
+            box-shadow: 0 10px 22px rgba(26, 74, 142, 0.12);
+        }
+
+        .card-context-tag {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--emsi-blue);
+            background: var(--emsi-blue-soft);
+            padding: 2px 8px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 10px;
+        }
+
+        .card-body {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--emsi-blue-soft);
+            color: var(--emsi-blue);
+            font-size: 14px;
+            font-weight: 800;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .lesson-card:hover .num-badge {
+            background: var(--emsi-blue);
+            color: #ffffff;
+        }
+
+        .card-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lesson-title {
+            font-size: 16.5px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .lesson-sub {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-top: 4px;
+        }
+
+        .card-arrow {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--text-light);
+            line-height: 1;
+            flex-shrink: 0;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .lesson-card:hover .card-arrow {
+            color: var(--emsi-blue);
+            transform: translateX(3px);
+        }
+
+        /* 搜索结果提示栏与空状态 */
+        .search-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: var(--emsi-blue-soft);
+            border: 1px solid #bfdbfe;
+            color: var(--emsi-blue);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            margin-bottom: 18px;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            background: var(--bg-card);
+            border: 1.5px dashed #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 56px 20px;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        .empty-state .empty-emoji {
+            font-size: 44px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            font-size: 18px;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
+        }
+
+        /* =========================================================
+           页脚
+           ========================================================= */
+        .site-footer {
+            background: var(--emsi-blue);
+            color: rgba(255, 255, 255, 0.92);
+            text-align: center;
+            padding: 18px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: auto;
+        }
+
+        /* =========================================================
+           响应式断点适配
+           ========================================================= */
+        @media (max-width: 1000px) {
+            .lesson-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 780px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 14px;
+            }
+            .btn-home {
+                margin: 0 auto;
+            }
+            .hero-title {
+                font-size: 23px;
+            }
+            .grade-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .lesson-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .search-box {
+                max-width: 100%;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .lesson-grid {
+                grid-template-columns: 1fr;
+            }
+            .control-panel {
+                padding: 16px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 顶部深蓝渐变横幅 -->
+    <header class="hero-header">
+        <div class="hero-inner">
+            <a href="index.html" class="btn-home">← 返回主页</a>
+            <div class="hero-title-group">
+                <h1 class="hero-title"><span>EMSI</span> 马德里国际中文学校</h1>
+                <p class="hero-subtitle">小学语文课件总目录（一至六年级）</p>
+            </div>
+            <div></div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="main-wrapper">
+        <!-- 控制面板 -->
+        <section class="control-panel">
+            <!-- 1. 年级切换栏 -->
+            <div class="grade-tabs" id="gradeTabs"></div>
+
+            <!-- 2. 上下册 + 跨年级搜索 + 仅看已上线 + 统计 -->
+            <div class="filter-row">
+                <div class="semester-group" id="semesterGroup">
+                    <button type="button" class="sem-btn active" data-sem="上册" onclick="setSemester('上册')">上册</button>
+                    <button type="button" class="sem-btn" data-sem="下册" onclick="setSemester('下册')">下册</button>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" class="search-input" placeholder="跨年级搜索课文、古诗或拼音（如：猫、静夜思、aoe）..." oninput="onSearchChange()">
+                    <button type="button" class="search-clear" id="searchClearBtn" onclick="clearSearch()" title="清空搜索">✕</button>
+                </div>
+
+                <div class="filter-right">
+                    <div class="stats-badge" id="statsBadge"></div>
+                </div>
+            </div>
+
+            <!-- 3. 本册单元快捷导航条 -->
+            <div class="unit-nav" id="unitNav"></div>
+        </section>
+
+        <!-- 单元与课件卡片展示区 -->
+        <section id="contentArea"></section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="site-footer">
+        © 2026 EMSI 马德里国际中文学校
+    </footer>
+
+    <script>
+        /* =========================================================================
+           📌 【老师维护链接指南 · 极简 1 步接入】
+           -------------------------------------------------------------------------
+           1. 在下方 CURRICULUM 清单中找到对应年级、册别和课文。
+           2. 只需在该课的 url: "" 引号内填入您的课件文件名或相对路径即可点击跳转：
+              - 同目录示例：url: "四年级下册第四单元第13课.html"
+              - 子目录示例：url: "grade4/四年级下册第四单元第13课.html"
+           3. url 留空 "" 时，点击卡片不会跳转，也不会弹出任何提示。
+           4. 保存文件并推送到 GitHub Pages 即可立即生效。
+           ========================================================================= */
+        const CURRICULUM = {
+            "一年级": {
+                "上册": [
+                    {
+                        unit: "入学教育",
+                        lessons: [
+                            { num: "", title: "我上学了", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "综合性学习：遨游汉字王国",
+                        lessons: [
+                            { num: "", title: "汉字真有趣", url: "" },
+                            { num: "", title: "我爱你，汉字", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "综合性学习：难忘小学生活",
+                        lessons: [
+                            { num: "", title: "回忆往事", url: "" },
+                            { num: "", title: "依依惜别", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "汉语拼音",
+                        lessons: [
+                            { num: "9", title: "ai ei ui", url: "" },
+                            { num: "10", title: "ao ou iu", url: "" },
+                            { num: "11", title: "ie üe er", url: "" },
+                            { num: "12", title: "an en in un ün", url: "" },
+                            { num: "13", title: "ang eng ing ong", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元", tag: "课文",
+                        lessons: [
+                            { num: "1", title: "秋天", url: "" },
+                            { num: "2", title: "小小的船", url: "" },
+                            { num: "3", title: "江南", url: "" },
+                            { num: "4", title: "四季", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元", tag: "识字",
+                        lessons: [
+                            { num: "6", title: "画", url: "" },
+                            { num: "7", title: "大小多少", url: "" },
+                            { num: "8", title: "小书包", url: "" },
+                            { num: "9", title: "日月明", url: "" },
+                            { num: "10", title: "升国旗", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "课文",
+                        lessons: [
+                            { num: "5", title: "影子", url: "" },
+                            { num: "6", title: "比尾巴", url: "" },
+                            { num: "7", title: "青蛙写诗", url: "" },
+                            { num: "8", title: "雨点儿", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元", tag: "课文",
+                        lessons: [
+                            { num: "9", title: "明天要远足", url: "" },
+                            { num: "10", title: "大还是小", url: "" },
+                            { num: "11", title: "项链", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元", tag: "课文",
+                        lessons: [
+                            { num: "12", title: "雪地里的小画家", url: "" },
+                            { num: "13", title: "乌鸦喝水", url: "" },
+                            { num: "14", title: "小蜗牛", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元", tag: "识字",
+                        lessons: [
+                            { num: "1", title: "春夏秋冬", url: "" },
+                            { num: "2", title: "姓氏歌", url: "" },
+                            { num: "3", title: "小青蛙", url: "" },
+                            { num: "4", title: "猜字谜", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元", tag: "课文",
+                        lessons: [
+                            { num: "1", title: "吃水不忘挖井人", url: "" },
+                            { num: "2", title: "我多想去看看", url: "" },
+                            { num: "3", title: "一个接一个", url: "" },
+                            { num: "4", title: "四个太阳", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "课文",
+                        lessons: [
+                            { num: "5", title: "小公鸡和小鸭子", url: "" },
+                            { num: "6", title: "树和喜鹊", url: "" },
+                            { num: "7", title: "怎么都快乐", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元", tag: "课文",
+                        lessons: [
+                            { num: "8", title: "静夜思", url: "" },
+                            { num: "9", title: "夜色", url: "" },
+                            { num: "10", title: "端午粽", url: "" },
+                            { num: "11", title: "彩虹", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元", tag: "识字",
+                        lessons: [
+                            { num: "5", title: "动物儿歌", url: "" },
+                            { num: "6", title: "古对今", url: "" },
+                            { num: "7", title: "操场上", url: "" },
+                            { num: "8", title: "人之初", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "课文",
+                        lessons: [
+                            { num: "12", title: "古诗二首", sub: "池上 · 小池", url: "" },
+                            { num: "13", title: "荷叶圆圆", url: "" },
+                            { num: "14", title: "要下雨了", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元", tag: "课文",
+                        lessons: [
+                            { num: "15", title: "文具的家", url: "" },
+                            { num: "16", title: "一分钟", url: "" },
+                            { num: "17", title: "动物王国开大会", url: "" },
+                            { num: "18", title: "小猴子下山", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元", tag: "课文",
+                        lessons: [
+                            { num: "19", title: "棉花姑娘", url: "" },
+                            { num: "20", title: "咕咚", url: "" },
+                            { num: "21", title: "小壁虎借尾巴", url: "" }
+                        ]
+                    }
+                ]
+            },
+
+            "二年级": {
+                "上册": [
+                    {
+                        unit: "第一单元", tag: "课文",
+                        lessons: [
+                            { num: "1", title: "小蝌蚪找妈妈", url: "" },
+                            { num: "2", title: "我是什么", url: "" },
+                            { num: "3", title: "植物妈妈有办法", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元", tag: "识字",
+                        lessons: [
+                            { num: "1", title: "场景歌", url: "" },
+                            { num: "2", title: "树之歌", url: "" },
+                            { num: "3", title: "拍手歌", url: "" },
+                            { num: "4", title: "田家四季歌", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "课文",
+                        lessons: [
+                            { num: "4", title: "曹冲称象", url: "" },
+                            { num: "5", title: "玲玲的画", url: "" },
+                            { num: "6", title: "一封信", url: "" },
+                            { num: "7", title: "妈妈睡了", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元", tag: "课文",
+                        lessons: [
+                            { num: "8", title: "古诗二首", sub: "登鹳雀楼 · 望庐山瀑布", url: "" },
+                            { num: "9", title: "黄山奇石", url: "" },
+                            { num: "10", title: "日月潭", url: "" },
+                            { num: "11", title: "葡萄沟", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元", tag: "课文",
+                        lessons: [
+                            { num: "12", title: "坐井观天", url: "" },
+                            { num: "13", title: "寒号鸟", url: "" },
+                            { num: "14", title: "我要的是葫芦", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "课文",
+                        lessons: [
+                            { num: "15", title: "八角楼上", url: "" },
+                            { num: "16", title: "朱德的扁担", url: "" },
+                            { num: "17", title: "难忘的泼水节", url: "" },
+                            { num: "18", title: "刘胡兰", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元", tag: "课文",
+                        lessons: [
+                            { num: "19", title: "古诗二首", sub: "夜宿山寺 · 敕勒歌", url: "" },
+                            { num: "20", title: "雾在哪里", url: "" },
+                            { num: "21", title: "雪孩子", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元", tag: "课文",
+                        lessons: [
+                            { num: "22", title: "狐假虎威", url: "" },
+                            { num: "23", title: "纸船和风筝", url: "" },
+                            { num: "24", title: "风娃娃", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元", tag: "课文",
+                        lessons: [
+                            { num: "1", title: "古诗二首", sub: "村居 · 咏柳", url: "" },
+                            { num: "2", title: "找春天", url: "" },
+                            { num: "3", title: "开满鲜花的小路", url: "" },
+                            { num: "4", title: "邓小平爷爷植树", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元", tag: "课文",
+                        lessons: [
+                            { num: "5", title: "雷锋叔叔，你在哪里", url: "" },
+                            { num: "6", title: "千人糕", url: "" },
+                            { num: "7", title: "一匹出色的马", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "识字",
+                        lessons: [
+                            { num: "1", title: "神州谣", url: "" },
+                            { num: "2", title: "传统节日", url: "" },
+                            { num: "3", title: "“贝”的故事", url: "" },
+                            { num: "4", title: "中国美食", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元", tag: "课文",
+                        lessons: [
+                            { num: "8", title: "彩色的梦", url: "" },
+                            { num: "9", title: "枫树上的喜鹊", url: "" },
+                            { num: "10", title: "沙滩上的童话", url: "" },
+                            { num: "11", title: "我是一只小虫子", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元", tag: "课文",
+                        lessons: [
+                            { num: "12", title: "寓言二则", sub: "亡羊补牢 · 揠苗助长", url: "" },
+                            { num: "13", title: "画杨桃", url: "" },
+                            { num: "14", title: "小马过河", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "课文",
+                        lessons: [
+                            { num: "15", title: "古诗二首", sub: "晓出净慈寺送林子方 · 绝句", url: "" },
+                            { num: "16", title: "雷雨", url: "" },
+                            { num: "17", title: "要是你在野外迷了路", url: "" },
+                            { num: "18", title: "太空生活趣事多", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元", tag: "课文",
+                        lessons: [
+                            { num: "19", title: "大象的耳朵", url: "" },
+                            { num: "20", title: "蜘蛛开店", url: "" },
+                            { num: "21", title: "青蛙卖泥塘", url: "" },
+                            { num: "22", title: "小毛虫", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元", tag: "课文",
+                        lessons: [
+                            { num: "23", title: "祖先的摇篮", url: "" },
+                            { num: "24", title: "当世界年纪还小的时候", url: "" },
+                            { num: "25", title: "羿射九日", url: "" }
+                        ]
+                    }
+                ]
+            },
+
+            "三年级": {
+                "上册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "大青树下的小学", url: "" },
+                            { num: "2", title: "花的学校", url: "" },
+                            { num: "3", title: "不懂就要问", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "4", title: "古诗三首", sub: "山行 · 赠刘景文 · 夜书所见", url: "" },
+                            { num: "5", title: "铺满金色巴掌的水泥道", url: "" },
+                            { num: "6", title: "秋天的雨", url: "" },
+                            { num: "7", title: "听听，秋的声音", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "8", title: "卖火柴的小女孩", url: "" },
+                            { num: "9", title: "那一定会很好", url: "" },
+                            { num: "10", title: "在牛肚子里旅行", url: "" },
+                            { num: "11", title: "一块奶酪", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "12", title: "总也倒不了的老屋", url: "" },
+                            { num: "13", title: "胡萝卜先生的长胡子", url: "" },
+                            { num: "14", title: "小狗学叫", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "15", title: "搭船的鸟", url: "" },
+                            { num: "16", title: "金色的草地", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "17", title: "古诗三首", sub: "望天门山 · 饮湖上初晴后雨 · 望洞庭", url: "" },
+                            { num: "18", title: "富饶的西沙群岛", url: "" },
+                            { num: "19", title: "海滨小城", url: "" },
+                            { num: "20", title: "美丽的小兴安岭", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "21", title: "大自然的声音", url: "" },
+                            { num: "22", title: "读不完的大书", url: "" },
+                            { num: "23", title: "父亲、树林和鸟", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "24", title: "司马光", url: "" },
+                            { num: "25", title: "灰雀", url: "" },
+                            { num: "26", title: "手术台就是阵地", url: "" },
+                            { num: "27", title: "一个粗瓷大碗", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "古诗三首", sub: "绝句 · 惠崇春江晚景 · 三衢道中", url: "" },
+                            { num: "2", title: "燕子", url: "" },
+                            { num: "3", title: "荷花", url: "" },
+                            { num: "4", title: "昆虫备忘录", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "守株待兔", url: "" },
+                            { num: "6", title: "陶罐和铁罐", url: "" },
+                            { num: "7", title: "鹿角和鹿腿", url: "" },
+                            { num: "8", title: "池子与河流", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "9", title: "古诗三首", sub: "元日 · 清明 · 九月九日忆山东兄弟", url: "" },
+                            { num: "10", title: "纸的发明", url: "" },
+                            { num: "11", title: "赵州桥", url: "" },
+                            { num: "12", title: "一幅名扬中外的画", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "13", title: "花钟", url: "" },
+                            { num: "14", title: "蜜蜂", url: "" },
+                            { num: "15", title: "小虾", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "16", title: "宇宙的另一边", url: "" },
+                            { num: "17", title: "我变成了一棵树", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "18", title: "童年的水墨画", url: "" },
+                            { num: "19", title: "剃头大师", url: "" },
+                            { num: "20", title: "肥皂泡", url: "" },
+                            { num: "21", title: "我不能失信", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "22", title: "我们奇妙的世界", url: "" },
+                            { num: "23", title: "海底世界", url: "" },
+                            { num: "24", title: "火烧云", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "25", title: "慢性子裁缝和急性子顾客", url: "" },
+                            { num: "26", title: "方帽子店", url: "" },
+                            { num: "27", title: "漏", url: "" },
+                            { num: "28", title: "枣核", url: "" }
+                        ]
+                    }
+                ]
+            },
+
+            "四年级": {
+                "上册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "观潮", url: "" },
+                            { num: "2", title: "走月亮", url: "" },
+                            { num: "3", title: "现代诗二首", sub: "秋晚的江上 · 花牛歌", url: "" },
+                            { num: "4", title: "繁星", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "一个豆荚里的五粒豆", url: "" },
+                            { num: "6", title: "夜间飞行的秘密", url: "" },
+                            { num: "7", title: "呼风唤雨的世纪", url: "" },
+                            { num: "8", title: "蝴蝶的家", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "9", title: "古诗三首", sub: "暮江吟 · 题西林壁 · 雪梅", url: "" },
+                            { num: "10", title: "爬山虎的脚", url: "" },
+                            { num: "11", title: "蟋蟀的住宅", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "12", title: "盘古开天地", url: "" },
+                            { num: "13", title: "精卫填海", url: "" },
+                            { num: "14", title: "普罗米修斯", url: "" },
+                            { num: "15", title: "女娲补天", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "16", title: "麻雀", url: "" },
+                            { num: "17", title: "爬天都峰", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "18", title: "牛和鹅", url: "" },
+                            { num: "19", title: "一只窝囊的大老虎", url: "" },
+                            { num: "20", title: "陀螺", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "21", title: "古诗三首", sub: "出塞 · 凉州词 · 夏日绝句", url: "" },
+                            { num: "22", title: "为中华之崛起而读书", url: "" },
+                            { num: "23", title: "梅兰芳蓄须", url: "" },
+                            { num: "24", title: "延安，我把你追寻", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "25", title: "王戎不取道旁李", url: "" },
+                            { num: "26", title: "西门豹治邺", url: "" },
+                            { num: "27", title: "故事二则", sub: "扁鹊治病 · 纪昌学射", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "古诗词三首", sub: "四时田园杂兴（其二十五） · 宿新市徐公店 · 清平乐·村居", url: "" },
+                            { num: "2", title: "乡下人家", url: "" },
+                            { num: "3", title: "天窗", url: "" },
+                            { num: "4", title: "三月桃花水", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "琥珀", url: "" },
+                            { num: "6", title: "飞向蓝天的恐龙", url: "" },
+                            { num: "7", title: "纳米技术就在我们身边", url: "" },
+                            { num: "8", title: "千年梦圆在今朝", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "9", title: "短诗三首", sub: "繁星（七一） · 繁星（一三一） · 繁星（一五九）", url: "" },
+                            { num: "10", title: "绿", url: "" },
+                            { num: "11", title: "白桦", url: "" },
+                            { num: "12", title: "在天晴了的时候", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "13", title: "猫", url: "" },
+                            { num: "14", title: "母鸡", url: "" },
+                            { num: "15", title: "白鹅", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "16", title: "海上日出", url: "" },
+                            { num: "17", title: "记金华的双龙洞", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "18", title: "文言文二则", sub: "囊萤夜读 · 铁杵成针", url: "" },
+                            { num: "19", title: "小英雄雨来（节选）", url: "" },
+                            { num: "20", title: "我们家的男子汉", url: "" },
+                            { num: "21", title: "芦花鞋", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "22", title: "古诗三首", sub: "芙蓉楼送辛渐 · 塞下曲 · 墨梅", url: "" },
+                            { num: "23", title: "“诺曼底号”遇难记", url: "" },
+                            { num: "24", title: "黄继光", url: "" },
+                            { num: "25", title: "挑山工", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "26", title: "宝葫芦的秘密（节选）", url: "" },
+                            { num: "27", title: "巨人的花园", url: "" },
+                            { num: "28", title: "海的女儿", url: "" }
+                        ]
+                    }
+                ]
+            },
+
+            "五年级": {
+                "上册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "白鹭", url: "" },
+                            { num: "2", title: "落花生", url: "" },
+                            { num: "3", title: "桂花雨", url: "" },
+                            { num: "4", title: "珍珠鸟", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "搭石", url: "" },
+                            { num: "6", title: "将相和", url: "" },
+                            { num: "7", title: "什么比猎豹的速度更快", url: "" },
+                            { num: "8", title: "冀中的地道战", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "9", title: "猎人海力布", url: "" },
+                            { num: "10", title: "牛郎织女（一）", url: "" },
+                            { num: "11", title: "牛郎织女（二）", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "12", title: "古诗三首", sub: "示儿 · 题临安邸 · 己亥杂诗", url: "" },
+                            { num: "13", title: "少年中国说（节选）", url: "" },
+                            { num: "14", title: "圆明园的毁灭", url: "" },
+                            { num: "15", title: "小岛", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "16", title: "太阳", url: "" },
+                            { num: "17", title: "松鼠", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "18", title: "慈母情深", url: "" },
+                            { num: "19", title: "父爱之舟", url: "" },
+                            { num: "20", title: "“精彩极了”和“糟糕透了”", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "21", title: "古诗词三首", sub: "山居秋暝 · 枫桥夜泊 · 长相思", url: "" },
+                            { num: "22", title: "四季之美", url: "" },
+                            { num: "23", title: "鸟的天堂", url: "" },
+                            { num: "24", title: "月迹", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "25", title: "古人谈读书", url: "" },
+                            { num: "26", title: "忆读书", url: "" },
+                            { num: "27", title: "我的“长生果”", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "古诗三首", sub: "四时田园杂兴（其三十一） · 稚子弄冰 · 村晚", url: "" },
+                            { num: "2", title: "祖父的园子", url: "" },
+                            { num: "3", title: "月是故乡明", url: "" },
+                            { num: "4", title: "梅花魂", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "草船借箭", url: "" },
+                            { num: "6", title: "景阳冈", url: "" },
+                            { num: "7", title: "猴王出世", url: "" },
+                            { num: "8", title: "红楼春趣", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元", tag: "遨游汉字王国",
+                        lessons: [
+                            { num: "专题1", title: "汉字真有趣", url: "" },
+                            { num: "专题2", title: "我爱你，汉字", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "9", title: "古诗三首", sub: "从军行 · 秋夜将晓出篱门迎凉有感 · 闻官军收河南河北", url: "" },
+                            { num: "10", title: "青山处处埋忠骨", url: "" },
+                            { num: "11", title: "军神", url: "" },
+                            { num: "12", title: "清贫", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "13", title: "人物描写一组", sub: "摔跤 · 他像一棵挺脱的树 · 两茎灯草", url: "" },
+                            { num: "14", title: "刷子李", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "15", title: "自相矛盾", url: "" },
+                            { num: "16", title: "田忌赛马", url: "" },
+                            { num: "17", title: "跳水", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "18", title: "威尼斯的小艇", url: "" },
+                            { num: "19", title: "牧场之国", url: "" },
+                            { num: "20", title: "金字塔", sub: "金字塔夕照 · 不可思议的金字塔", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "21", title: "杨氏之子", url: "" },
+                            { num: "22", title: "手指", url: "" },
+                            { num: "23", title: "童年的发现", url: "" }
+                        ]
+                    }
+                ]
+            },
+
+            "六年级": {
+                "上册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "草原", url: "" },
+                            { num: "2", title: "丁香结", url: "" },
+                            { num: "3", title: "古诗词三首", sub: "宿建德江 · 六月二十七日望湖楼醉书 · 西江月·夜行黄沙道中", url: "" },
+                            { num: "4", title: "花之歌", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "七律·长征", url: "" },
+                            { num: "6", title: "狼牙山五壮士", url: "" },
+                            { num: "7", title: "开国大典", url: "" },
+                            { num: "8", title: "灯光", url: "" },
+                            { num: "9", title: "我的战友邱少云", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "10", title: "竹节人", url: "" },
+                            { num: "11", title: "宇宙生命之谜", url: "" },
+                            { num: "12", title: "故宫博物院", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "13", title: "桥", url: "" },
+                            { num: "14", title: "穷人", url: "" },
+                            { num: "15", title: "金色的鱼钩", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "16", title: "夏天里的成长", url: "" },
+                            { num: "17", title: "盼", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元",
+                        lessons: [
+                            { num: "18", title: "古诗三首", sub: "浪淘沙（其一） · 江南春 · 书湖阴先生壁", url: "" },
+                            { num: "19", title: "只有一个地球", url: "" },
+                            { num: "20", title: "青山不老", url: "" },
+                            { num: "21", title: "三黑和土地", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第七单元",
+                        lessons: [
+                            { num: "22", title: "文言文二则", sub: "伯牙鼓琴 · 书戴嵩画牛", url: "" },
+                            { num: "23", title: "月光曲", url: "" },
+                            { num: "24", title: "京剧趣谈", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第八单元",
+                        lessons: [
+                            { num: "25", title: "少年闰土", url: "" },
+                            { num: "26", title: "好的故事", url: "" },
+                            { num: "27", title: "我的伯父鲁迅先生", url: "" },
+                            { num: "28", title: "有的人——纪念鲁迅有感", url: "" }
+                        ]
+                    }
+                ],
+                "下册": [
+                    {
+                        unit: "第一单元",
+                        lessons: [
+                            { num: "1", title: "北京的春节", url: "" },
+                            { num: "2", title: "腊八粥", url: "" },
+                            { num: "3", title: "古诗三首", sub: "寒食 · 迢迢牵牛星 · 十五夜望月", url: "" },
+                            { num: "4", title: "藏戏", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第二单元",
+                        lessons: [
+                            { num: "5", title: "鲁滨逊漂流记（节选）", url: "" },
+                            { num: "6", title: "骑鹅旅行记（节选）", url: "" },
+                            { num: "7", title: "汤姆·索亚历险记（节选）", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第三单元",
+                        lessons: [
+                            { num: "8", title: "匆匆", url: "" },
+                            { num: "9", title: "那个星期天", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第四单元",
+                        lessons: [
+                            { num: "10", title: "古诗三首", sub: "马诗 · 石灰吟 · 竹石", url: "" },
+                            { num: "11", title: "十六年前的回忆", url: "" },
+                            { num: "12", title: "为人民服务", url: "" },
+                            { num: "13", title: "董存瑞舍身炸暗堡", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第五单元",
+                        lessons: [
+                            { num: "14", title: "文言文二则", sub: "学弈 · 两小儿辩日", url: "" },
+                            { num: "15", title: "真理诞生于一百个问号之后", url: "" },
+                            { num: "16", title: "表里的生物", url: "" },
+                            { num: "17", title: "他们那时候多有趣啊", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "第六单元", tag: "难忘小学生活",
+                        lessons: [
+                            { num: "专题1", title: "回忆往事", url: "" },
+                            { num: "专题2", title: "依依惜别", url: "" }
+                        ]
+                    },
+                    {
+                        unit: "古诗词诵读", tag: "古诗词",
+                        lessons: [
+                            { num: "1", title: "采薇（节选）", url: "" },
+                            { num: "2", title: "送元二使安西", url: "" },
+                            { num: "3", title: "春夜喜雨", url: "" },
+                            { num: "4", title: "早春呈水部张十八员外", url: "" },
+                            { num: "5", title: "江上渔者", url: "" },
+                            { num: "6", title: "泊船瓜洲", url: "" },
+                            { num: "7", title: "游园不值", url: "" },
+                            { num: "8", title: "卜算子·送鲍浩然之浙东", url: "" },
+                            { num: "9", title: "浣溪沙", url: "" },
+                            { num: "10", title: "清平乐", url: "" }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        /* =========================================================
+           页面状态与渲染引擎（纯静态只读）
+           ========================================================= */
+        const GRADES = ["一年级", "二年级", "三年级", "四年级", "五年级", "六年级"];
+        let currentGrade = "一年级";
+        let currentSemester = "上册";
+        let searchKeyword = "";
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        // 渲染年级切换按钮
+        function renderGradeTabs() {
+            const container = document.getElementById("gradeTabs");
+            container.innerHTML = GRADES.map(g => `
+                <button type="button" class="grade-tab ${g === currentGrade ? "active" : ""}" onclick="selectGrade('${g}')">
+                    ${g}
+                </button>
+            `).join("");
+        }
+
+        // 渲染单个课件卡片（所有卡片视觉完全一致；有 url 正常跳转，无 url 点击静默不跳转）
+        function createCardHtml(lesson, contextLabel) {
+            const hasUrl = Boolean(lesson.url && lesson.url.trim());
+            const safeUrl = hasUrl ? escapeHtml(lesson.url.trim()) : "";
+            const tagName = hasUrl ? "a" : "div";
+            const hrefAttr = hasUrl ? ` href="${safeUrl}"` : "";
+            const contextHtml = contextLabel ? `<div class="card-context-tag">${escapeHtml(contextLabel)}</div>` : "";
+            const badgeText = lesson.num ? escapeHtml(lesson.num) : "📖";
+            const subHtml = lesson.sub ? `<div class="lesson-sub">${escapeHtml(lesson.sub)}</div>` : "";
+
+            return `
+                <${tagName}${hrefAttr} class="lesson-card">
+                    ${contextHtml}
+                    <div class="card-body">
+                        <span class="num-badge">${badgeText}</span>
+                        <div class="card-text">
+                            <div class="lesson-title">${escapeHtml(lesson.title)}</div>
+                            ${subHtml}
+                        </div>
+                        <span class="card-arrow">›</span>
+                    </div>
+                </${tagName}>
+            `;
+        }
+
+        // 渲染当前视图（正常按册浏览 或 跨年级搜索结果）
+        function renderContent() {
+            const contentArea = document.getElementById("contentArea");
+            const unitNav = document.getElementById("unitNav");
+            const statsBadge = document.getElementById("statsBadge");
+            const q = searchKeyword.trim().toLowerCase();
+
+            // 1. 跨年级实时搜索模式
+            if (q) {
+                unitNav.style.display = "none";
+                const results = [];
+                GRADES.forEach(grade => {
+                    ["上册", "下册"].forEach(sem => {
+                        const units = CURRICULUM[grade][sem] || [];
+                        units.forEach(u => {
+                            u.lessons.forEach(lesson => {
+                                const hay = `${grade}${sem} ${u.unit} ${u.tag || ""} ${lesson.num} ${lesson.title} ${lesson.sub || ""}`.toLowerCase();
+                                const hayNoSpace = hay.replace(/\s+/g, "");
+                                const qNoSpace = q.replace(/\s+/g, "");
+                                if (hay.includes(q) || hayNoSpace.includes(qNoSpace)) {
+                                    results.push({
+                                        lesson,
+                                        context: `${grade}${sem} · ${u.unit}`
+                                    });
+                                }
+                            });
+                        });
+                    });
+                });
+
+                statsBadge.innerHTML = `共找到 <strong>${results.length}</strong> 课`;
+
+                if (results.length === 0) {
+                    contentArea.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-emoji">🔍</div>
+                            <h3>未找到与“${escapeHtml(searchKeyword)}”相关的课文</h3>
+                            <p>请尝试更换其他课文名、古诗名或拼音关键词。</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                contentArea.innerHTML = `
+                    <div class="search-banner">
+                        <span>🔍 跨年级搜索 “${escapeHtml(searchKeyword)}”：共找到 ${results.length} 篇正课</span>
+                        <button type="button" class="unit-pill" style="border:none; cursor:pointer; background:#ffffff; color:#1a4a8e;" onclick="clearSearch()">返回本册目录</button>
+                    </div>
+                    <div class="lesson-grid">
+                        ${results.map(r => createCardHtml(r.lesson, r.context)).join("")}
+                    </div>
+                `;
+                return;
+            }
+
+            // 2. 正常按年级与册别浏览模式
+            const units = CURRICULUM[currentGrade][currentSemester] || [];
+            let totalLessons = 0;
+            units.forEach(u => {
+                totalLessons += u.lessons.length;
+            });
+
+            statsBadge.innerHTML = `共 <strong>${units.length}</strong> 个单元 · <strong>${totalLessons}</strong> 课`;
+
+            // 渲染单元快捷导航条
+            unitNav.style.display = "flex";
+            unitNav.innerHTML = `<span class="unit-nav-label">快速跳转：</span>` + units.map((u, idx) => `
+                <a href="#unit-${idx}" class="unit-pill">${escapeHtml(u.unit)}</a>
+            `).join("");
+
+            // 渲染各单元区块
+            const sectionsHtml = units.map((u, idx) => {
+                const tagHtml = u.tag
+                    ? `<span class="unit-tag">${escapeHtml(u.tag)}</span>`
+                    : "";
+
+                return `
+                    <div class="unit-section" id="unit-${idx}">
+                        <div class="unit-header">
+                            <div class="unit-header-left">
+                                <span class="unit-bar"></span>
+                                <h2 class="unit-title">${escapeHtml(u.unit)}</h2>
+                                ${tagHtml}
+                            </div>
+                            <span class="unit-count">共 ${u.lessons.length} 课</span>
+                        </div>
+                        <div class="lesson-grid">
+                            ${u.lessons.map(l => createCardHtml(l, "")).join("")}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            contentArea.innerHTML = sectionsHtml;
+        }
+
+        /* =========================================================
+           交互控制函数
+           ========================================================= */
+        function selectGrade(grade) {
+            currentGrade = grade;
+            renderGradeTabs();
+            renderContent();
+        }
+
+        function setSemester(sem) {
+            currentSemester = sem;
+            document.querySelectorAll("#semesterGroup .sem-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.sem === sem);
+            });
+            renderContent();
+        }
+
+        function onSearchChange() {
+            searchKeyword = document.getElementById("searchInput").value;
+            document.getElementById("searchClearBtn").classList.toggle("show", searchKeyword.length > 0);
+            renderContent();
+        }
+
+        function clearSearch() {
+            searchKeyword = "";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("searchClearBtn").classList.remove("show");
+            renderContent();
+        }
+
+        // 初始化页面
+        window.onload = function () {
+            renderGradeTabs();
+            renderContent();
+        };
+    </script>
+</body>
+</html>

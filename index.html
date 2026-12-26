@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -330,6 +329,7 @@
                 <span class="arrow">▼</span>
             </div>
             <div id="resSubmenu" class="submenu">
+                <div class="submenu-item" onclick="showCategory('chinese', this)">🀄️中文 / Chino</div>
                 <div class="submenu-item" onclick="showCategory('math', this)">🔢 数学 / Matemáticas</div>
                 <div class="submenu-item" onclick="showCategory('lengua', this)">📚 西班牙语 / Lengua</div>
                 <div class="submenu-item" onclick="showCategory('english', this)">🔤 英语 / Inglés</div>
@@ -451,8 +451,6 @@
         </div>
     </details>
     </details>
-
-    
 
     <details>
         <summary>
@@ -629,6 +627,17 @@
                     <div class="button-grid">
                     <a href="打卡工作.html"class="nav-link"><span>📅</span>El fichaje<br>工作打卡</a>
                     <a href="班级管理.html"class="nav-link"><span>📂</span>El fichaje<br>学生考勤</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="chinese" class="category-content">
+                <div class="content-card">
+                    <div class="category-header">🏮 Chino / 中文教学</div>
+
+                    <div class="subcategory-title" onclick="toggleFold(this)">📖 小学语文课件 / Currículo de Primaria <span class="fold-icon">▼</span></div>
+                    <div class="button-grid expanded">
+                        <a href="zhongwen.html" class="nav-link"><span>📚</span>小学语文课件目录<br>一至六年级上下册</a>
                     </div>
                 </div>
             </div>
@@ -829,7 +838,8 @@
                         <a href="阅读开发.html" target="_blank" class="nav-link">
                             <span>📖</span>Lectura<br>阅读开发
                         </a>
-                       <div id="tools" class="category-content">
+                    </div>
+                </div>
             </div>
              
         </main>
