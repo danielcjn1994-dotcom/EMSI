@@ -1,0 +1,4497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMSI 小学语文 · 阅读与表达核心讲义</title>
+<style>
+  :root {
+    --emsi-blue: #1a4a8e;
+    --emsi-blue-dark: #0f2e5e;
+    --emsi-blue-soft: #eef4fc;
+    --emsi-gold: #f1c40f;
+    --emsi-gold-deep: #d97706;
+    --emsi-gold-soft: #fff9db;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 46, 94, 0.07);
+    --mod-accent: #1a4a8e;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 84px;
+  }
+
+  /* 顶部 EMSI 横幅 */
+  .hero-header {
+    background: linear-gradient(135deg, var(--emsi-blue-dark) 0%, var(--emsi-blue) 65%, #2563eb 100%);
+    color: #fff;
+    padding: 18px 20px 22px;
+    box-shadow: 0 4px 18px rgba(15, 46, 94, 0.22);
+    border-bottom: 4px solid var(--emsi-gold);
+  }
+  .hero-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-left, .hero-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.28);
+    transition: all 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background: rgba(255,255,255,0.28);
+    transform: translateY(-1px);
+  }
+  .btn-home.active-nav {
+    background: #fff;
+    color: var(--emsi-blue-dark);
+    border-color: #fff;
+  }
+  .btn-selected-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--emsi-gold);
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    transition: all 0.2s;
+  }
+  .btn-selected-top:hover {
+    background: #fde047;
+    transform: translateY(-1px);
+  }
+  .btn-selected-top .badge {
+    background: var(--emsi-blue-dark);
+    color: #fff;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  .hero-title-group {
+    text-align: center;
+    flex: 1;
+    min-width: 240px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .hero-title span { color: var(--emsi-gold); }
+  .hero-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+  }
+
+  /* 主容器 */
+  .main-wrapper {
+    max-width: 1280px;
+    width: 100%;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    flex: 1;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* 六大模块卡片导航 */
+  .module-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 1050px) {
+    .module-tabs { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .module-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .module-tab {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(15, 46, 94, 0.04);
+  }
+  .module-tab:hover {
+    border-color: var(--tab-color, var(--emsi-blue));
+    transform: translateY(-2px);
+  }
+  .module-tab.active {
+    background: var(--tab-color, var(--emsi-blue));
+    border-color: var(--tab-color, var(--emsi-blue));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(15, 46, 94, 0.2);
+  }
+  .mod-tab-num {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.78;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mod-tab-title {
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .mod-tab-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .module-tab.active .mod-tab-sub { color: rgba(255,255,255,0.88); }
+
+  /* 工具控制栏 */
+  .control-panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 36px 10px 36px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--emsi-blue);
+    box-shadow: 0 0 0 3px rgba(26, 74, 142, 0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    color: #94a3b8;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: #e2e8f0;
+    color: #475569;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s;
+  }
+  .pill-btn:hover {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .pill-btn.active {
+    background: var(--emsi-blue);
+    color: #fff;
+    border-color: var(--emsi-blue);
+  }
+  .pill-btn.gold {
+    background: var(--emsi-gold);
+    border-color: #eab308;
+    color: #1e293b;
+  }
+  .pill-btn.gold:hover { background: #fde047; }
+  .pill-btn.green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .pill-btn.green:hover { background: #15803d; }
+  .pill-btn.danger {
+    color: var(--red);
+    border-color: #fecaca;
+    background: #fff;
+  }
+  .pill-btn.danger:hover {
+    background: var(--red-soft);
+    border-color: var(--red);
+  }
+
+  /* 快捷知识点跳转条 */
+  .kp-jump-bar {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+  }
+  .kp-jump-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .jump-pill {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .jump-pill:hover {
+    border-color: var(--mod-accent);
+    color: var(--mod-accent);
+    background: #fff;
+  }
+
+  /* 模块导语横幅 */
+  .module-banner {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border-left: 6px solid var(--mod-accent);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .module-banner h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .module-banner p {
+    margin: 0;
+    font-size: 14px;
+    color: #475569;
+  }
+
+  /* 知识点折叠卡片 */
+  details.kp-card {
+    background: #fff;
+    border-radius: 16px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  details.kp-card[open] {
+    border-color: var(--kp-color, var(--mod-accent));
+    box-shadow: 0 8px 24px rgba(15, 46, 94, 0.1);
+  }
+  details.kp-card.selected-kp {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.24);
+  }
+  details.kp-card > summary {
+    list-style: none;
+    padding: 16px 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    background: #fff;
+    transition: background-color 0.18s;
+  }
+  details.kp-card > summary::-webkit-details-marker { display: none; }
+  details.kp-card > summary:hover { background: #f8fafc; }
+  details.kp-card[open] > summary {
+    background: #f8fafc;
+    border-bottom: 1.5px solid #e2e8f0;
+  }
+
+  .kp-sum-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+  }
+  .kp-check-btn {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: transparent;
+    font-size: 15px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .kp-check-btn:hover { border-color: #f59e0b; }
+  .kp-card.selected-kp .kp-check-btn {
+    background: #f59e0b;
+    border-color: #d97706;
+    color: #fff;
+  }
+  .kp-badge {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--kp-color, var(--emsi-blue));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .kp-title-wrap { min-width: 0; }
+  .kp-title {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+  .kp-tagline {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .kp-arrow {
+    font-size: 14px;
+    color: var(--kp-color, var(--emsi-blue));
+    font-weight: 800;
+    transition: transform 0.2s;
+  }
+  details.kp-card[open] .kp-arrow { transform: rotate(90deg); }
+
+  /* 卡片主体内容 */
+  .kp-body {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .kp-grid-4 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 780px) {
+    .kp-grid-4 { grid-template-columns: 1fr; }
+  }
+  .info-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 14px 16px;
+    border-top: 4px solid var(--box-accent, #1a4a8e);
+  }
+  .info-box h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--box-accent, #1a4a8e);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .info-box ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14.5px;
+    color: #334155;
+  }
+  .info-box code {
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+  }
+
+  /* 对比表格 */
+  .kp-table-wrap {
+    overflow-x: auto;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+  }
+  .kp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: #fff;
+  }
+  .kp-table th {
+    background: var(--kp-color, var(--emsi-blue));
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .kp-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #e2e8f0;
+    vertical-align: top;
+    color: #1e293b;
+  }
+  .kp-table tr:nth-child(even) td { background: #f8fafc; }
+  .kp-table td:first-child { font-weight: 800; color: #0f172a; white-space: nowrap; }
+
+  /* 举例、避坑、口诀三大特色栏 */
+  .example-box {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-left: 5px solid #0284c7;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .example-box h4 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: #0369a1;
+  }
+  .example-box p {
+    margin: 6px 0;
+    font-size: 14.5px;
+    color: #1e293b;
+  }
+  .example-box mark {
+    background: #fef08a;
+    color: #0f172a;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  .pitfall-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-left: 5px solid #dc2626;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 14.5px;
+    color: #7f1d1d;
+  }
+  .pitfall-box strong.pit-head {
+    color: #b91c1c;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+  }
+
+  .mnemonic-box {
+    background: var(--emsi-gold-soft);
+    border: 1px solid #fde68a;
+    border-left: 5px solid var(--emsi-gold);
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #78350f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* 课堂提问遮挡模式（blur 口诀和避坑，点一下揭晓） */
+  body.hide-secrets .secret-blur {
+    filter: blur(7px);
+    user-select: none;
+    cursor: pointer;
+    transition: filter 0.2s;
+  }
+  body.hide-secrets .secret-blur.revealed {
+    filter: none;
+  }
+
+  /* 卡片内随堂微测验 */
+  .mini-quiz-box {
+    background: #f8fafc;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .mini-quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  .mini-quiz-head span {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--emsi-blue-dark);
+  }
+  .mini-quiz-q {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .mini-opts {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .mini-opt-btn {
+    text-align: left;
+    padding: 9px 13px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-opt-btn:hover:not(:disabled) {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .mini-opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: #14532d;
+  }
+  .mini-opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: #7f1d1d;
+  }
+  .mini-exp {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    display: none;
+  }
+  .mini-exp.show { display: block; }
+  .mini-exp.ok { background: var(--green-soft); color: #166534; }
+  .mini-exp.bad { background: var(--red-soft); color: #991b1b; }
+
+  /* =========================================================
+     视图 2：今日选讲清单（按模块单独显示 + 图片导出）
+  ========================================================= */
+  .panel-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .panel-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+  .export-config-box {
+    background: #f8fafc;
+    border: 1.5px solid #dbeafe;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  .cfg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cfg-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .cfg-input, .cfg-select {
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 13.5px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  .cfg-input:focus, .cfg-select:focus { border-color: var(--emsi-blue); }
+
+  .sel-mod-block {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    overflow: hidden;
+  }
+  .sel-mod-head {
+    padding: 12px 18px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sel-kp-item {
+    padding: 14px 18px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .sel-kp-item:last-child { border-bottom: none; }
+  .sel-kp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .sel-kp-top h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #0f172a;
+  }
+
+  /* =========================================================
+     视图 3：句型仿写搭积木互动台
+  ========================================================= */
+  .builder-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .builder-stage {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+  .builder-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0;
+  }
+  .b-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--emsi-blue-dark);
+  }
+  .b-input {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #93c5fd;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0f172a;
+    min-width: 150px;
+    outline: none;
+  }
+  .b-input:focus {
+    border-color: var(--emsi-blue);
+    box-shadow: 0 0 0 3px rgba(26, 74, 142, 0.14);
+  }
+  .b-select {
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 2px solid #f59e0b;
+    background: #fffbeb;
+    font-size: 16px;
+    font-weight: 800;
+    color: #92400e;
+    cursor: pointer;
+  }
+  .live-sentence-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+    border: 2px solid var(--emsi-blue);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 12px;
+  }
+  .live-sentence-text {
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--emsi-blue-dark);
+    line-height: 1.55;
+    margin: 6px 0 0;
+  }
+  .saved-sent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .saved-sent-card {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-left: 5px solid var(--emsi-blue);
+    border-radius: 10px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* =========================================================
+     视图 4：随堂互动测验
+  ========================================================= */
+  .quiz-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emsi-blue), #3b82f6);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .quiz-stem-box {
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 18px;
+  }
+  .quiz-tag-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--emsi-blue-soft);
+    color: var(--emsi-blue);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .quiz-q-text {
+    font-size: 20px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.55;
+  }
+  .quiz-opt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .quiz-opt-btn {
+    text-align: left;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.16s;
+    line-height: 1.45;
+  }
+  .quiz-opt-btn:hover:not(:disabled) {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .quiz-opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: #14532d;
+  }
+  .quiz-opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: #7f1d1d;
+  }
+
+  /* 底部悬浮条 */
+  .floating-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    background: rgba(15, 46, 94, 0.96);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(15, 46, 94, 0.35);
+    border: 2px solid var(--emsi-gold);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 90;
+    max-width: 96vw;
+  }
+  .floating-bar.show { display: flex; }
+  .floating-info {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .floating-info span { color: var(--emsi-gold); font-size: 16px; }
+  .fb-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .fb-btn.gold { background: var(--emsi-gold); color: #1e293b; }
+  .fb-btn.white { background: #fff; color: var(--emsi-blue-dark); }
+  .fb-btn.ghost { background: rgba(255,255,255,0.16); color: #fff; }
+
+  /* 弹窗 */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 900px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    padding: 14px 20px;
+    background: var(--emsi-blue-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 17px; }
+  .modal-close {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f8fafc;
+  }
+  .modal-foot {
+    padding: 12px 20px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .preview-img-wrap {
+    text-align: center;
+    background: #e2e8f0;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .preview-img-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    background: #fff;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 44px 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 2px dashed #cbd5e1;
+    color: var(--muted);
+  }
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 300;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .site-footer {
+    text-align: center;
+    padding: 20px 12px 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <a href="index.html" class="btn-home">← 返回主页</a>
+    </div>
+    <div class="hero-title-group">
+      <h1 class="hero-title"><span>EMSI</span> 小学语文 · 阅读与表达核心讲义</h1>
+      <p class="hero-subtitle">六大模块 · 22 个核心知识点 + 专题辨析 · 讲练结合 · 支持今日要点导出高清图片</p>
+    </div>
+    <div class="hero-right">
+      <button type="button" class="btn-selected-top" onclick="openSelectedView()">
+        ⭐ 今日选讲清单 <span class="badge" id="topSelCount">0</span>
+      </button>
+      <button type="button" class="btn-home" id="navBuilderBtn" onclick="openBuilderView()">🧱 仿写搭积木</button>
+      <button type="button" class="btn-home" onclick="openQuizLauncher()">🎮 随堂测验</button>
+    </div>
+  </div>
+</header>
+
+<main class="main-wrapper">
+
+  <!-- =========================================================
+       视图 1：核心讲义浏览与随堂讲解
+  ========================================================= -->
+  <section id="view-browse" class="view-section active">
+    <div class="module-tabs" id="moduleTabs"></div>
+
+    <div class="control-panel">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input"
+                 placeholder="搜索任意知识点、口诀或例子（如：总起句、托物言志、设问、缩句、转述句、打比方）..."
+                 oninput="onSearchInput()">
+          <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+        <div class="controls-group">
+          <button type="button" class="pill-btn" onclick="toggleAllDetails(true)">📂 全部展开</button>
+          <button type="button" class="pill-btn" onclick="toggleAllDetails(false)">📁 全部折叠</button>
+          <button type="button" id="btnHideSecrets" class="pill-btn" onclick="toggleHideSecrets()">🙈 遮挡口诀与避坑</button>
+          <button type="button" class="pill-btn gold" onclick="openQuizLauncher()">🎮 测验本模块</button>
+        </div>
+      </div>
+      <div class="kp-jump-bar" id="kpJumpBar"></div>
+    </div>
+
+    <div id="browseContent"></div>
+  </section>
+
+  <!-- =========================================================
+       视图 2：今日选讲清单（按模块单独显示 + 高清图片导出）
+  ========================================================= -->
+  <section id="view-selected" class="view-section">
+    <div class="panel-card">
+      <div class="panel-header-row">
+        <div>
+          <h2 style="margin:0; font-size:21px; color:var(--emsi-blue-dark);">
+            ⭐ 今日选讲知识点 · 分类复习清单
+          </h2>
+          <span id="selSummaryText" style="font-size:13.5px; color:var(--muted);"></span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="switchView('browse')">← 返回讲义继续勾选</button>
+          <button type="button" class="pill-btn gold" onclick="openQuizLauncher(true)">🎮 测验已选知识点</button>
+          <button type="button" class="pill-btn danger" onclick="clearAllSelected()">🗑️ 清空已选</button>
+        </div>
+      </div>
+
+      <div class="export-config-box">
+        <div class="cfg-field">
+          <label for="imgTitleInput">🏷️ 复习图主标题</label>
+          <input type="text" id="imgTitleInput" class="cfg-input" value="EMSI 小学语文 · 今日阅读与写作重点">
+        </div>
+        <div class="cfg-field">
+          <label for="imgSubInput">📅 副标题 / 班级备注</label>
+          <input type="text" id="imgSubInput" class="cfg-input" placeholder="如：四年级语文课堂笔记 · 请熟记口诀">
+        </div>
+        <div class="cfg-field">
+          <label for="imgDetailSelect">🖼️ 图片内容详略</label>
+          <select id="imgDetailSelect" class="cfg-select">
+            <option value="summary" selected>📋 精华速查图（是什么 + 怎么用 + 避坑 + 口诀）</option>
+            <option value="full">📖 完整讲义长图（含全部举例、表格与答题模板）</option>
+            <option value="mnemonic">⚡ 极简口诀卡（标题 + 一句话要点 + 记忆口诀）</option>
+          </select>
+        </div>
+        <div class="cfg-field">
+          <label for="imgThemeSelect">🎨 配色风格</label>
+          <select id="imgThemeSelect" class="cfg-select">
+            <option value="emsi">EMSI 经典深蓝金</option>
+            <option value="mint">清新护眼松绿</option>
+            <option value="print">极简黑白省墨（打印推荐）</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:14px;">
+        <span style="font-size:13px; color:#64748b;">💡 已选知识点自动按六大模块分类整理，纯离线生成 2× 高清 PNG 长图，直接发家长群或打印。</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="exportSelectedTxt()">📄 导出 TXT 讲义</button>
+          <button type="button" class="pill-btn active" onclick="previewHandoutImage()">👁️ 预览高清图片</button>
+          <button type="button" class="pill-btn green" onclick="downloadHandoutImage()">🖼️ 一键导出高清图片</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="selectedGroupedContent"></div>
+  </section>
+
+  <!-- =========================================================
+       视图 3：句型仿写搭积木互动台
+  ========================================================= -->
+  <section id="view-builder" class="view-section">
+    <div class="panel-card">
+      <div class="panel-header-row">
+        <div>
+          <h2 style="margin:0; font-size:21px; color:var(--emsi-blue-dark);">🧱 句型仿写搭积木（课堂投屏现场练笔）</h2>
+          <span style="font-size:13.5px; color:var(--muted);">选一个句型模具，带着孩子一边填空换词，一边实时生成高分好句</span>
+        </div>
+        <button type="button" class="pill-btn" onclick="switchView('browse')">← 返回讲义</button>
+      </div>
+
+      <div class="builder-tabs" id="builderTabs"></div>
+      <div id="builderWorkspace"></div>
+    </div>
+
+    <div class="panel-card">
+      <div class="panel-header-row" style="margin-bottom:10px;">
+        <h3 style="margin:0; font-size:17px; color:var(--emsi-blue-dark);">✨ 今日课堂仿写成果展示板（<span id="savedSentCount">0</span> 句）</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn green" onclick="exportSentencesAsImage()">🖼️ 导出仿写成果图</button>
+          <button type="button" class="pill-btn danger" onclick="clearSavedSentences()">🗑️ 清空展示板</button>
+        </div>
+      </div>
+      <div id="savedSentList" class="saved-sent-list"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       视图 4：随堂互动测验
+  ========================================================= -->
+  <section id="view-quiz" class="view-section">
+    <div class="quiz-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <button type="button" class="pill-btn" onclick="exitQuiz()">← 退出测验</button>
+        <div style="font-weight:800; color:var(--emsi-blue-dark); font-size:16px;" id="quizHeaderTitle">随堂互动测验</div>
+        <div style="font-weight:800; color:var(--emsi-gold-deep); font-size:16px;" id="quizCounter">1 / 10</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="quizProgress"></div></div>
+      <div id="quizStage"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 底部悬浮已选条 -->
+<div class="floating-bar" id="floatingBar">
+  <div class="floating-info">⭐ 已选 <span id="floatSelCount">0</span> 个知识点（<span id="floatModCount">0</span> 个模块）</div>
+  <button type="button" class="fb-btn gold" onclick="openSelectedView()">📋 按分类查看</button>
+  <button type="button" class="fb-btn white" onclick="previewHandoutImage()">🖼️ 导出图片</button>
+  <button type="button" class="fb-btn white" onclick="openQuizLauncher(true)">🎮 测验已选</button>
+  <button type="button" class="fb-btn ghost" onclick="clearAllSelected()">清空</button>
+</div>
+
+<!-- 弹窗 1：高清图片预览 -->
+<div class="modal-mask" id="imgModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="imgModalTitle">🖼️ 高清复习图预览</h3>
+      <button type="button" class="modal-close" onclick="closeModal('imgModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-img-wrap" id="imgPreviewContainer"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="pill-btn" onclick="closeModal('imgModal')">关闭</button>
+      <button type="button" class="pill-btn green" onclick="downloadCurrentPreviewImg()">💾 下载 PNG 高清图片</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗 2：随堂测验启动器 -->
+<div class="modal-mask" id="quizModal">
+  <div class="modal-box" style="max-width:520px;">
+    <div class="modal-head">
+      <h3>🎮 开启随堂互动测验</h3>
+      <button type="button" class="modal-close" onclick="closeModal('quizModal')">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="cfg-field">
+        <label>📚 选择出题范围</label>
+        <select id="quizSourceSelect" class="cfg-select"></select>
+      </div>
+      <div class="cfg-field">
+        <label>🔢 抽取题量</label>
+        <select id="quizCountSelect" class="cfg-select">
+          <option value="5">5 题（课堂快测）</option>
+          <option value="10" selected>10 题（标准随堂测）</option>
+          <option value="15">15 题（综合强化）</option>
+          <option value="999">该范围全部题目</option>
+        </select>
+      </div>
+      <button type="button" class="pill-btn active" style="justify-content:center; padding:13px; font-size:15px;" onclick="startQuiz()">
+        🚀 立即开始答题闯关
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer">
+  © 2026 EMSI 马德里国际中文学校 · 小学语文阅读与表达核心讲义
+</footer>
+
+<script>
+const APP_DATA = {
+  "modules": [
+    {
+      "id": "mod1",
+      "num": "模块一",
+      "title": "文章与段落结构",
+      "subtitle": "看懂文章的“建筑图纸”",
+      "icon": "🏗️",
+      "color": "#1a4a8e",
+      "intro": "读文章就像参观一栋房子，写文章就像自己盖房子。看懂“总起句、总分结构、写作顺序、过渡句、首尾呼应、详略”，就能一眼看穿作者的“建筑图纸”。",
+      "points": [
+        {
+          "id": "kp1",
+          "num": "知识点 1",
+          "title": "总起句（与中心句、总结句）",
+          "tagline": "站在段首的“招牌句”，一句话定方向",
+          "what": [
+            "总起句是放在一段话（或一篇文章）<strong>最开头</strong>的那句话，像商店门口的<strong>招牌</strong>，用一句话提前告诉读者：“接下来这一段，我要专门讲这件事！”",
+            "<strong>顺带分清两个“亲戚”：</strong>",
+            "• <strong>中心句</strong>：整段话里最重要、概括全段意思的句子，可能出现在开头、中间或结尾。",
+            "• <strong>总起句</strong>：站在<strong>开头</strong>位置的中心句（总起句一定是中心句，但中心句不一定都在开头）。",
+            "• <strong>总结句</strong>：站在<strong>结尾</strong>位置，把前面写的内容收拢起来的句子。"
+          ],
+          "why": [
+            "<strong>给读者指路</strong>：不用读到最后才猜作者想说什么，第一眼就能抓重点。",
+            "<strong>帮作者不跑题</strong>：写作文时先定好总起句，后面每一句都围着它写，段落绝不会散。"
+          ],
+          "how": [
+            "<strong>阅读找法（遮盖测试法）</strong>：用手遮住后面的句子，只看第一句，问自己：“后面的内容是不是全都在解释、证明第一句？”如果是，第一句就是总起句。",
+            "<strong>写作公式</strong>：<code>描写对象 + 最突出的一个特点</code>（如：真热闹、真美、很调皮、本领真大）。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“找出本段的中心句/总起句”“这段话主要写了什么”“第一句在段中起什么作用”。",
+            "<strong>作文实战</strong>：写景、写动物植物、写人物某一个特点的段落开头。"
+          ],
+          "examples": [
+            "<strong>例段：</strong><mark>秋天的果园真热闹啊！</mark> 红彤彤的苹果挂满枝头，像一个个小灯笼；黄澄澄的梨子压弯了树枝；紫莹莹的葡萄一串串垂下来，在阳光下闪闪发光。",
+            "<strong>分析：</strong>第一句点明“热闹”，后面全在写各种果子丰收的样子来证明它，这就是总起句。"
+          ],
+          "pitfall": "不是每段第一句都是总起句！如“星期天早上，我和妈妈去菜市场。我们买了白菜，还买了两条鱼。”第一句只交代了时间地点，没概括全段特点，所以不是总起句。",
+          "mnemonic": "开头一句定方向，盖住后面看端详；全段都来证明它，招牌就是总起句。",
+          "miniQuiz": {
+            "q": "下面哪一段的第一句话是“总起句”？",
+            "opts": [
+              "A. 星期六上午，我去外婆家玩。外婆给我做了红烧肉，还带我摘了草莓。",
+              "B. 我家的小狗可调皮了！它一会儿咬我的鞋带，一会儿追着自己的尾巴转圈，还把拖鞋藏到沙发底下。"
+            ],
+            "ans": 1,
+            "exp": "选 B！B 段第一句“我家的小狗可调皮了！”点明了全段中心，后面三个动作全都在证明它“调皮”；A 段第一句只交代了时间和地点，没有概括全段特点。"
+          }
+        },
+        {
+          "id": "kp2",
+          "num": "知识点 2",
+          "title": "总写与分写",
+          "tagline": "先画全景轮廓（总），再填特写细节（分）",
+          "what": [
+            "<strong>总写</strong>：先用概括的话，画出事物的<strong>大轮廓</strong>（像拍全景照）。",
+            "<strong>分写</strong>：把大轮廓拆开，从不同角度、不同部分或不同时间，把细节<strong>挨个写具体</strong>（像拍特写照）。",
+            "<strong>三种常见段落结构：</strong>",
+            "1. <strong>总—分</strong>：先总说特点，再分几方面展开写。",
+            "2. <strong>分—总</strong>：先挨个写细节，最后用一句话总结。",
+            "3. <strong>总—分—总</strong>：开头点特点，中间分着写，结尾再呼应总结（最完整、最稳妥）。"
+          ],
+          "why": [
+            "只有“总写”（如：“我家小猫真可爱。”），太干巴没画面；只有“分写”，零碎没主心骨。<strong>“总”立骨架，“分”长血肉</strong>，文章才既清楚又丰满。"
+          ],
+          "how": [
+            "<strong>阅读标志词</strong>：看到<strong>“有的……有的……还有的……”“先……再……最后……”“一方面……另一方面……”</strong>，或按颜色、形状、声音、四季、不同人物挨个介绍时，就是分写。",
+            "<strong>写作分写三招（不知道怎么凑字数时就用）</strong>：",
+            "1. <strong>按部位拆</strong>：写动物（头→身子→尾巴），写植物（根→茎→叶→花）。",
+            "2. <strong>按角色/场景拆</strong>：写操场（跳绳的、踢球的、聊天的）。",
+            "3. <strong>按感官拆</strong>：看到的（颜色形状）+ 听到的（声音）+ 闻到的（气味）。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“本段采用了什么构段方式？”“作者是从哪几个方面写XX的？”",
+            "<strong>作文实战</strong>：写景、状物、写活动场面，以及整篇作文的总谋篇（第1段总起→中间几段分写→最后1段总结）。"
+          ],
+          "examples": [
+            "<strong>【总写】</strong> 课间十分钟，操场上一下子沸腾起来。",
+            "<strong>【分写】</strong> 东边大树下，几个女生正围在一起跳皮筋，脚步轻快得像小鹿；中间跑道上，男生们你追我赶地赛跑；花坛边，还有几个同学凑在一起津津有味地看漫画。",
+            "<strong>【总写】</strong> 欢声笑语在操场上空回荡，这真是大家最快乐的时光！"
+          ],
+          "pitfall": "分写时千万不要跑题！如果总写说的是“操场上很热闹”，分写就别突然写“教室里很安静”或“中午食堂菜很好吃”。",
+          "mnemonic": "先画大轮廓（总写），再填小细节（分写）；总分总结构，开头结尾两头兜。",
+          "miniQuiz": {
+            "q": "上面操场课间的例子，属于哪种段落结构？",
+            "opts": [
+              "A. 总—分结构",
+              "B. 分—总结构",
+              "C. 总—分—总结构"
+            ],
+            "ans": 2,
+            "exp": "选 C！开头总写“沸腾起来”，中间按东边、中间、花坛边分写，结尾总写“最快乐的时光”，是标准的总—分—总结构。"
+          }
+        },
+        {
+          "id": "kp3",
+          "num": "知识点 3",
+          "title": "写作顺序（让文章不乱套的“路线图”）",
+          "tagline": "时间 · 空间/游览 · 事情发展 · 逻辑顺序",
+          "what": [
+            "作者安排段落和句子先后次序的规律，就像出门旅游的路线图。小学生最常遇到四大顺序："
+          ],
+          "table": {
+            "headers": [
+              "顺序类型",
+              "核心特征",
+              "常见标志词",
+              "最常用于哪类文章"
+            ],
+            "rows": [
+              [
+                "时间顺序",
+                "按时间先后推移来写",
+                "早晨→中午→傍晚；春→夏→秋→冬；先→再→接着→最后",
+                "写一天变化、四季景色、观察日记、实验过程"
+              ],
+              [
+                "空间/游览顺序",
+                "按观察位置或走过的路线来写",
+                "远处→近处；从上到下；进门→大厅→花园；左→中→右",
+                "写游记、介绍校园/公园/房间、写建筑风景"
+              ],
+              [
+                "事情发展顺序",
+                "按一件事从头到尾的发展来写",
+                "起因（为什么）→ 经过（怎么做）→ 结果（最后怎样）",
+                "写叙事故事、记一次活动、成长经历"
+              ],
+              [
+                "逻辑顺序（按方面）",
+                "把事物分成几个不同方面来介绍",
+                "外形、习性、本领；不但……而且……；第一、第二",
+                "写动物植物、介绍物品、科普说明文"
+              ]
+            ]
+          },
+          "why": [
+            "没有顺序的文章就像把拼图倒在桌子上，读者找不到头尾。选对一条路线，读者就能跟着作者的眼睛一步步看过去。"
+          ],
+          "how": [
+            "<strong>阅读找法</strong>：把每段开头表示<strong>时间、地点、步骤</strong>的词圈出来，连成一条线，立刻就知道是什么顺序。",
+            "<strong>写作习惯</strong>：动笔前先在心里定一句话——“我这篇准备按（时间 / 游览路线 / 起因经过结果 / 几个特点）来写。”"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“文章是按什么顺序写的？”“填出作者的游览路线图（A→B→C）”。",
+            "<strong>作文实战</strong>：写游记不迷路，写叙事不断层。"
+          ],
+          "examples": [
+            "<strong>游览顺序示范（《游动物园》）：</strong>一进大门先看孔雀园 → 往里走来到猴山 → 穿过小桥去看大熊猫 → 离开前在湖边喂天鹅。"
+          ],
+          "pitfall": "写游记时不要在一句话里一会儿写门口、一会儿跳回山顶、又跳回门口；跟着自己的脚步走，走到哪写到哪（移步换景）。",
+          "mnemonic": "读文章圈路标：见早晚四季是时间，见脚步方位是游览，见起因结果是事发，分门别类是逻辑。",
+          "miniQuiz": {
+            "q": "课文《美丽的小兴安岭》依次写了春、夏、秋、冬四个季节的景色，它采用了什么写作顺序？",
+            "opts": [
+              "A. 空间顺序",
+              "B. 时间顺序",
+              "C. 事情发展顺序"
+            ],
+            "ans": 1,
+            "exp": "选 B！按春夏秋冬四季推移来写，属于典型的时间顺序。"
+          }
+        },
+        {
+          "id": "kp4",
+          "num": "知识点 4",
+          "title": "过渡句（承上启下的“桥梁”）",
+          "tagline": "前半句接上文，后半句引下文",
+          "what": [
+            "过渡句像连接河两岸的<strong>一座桥</strong>，常出现在两段交界处（多在下一段开头）。",
+            "它的前半句收住上面刚讲完的内容（<strong>承上</strong>），后半句引出下面马上要讲的新内容（<strong>启下</strong>）。"
+          ],
+          "why": [
+            "文章从一个话题跳到另一个话题时，直接硬切会像汽车突然急刹车。加上过渡句，上下文衔接才顺滑自然。"
+          ],
+          "how": [
+            "<strong>常见标志词</strong>：“不仅……而且……”“不但……还……”“除了……还有……”“然而……”“没想到……”。",
+            "<strong>写作公式</strong>：<code>（人/物）不仅（上一段的特点），还（下一段的新特点）。</code>"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“画线句在文中有什么作用？”<br><strong>标准答题模板：</strong>起<strong>承上启下（过渡）</strong>的作用，承接上文写的（XX），引出下文要写的（XX）。",
+            "<strong>作文实战</strong>：写一个人的两个不同特点（如既幽默又严格），或写景物从白天转到夜晚、从外表转到用途时。"
+          ],
+          "examples": [
+            "（上一段写赵州桥非常坚固）",
+            "<strong>过渡句：</strong><mark>这座桥不但坚固，而且美观。</mark>",
+            "（下一段写桥面栏板上雕刻着精美的龙纹图案）",
+            "<strong>分析：</strong>“不但坚固”收住了上一段，“而且美观”打开了下一段。"
+          ],
+          "pitfall": "答过渡句作用时，不能只写干巴巴四个字“承上启下”，一定要结合文章写出<strong>承接了上文什么内容、引出了下文什么内容</strong>才拿满分！",
+          "mnemonic": "过渡句像座桥，前接上文后引下；答题别忘补具体，承上啥来启下啥。",
+          "miniQuiz": {
+            "q": "上一段写“图书馆藏书非常丰富”，下一段开头写“这座图书馆不仅藏书丰富，环境也十分安静舒适”，随后描写阅览室。这句话的作用是？",
+            "opts": [
+              "A. 总结全文",
+              "B. 承上启下（过渡）",
+              "C. 提出疑问"
+            ],
+            "ans": 1,
+            "exp": "选 B！前半句“不仅藏书丰富”承接上文，后半句“环境也十分安静舒适”引出下文对阅览室环境的描写。"
+          }
+        },
+        {
+          "id": "kp5",
+          "num": "知识点 5",
+          "title": "首尾呼应与点题",
+          "tagline": "开头埋伏笔，结尾画圆圈",
+          "what": [
+            "<strong>首尾呼应</strong>：文章<strong>开头</strong>提到的一个事物、一句话、一种心情或一个问题，在<strong>结尾</strong>再次提到、回应或解答，就像给文章画了一个完美的圆圈。",
+            "<strong>点题</strong>：在开头或结尾（尤其是结尾），把<strong>文章题目里的关键词</strong>自然写进句子里，提醒读者“我一直没跑题”。"
+          ],
+          "why": [
+            "让文章结构浑然一体，读到结尾有种“原来如此、余味无穷”的完整感。",
+            "写作文结尾不知道怎么收笔时，回头看看开头写了什么，顺着呼应一句，立刻高分收尾。"
+          ],
+          "how": [
+            "<strong>阅读找法</strong>：把<strong>第一段</strong>和<strong>最后一段</strong>并排对照着看，找有没有重复出现的关键物体、相似句子，或“开头提问、结尾回答”。",
+            "<strong>写作三招</strong>：",
+            "1. <strong>实物呼应</strong>：开头写“书桌抽屉里躺着一枚旧哨子”，结尾写“每当我拿起这枚旧哨子，耳边就又响起教练的话”。",
+            "2. <strong>提问呼应</strong>：开头问“是什么让这棵小树活了下来？”，结尾答“原来，是那股不服输的劲儿让它活了下来”。",
+            "3. <strong>景物/心情呼应</strong>：开头写“推开窗，满院桂花飘香”，结尾写“微风吹过，满院的桂花香更浓了”。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“结尾段和开头段有什么联系？这样写有什么好处？”<br><strong>答题模板：</strong>运用了<strong>首尾呼应</strong>的写法，使文章结构严谨完整，深化主题/突出（XX）感情。",
+            "<strong>作文实战</strong>：任何记叙文、写人写景作文的开头与结尾设计。"
+          ],
+          "examples": [
+            "<strong>开头：</strong>“那把褪色的蓝雨伞，一直静静地立在我家门后。”",
+            "<strong>结尾：</strong>“如今大雨早已停了，可每当看到门后那把褪色的蓝雨伞，我心里就涌起一股暖流。”"
+          ],
+          "pitfall": "首尾呼应不是把开头一字不差地再抄一遍！结尾要带着中间故事发生后的<strong>新感受或更深的理解</strong>来呼应。",
+          "mnemonic": "开头结尾遥相望，一问一答或同物；不是照抄同一句，带着感情来收束。",
+          "miniQuiz": {
+            "q": "文章开头写“我永远忘不了那双布满老茧的手”，结尾写“虽然多年过去了，那双布满老茧的手依然温暖着我”。这种写法叫？",
+            "opts": [
+              "A. 借景抒情",
+              "B. 首尾呼应",
+              "C. 过渡衔接"
+            ],
+            "ans": 1,
+            "exp": "选 B！开头和结尾都围绕“那双布满老茧的手”展开，结尾在经历中间叙事后情感更深，是典型的首尾呼应。"
+          }
+        },
+        {
+          "id": "kp6",
+          "num": "知识点 6",
+          "title": "详写与略写",
+          "tagline": "重点放慢镜头（详），背景按快进键（略）",
+          "what": [
+            "<strong>详写</strong>：拿<strong>放大镜</strong>写，把最精彩、最重要的部分放慢镜头，写清动作、对话、神态、心理，篇幅长。",
+            "<strong>略写</strong>：一笔带过，用一两句话交代背景、时间或次要经过，篇幅短。"
+          ],
+          "why": [
+            "如果从早起刷牙洗脸写到晚上回家，每件事写一样长，就成了没重点的“流水账”。<strong>重要的放慢镜头，次要的按快进键</strong>，文章才抓人眼球。"
+          ],
+          "how": [
+            "<strong>判断口诀</strong>：问自己“这篇作文最想突出什么？”——跟中心关系最紧的瞬间<strong>详写</strong>，只是铺垫交代的<strong>略写</strong>。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“文章为什么详细写A，却简略写B？”<br><strong>答题模板：</strong>因为 A 最能突出文章的中心思想/人物品质，B 只是交代背景或次要经过，这样安排<strong>详略得当、重点突出</strong>。",
+            "<strong>作文实战</strong>：叙事作文（《学骑自行车》《一次难忘的比赛》），出发和回家略写，摔倒、坚持、冲过终点的过程详写。"
+          ],
+          "examples": [
+            "<strong>写《我学会了包饺子》：</strong>",
+            "• <strong>略写</strong>：妈妈买菜、和面、拌馅（两三句话带过）。",
+            "• <strong>详写</strong>：我第一次包把馅挤出来、手忙脚乱、观察妈妈捏褶子、终于包出一个像模像样的饺子（占全篇一半以上篇幅）。"
+          ],
+          "pitfall": "很多同学写游记或活动，坐车、排队、买票写了三大段，到了最精彩的景点或比赛只写两行“玩得真开心”，这就是<strong>详略颠倒</strong>！",
+          "mnemonic": "切忌写成流水账，紧扣中心分详略；精彩瞬间慢镜头，无关背景快进过。",
+          "miniQuiz": {
+            "q": "写作文《我学会了游泳》，以下哪部分内容最应该“详写”？",
+            "opts": [
+              "A. 早上起床吃早饭、坐地铁去游泳馆的经过",
+              "B. 呛水害怕、教练耐心示范、鼓起勇气终于学会换气游出去的过程",
+              "C. 游完泳回家洗漱睡觉的过程"
+            ],
+            "ans": 1,
+            "exp": "选 B！题目核心是“学会了游泳”，克服恐惧、练习并掌握动作的过程最能突出中心，应该详写，其余略写。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod2",
+      "num": "模块二",
+      "title": "描写方法",
+      "subtitle": "把“详写”落到实处，让文字变成电影镜头",
+      "icon": "🎬",
+      "color": "#0f766e",
+      "intro": "很多孩子知道要“写具体”，却不知道往句子里填什么内容。学会“人物描写五法”和“环境描写”，就能把干巴巴的一句话变成有画面的电影镜头。",
+      "points": [
+        {
+          "id": "kp7",
+          "num": "知识点 7",
+          "title": "人物描写五大角度（外貌、动作、语言、神态、心理）",
+          "tagline": "不直接说情绪，用细节把人物“演”出来",
+          "what": [
+            "把一个人写活的五种观察角度：",
+            "1. <strong>外貌描写（长什么样）</strong>：身高、胖瘦、脸型、五官、头发、衣着打扮。",
+            "2. <strong>动作描写（在干什么）</strong>：一连串具体的动词（弯腰、踮脚、攥紧、猛地一拉、轻轻放下）。",
+            "3. <strong>语言描写（说了什么）</strong>：人物说的话（常带双引号，体现性格、身份和语气）。",
+            "4. <strong>神态描写（什么表情）</strong>：脸上细微的表情和眼神变化（皱紧眉头、眉开眼笑、瞪大双眼、面红耳赤）。",
+            "5. <strong>心理描写（在想什么）</strong>：人物内心的想法、纠结和感受（“心想”“暗暗决定”“心里像揣了只小兔子”）。"
+          ],
+          "why": [
+            "直接写“小明很紧张”没人有感觉；但如果写“小明<strong>攥紧了拳头</strong>（动作），<strong>脸色发白、嘴唇微微颤抖</strong>（神态），心想：<em>万一忘词了怎么办？</em>（心理）”，读者立刻就能感同身受！"
+          ],
+          "how": [
+            "<strong>阅读答题公式</strong>：<code>这句话运用了【XX描写】，通过“【摘出关键词】”，生动地写出了人物【某种心情/性格品质】。</code>",
+            "<strong>写作秘诀</strong>：写动作时，把一个大动作拆成 3 个连续小动作（如“拿书”拆成“踮起脚尖→伸长胳膊→小心抽出一本”）。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：高频赏析题（“画线句运用了什么描写方法？表现了人物怎样的心情或品质？”）。",
+            "<strong>作文实战</strong>：写人作文、叙事作文的“详写”高潮部分。"
+          ],
+          "examples": [
+            "❌ <strong>干巴巴写法：</strong>同桌把我的橡皮弄丢了，我很生气，后来我原谅了他。",
+            "✅ <strong>用描写写活：</strong>我<mark>气得涨红了脸</mark>（神态），<mark>一把夺过</mark>作业本（动作）。看见他<mark>低着头、不停地搓着衣角</mark>（动作），小声说：“对不起，明天我赔你一块新的。”（语言）我心里一软，<mark>暗暗想：他又不是故意的，我刚才太凶了</mark>（心理）。"
+          ],
+          "pitfall": "分清<strong>外貌</strong>和<strong>神态</strong>！外貌是<strong>长期不变或穿着的样子</strong>（大眼睛、扎马尾、穿蓝校服）；神态是<strong>当下心情引起的表情变化</strong>（眼睛一亮、笑眯眯、气得鼓起腮帮子）。",
+          "mnemonic": "眼看外貌和动作，耳听语言抓神态，心里想法猜一猜；不贴标签演出来！",
+          "miniQuiz": {
+            "q": "“他皱紧眉头，嘴唇抿成一条线，眼睛直勾勾地盯着试卷上的红叉。”这句话主要运用了什么描写？",
+            "opts": [
+              "A. 外貌描写",
+              "B. 神态描写",
+              "C. 语言描写"
+            ],
+            "ans": 1,
+            "exp": "选 B！“皱紧眉头、嘴唇抿成一条线、眼睛直勾勾地盯着”是此时此刻因为难过/懊恼产生的面部表情和眼神变化，属于神态描写，不是长期相貌（外貌）。"
+          }
+        },
+        {
+          "id": "kp8",
+          "num": "知识点 8",
+          "title": "环境描写（景物描写）及其三大作用",
+          "tagline": "景物绝不只是好看，它带着三大任务上场",
+          "what": [
+            "描写故事发生时的<strong>自然环境</strong>（天气、季节、阳光、风雨、花草、夜晚）或<strong>周围/社会环境</strong>（安静的教室、热闹的集市、简陋的小屋）。"
+          ],
+          "why": [
+            "写景在故事里绝不只是为了凑字数，它通常带着<strong>三大任务</strong>上场：",
+            "1. <strong>交代背景</strong>：告诉读者故事发生在什么时间、地点、天气或生活条件下。",
+            "2. <strong>烘托心情（一切景语皆情语）</strong>：开心时阳光明媚、鸟语花香；难过害怕时乌云密布、冷风呼啸。",
+            "3. <strong>推动情节 / 衬托品质</strong>：如“突然乌云密布、下起倾盆大雨”引出后面“共撑一把伞”的故事；写暴风雪之大，正是为了衬托交警叔叔坚守岗位有多了不起。"
+          ],
+          "how": [
+            "<strong>阅读找法</strong>：看到故事中间突然插进一两句写天气、风、月亮、教室安静程度的句子，停下来问：“这时主角心里是什么感觉？后面发生了什么事？”",
+            "<strong>写作技巧</strong>：写完一件开心或伤心的事，顺手加一句窗外的天气或路边的花草，文章瞬间有电影质感。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“第X段画线的景物描写能不能删掉？有什么作用？”<br><strong>答题模板：</strong>不能删。这是环境描写，交代了（时间/天气背景），烘托了人物（XX）的心情 / 衬托了人物（XX）的品质 / 为下文（XX情节）做铺垫。",
+            "<strong>作文实战</strong>：叙事作文开头定气氛、中间烘托心情、结尾升华意境。"
+          ],
+          "examples": [
+            "<strong>开心时的景物：</strong>拿着满分试卷走出校门，阳光暖洋洋地洒在身上，连路边的小草都在微风中向我点头微笑。",
+            "<strong>难过时的景物：</strong>没考好的那天傍晚，天阴沉沉的，灰蒙蒙的乌云压得很低，冷风吹得落叶在地上打着转。"
+          ],
+          "pitfall": "在阅读题里回答环境描写作用时，千万不要只写“写出风景很美”，一定要结合上下文人物的<strong>心情、品质或后续情节</strong>来答！",
+          "mnemonic": "环境描写三任务：交代背景定时间，烘托心情添气氛，推动情节衬品质。",
+          "miniQuiz": {
+            "q": "文章写消防员冲进火场前，先写“浓烟滚滚，烈火借着狂风窜起几层楼高，热浪烤得人睁不开眼”。这处环境描写的主要作用是？",
+            "opts": [
+              "A. 单纯说明那天风很大",
+              "B. 渲染危急气氛，衬托消防员不顾危险、英勇无畏的品质",
+              "C. 表现大家很开心"
+            ],
+            "ans": 1,
+            "exp": "选 B！环境越危险、火势越猛烈，越能反衬出消防员冲进去救人的勇敢与无私。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod3",
+      "num": "模块三",
+      "title": "读懂思想感情",
+      "subtitle": "看懂作者心里的“温度计”，告别空话套话",
+      "icon": "❤️",
+      "color": "#be123c",
+      "intro": "很多学生一遇到“表达了怎样的思想感情”，就只会背“表达了喜爱和赞美之情”，或者把故事复述一遍。想真正答准，必须先把“发生的事”和“心里的情”彻底分开。",
+      "points": [
+        {
+          "id": "kp9",
+          "num": "知识点 9",
+          "title": "什么是思想感情（区分“事、情、思” + 四把钥匙）",
+          "tagline": "思想感情 = 作者心里的情绪 + 想传达的道理",
+          "what": [
+            "<strong>事（内容）</strong>：文章里<strong>客观发生了什么</strong>（谁干了什么、看到了什么）。",
+            "<strong>情（感情）</strong>：作者对这件事、这个人或这处景<strong>心里的感受和态度</strong>（喜爱、心疼、敬佩、怀念、愧疚、感激、不舍……）。",
+            "<strong>思（思想/道理）</strong>：作者通过这件事，<strong>想告诉读者什么道理或做人态度</strong>（要诚实守信、要珍惜时间、要热爱自然、平凡人也伟大等）。",
+            "合起来：<strong>思想感情 = 作者心里的情绪 + 想传达的道理</strong>。"
+          ],
+          "table": {
+            "headers": [
+              "文章类型",
+              "常用思想感情与立意关键词（告别只会说“开心/喜欢”）"
+            ],
+            "rows": [
+              [
+                "写景类",
+                "喜爱、赞美、惊叹、陶醉、留恋、对大自然的热爱、对家乡/祖国山河的自豪"
+              ],
+              [
+                "写人类",
+                "敬佩、感激、怀念、心疼、温暖、愧疚、不舍、赞扬（乐于助人 / 默默奉献 / 坚持不懈 / 诚实守信）"
+              ],
+              [
+                "写事类",
+                "成长后的自豪、犯错后的懊悔与反思、克服困难的喜悦、懂得珍惜 / 宽容 / 合作的道理"
+              ],
+              [
+                "写物类",
+                "喜爱、珍惜、寄托思念（故乡/亲人）、借物赞美某种可贵的做人品格"
+              ]
+            ]
+          },
+          "why": [
+            "作者不会无缘无故写文章，文字背后一定藏着他的心意。读懂思想感情，才算读懂文章的“灵魂”；写作文带着真感情，才不会假大空。"
+          ],
+          "how": [
+            "<strong>阅读“四把钥匙”：</strong>",
+            "1. <strong>找直白抒情句</strong>：看开头、结尾有没有直接表达心情或道理的句子（“我真佩服……”“这件事让我永远难忘……”）。",
+            "2. <strong>盯紧人物细节描写</strong>：作者不说“妈妈很爱我”，但写了“她把大块鱼肉夹进我碗里，自己却啃鱼骨头”，从细节就能读出关爱、无私、心疼与感激。",
+            "3. <strong>看“反常”的地方</strong>：明明很累却还笑、一件旧物舍不得扔、明明吃亏却主动让给别人。<strong>反常的背后，往往藏着最深的感情！</strong>",
+            "4. <strong>看标题与景物滤镜</strong>：标题常直接点明中心（如《难忘的教训》）；景物明暗冷暖也在偷偷透露心情。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“本文表达了作者怎样的思想感情？”“读了这篇文章你明白了什么道理？”",
+            "<strong>满分答题公式</strong>：<code>通过写【概括事件】，表现了【人物品质/事物特点】，表达了作者【精准感情词】之情（或告诉我们【某某道理】）。</code>"
+          ],
+          "examples": [
+            "<strong>情境：</strong>下雨天爷爷把伞全歪向“我”，自己半边肩膀湿透了，还笑着说“爷爷身子骨硬朗，没事”。",
+            "❌ <strong>只说事没说情：</strong>表达了爷爷下雨天送我上学自己淋湿了。",
+            "❌ <strong>贴空洞标签：</strong>表达了作者对爷爷的喜爱之情。",
+            "✅ <strong>满分答法：</strong>通过写雨天爷爷宁愿淋湿自己也要为“我”撑伞的小事，表现了爷爷对“我”无私的关爱，表达了作者对爷爷深深的<mark>心疼、感激与敬爱</mark>之情。"
+          ],
+          "pitfall": "绝对不能把“发生了什么事”当成“思想感情”来答！回答里一定要出现明确的<strong>情绪/态度词</strong>（如敬佩、怀念、愧疚、心疼、自豪）或<strong>道理</strong>。",
+          "mnemonic": "事是经过情是心，四把钥匙找得准：直白句、细节处、反常点、景物温。",
+          "miniQuiz": {
+            "q": "文章写奶奶已经去世多年，可“我”至今舍不得扔掉她生前织的那条磨破了边的旧围巾。这最主要表达了作者怎样的思想感情？",
+            "opts": [
+              "A. 奶奶织的围巾很结实，表达对围巾的喜爱",
+              "B. 表现作者非常节俭，舍不得买新围巾",
+              "C. 表达作者对奶奶深深的思念与怀念之情"
+            ],
+            "ans": 2,
+            "exp": "选 C！“磨破了边却舍不得扔”就是典型的“反常细节”，背后藏着的是对已故亲人深深的怀念与思念。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod4",
+      "num": "模块四",
+      "title": "修辞、写作手法与说明方法",
+      "subtitle": "让文字变活、变深、变清楚",
+      "icon": "✨",
+      "color": "#7e22ce",
+      "intro": "学生最容易把比喻、拟人、托物言志、设问反问、打比方混成一团。记住一条总原则：先看句子的表面手段，再看作者的真正目的。",
+      "points": [
+        {
+          "id": "kp10",
+          "num": "知识点 10",
+          "title": "比喻（打比方）",
+          "tagline": "找不同类事物的相似点，画出画面感",
+          "what": [
+            "把 <strong>A 事物（本体）</strong>说成另一种完全不同的 <strong>B 事物（喻体）</strong>，因为它们在形状、颜色、声音或特点上有<strong>相似点</strong>。",
+            "• <strong>明喻（有明显比喻词）</strong>：像、好像、仿佛、宛如、犹如、似。例：弯弯的月亮<strong>像</strong>小船。",
+            "• <strong>暗喻（直接画等号）</strong>：是、成了、变成。例：火红的枫叶<strong>成了</strong>秋天的邮票。"
+          ],
+          "why": [
+            "用大家熟悉的东西去比方抽象或没见过的东西，让文字<strong>有画面感、生动形象</strong>。"
+          ],
+          "how": [
+            "<strong>“真假比喻”两步验真法</strong>：看到“像”字别急着判比喻！必须同时满足：① <strong>A 和 B 必须是不同类的东西</strong>；② <strong>有真实相似点</strong>。"
+          ],
+          "where": [
+            "<strong>阅读理解答题模板</strong>：运用了<strong>比喻</strong>的修辞，把<strong>（本体）</strong>比作<strong>（喻体）</strong>，生动形象地写出了（本体）<strong>（某某特点）</strong>，表达了作者的<strong>（喜爱/赞美）</strong>之情。",
+            "<strong>作文实战</strong>：写外貌、风景、声音、感受时最出彩。"
+          ],
+          "examples": [
+            "✅ <strong>真比喻：</strong>晶莹的露珠像一颗颗圆润的珍珠，在荷叶上滚来滚去。（露珠 vs 珍珠，不同类且都圆润发亮）",
+            "❌ <strong>假比喻① 同类比较：</strong>小明长得很像他爸爸。（都是人，同类！）",
+            "❌ <strong>假比喻② 表示猜测：</strong>天阴沉沉的，好像要下雨了。（只是猜测）",
+            "❌ <strong>假比喻③ 举例说明：</strong>水果有很多，像苹果、香蕉、西瓜。（“像”=比如）",
+            "❌ <strong>假比喻④ 回忆想象：</strong>听着这首歌，我仿佛又回到了外婆家。（只是联想）"
+          ],
+          "pitfall": "看到“像、好像、仿佛”千万别条件反射就选比喻！先用“不同类 + 有相似点”两把尺子量一量，避开四大假比喻陷阱。",
+          "mnemonic": "有像不一定比喻，先看本体和喻体：必须不同两类物，还要找到相似处。",
+          "miniQuiz": {
+            "q": "下面哪一句话是真正的“比喻句”？",
+            "opts": [
+              "A. 妹妹笑起来的样子真像妈妈。",
+              "B. 乌云密布，好像马上要下大雨了。",
+              "C. 秋天的银杏叶像一把把金黄色的小扇子。",
+              "D. 我喜欢很多运动，像跑步、游泳和打羽毛球。"
+            ],
+            "ans": 2,
+            "exp": "选 C！银杏叶（植物）和小扇子（物品）不同类，且形状相似，是真比喻。A 是同类比较，B 是猜测，D 是举例。"
+          }
+        },
+        {
+          "id": "kp11",
+          "num": "知识点 11",
+          "title": "拟人（把物当人写）",
+          "tagline": "给事物装上人的动作、表情、语言或心情",
+          "what": [
+            "把不是人的事物（动物、植物、太阳、风、石头、文具等），赋予<strong>只有人才有的动作、表情、语言或心情</strong>。"
+          ],
+          "why": [
+            "让冷冰冰或不会说话的东西变得<strong>活灵活现、充满童趣和亲切感</strong>，拉近读者与事物的距离。"
+          ],
+          "how": [
+            "<strong>阅读找法</strong>：圈出句中的动词、表情词、心理词，问：“这个动作/想法，本来是不是人才会做的？”",
+            "• <strong>人的动作</strong>：招手、跳舞、鞠躬、伸懒腰、悄悄探出头、手拉手",
+            "• <strong>人的表情/心理</strong>：害羞、发脾气、笑眯眯、得意、认真思考",
+            "• <strong>人的语言</strong>：唱歌、聊天、低声细语、互相问好"
+          ],
+          "where": [
+            "<strong>阅读理解答题模板</strong>：运用了<strong>拟人</strong>的修辞，赋予<strong>（某事物）</strong>人的<strong>（动作/情态）</strong>，生动形象地写出了它<strong>（某某特点）</strong>，表达了作者的<strong>（喜爱/愉悦）</strong>之情。",
+            "<strong>作文实战</strong>：写大自然、观察日记、童话故事时能让文章立刻“活”起来。"
+          ],
+          "examples": [
+            "普通句：微风吹过，树叶晃动。",
+            "✅ <strong>拟人句：</strong>微风吹过，树叶沙沙地<mark>鼓起掌来</mark>，好像在<mark>欢迎</mark>我们的到来。"
+          ],
+          "pitfall": "❌ “小狗在院子里汪汪叫、啃骨头。”——狗本来就会这样，<strong>不是拟人</strong>！<br>✅ “小狗歪着脑袋，似乎在<strong>认真思考</strong>今晚吃什么大餐。”——“思考”是人的思维活动，这才是<strong>拟人</strong>！",
+          "mnemonic": "物做人动作，物有人心情；动物本能不算数，像人一样才拟人。",
+          "miniQuiz": {
+            "q": "下面哪一句运用了“拟人”修辞？",
+            "opts": [
+              "A. 小猫在阳台上眯着眼睛晒太阳。",
+              "B. 含羞草被手指轻轻一碰，立刻害羞地低垂下脑袋，合拢了叶子。",
+              "C. 瀑布从高高的山崖上直冲下来，发出巨大的轰鸣声。"
+            ],
+            "ans": 1,
+            "exp": "选 B！“害羞地低垂下脑袋”赋予了含羞草人的情绪与神态；A 和 C 都是动物和景物本身自然的动作。"
+          }
+        },
+        {
+          "id": "kp12",
+          "num": "知识点 12",
+          "title": "托物言志（借“物”说“人”）",
+          "tagline": "表面夸事物，背后赞品格、表志向",
+          "what": [
+            "“托”=借助，“物”=具体事物（梅花、竹子、花生、松柏、小草、蜡烛等），“言”=表达，“志”=<strong>做人的志向、品格、理想或人生道理</strong>。",
+            "一句话总结：<strong>表面一直在夸一个“物”，其实心里真正想赞美的是像这个物一样的“人”，或表达自己想成为这样的人。</strong>"
+          ],
+          "table": {
+            "headers": [
+              "小学常考意象（物）",
+              "物的突出特点",
+              "寄托的做人品格 / 志向（志）"
+            ],
+            "rows": [
+              [
+                "梅花",
+                "寒冬凌雪独自盛开",
+                "不畏严寒、傲骨凌霜、在逆境中绽放"
+              ],
+              [
+                "竹子",
+                "中空有节、扎根岩石、风雨屹立",
+                "正直虚心、坚韧不拔、宁折不弯"
+              ],
+              [
+                "松柏",
+                "四季常青、顶风冒雪",
+                "意志坚定、经得起风霜考验"
+              ],
+              [
+                "花生 / 泥土 / 蜜蜂 / 蜡烛 / 粉笔",
+                "埋在土里不炫耀、辛勤劳作、照亮别人",
+                "朴实无华、脚踏实地、默默无闻、无私奉献"
+              ],
+              [
+                "小草",
+                "被踩倒仍能重新站起、野火烧不尽",
+                "生命力顽强、不怕挫折"
+              ]
+            ]
+          },
+          "why": [
+            "直接喊口号讲大道理很枯燥；借看得见、摸得着的“物”来寄托心意，道理就变得<strong>含蓄、深刻、有诗意</strong>，让人回味无穷。"
+          ],
+          "how": [
+            "<strong>阅读识别两步走</strong>：",
+            "1. <strong>先看“物”的特点</strong>：文章花大量笔墨写它的外貌、习性、生长环境。",
+            "2. <strong>再看“人”的升华</strong>：文中或结尾由物联想到人、联想到做人道理（如“人要做有用的人，不要做只讲体面，而对别人没有好处的人”）。",
+            "<strong>写作三步走</strong>：写实特点 → 找人物共通品格 → 结尾自然升华出启发或志向。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：咏物古诗（《竹石》《石灰吟》《墨梅》）、状物散文（《落花生》《白杨》等）的写作手法与主旨题。",
+            "<strong>作文实战</strong>：状物作文结尾从“我喜欢它”升华到“我要向它学习这种精神”。"
+          ],
+          "examples": [
+            "<strong>经典例句（《落花生》）：</strong>花生把果实埋在地底，不像桃子、石榴那样高高挂在枝头炫耀；由此悟出：<mark>人要做有用的人，不要做只讲体面，而对别人没有好处的人。</mark>"
+          ],
+          "pitfall": "如果文章从头到尾只是夸“这盆花颜色真漂亮、闻起来真香，我很喜欢”，<strong>没有联系到做人的品格或志向</strong>，那就只是普通状物抒情，<strong>不是</strong>托物言志！",
+          "mnemonic": "表面细写物特点，背后暗赞做人志；有“物”更要有“人品”，才是托物言志篇。",
+          "miniQuiz": {
+            "q": "郑燮的《竹石》写道“千磨万击还坚劲，任尔东西南北风”，这首诗最核心的写作手法是？",
+            "opts": [
+              "A. 单纯写景，介绍竹子长在石头缝里",
+              "B. 托物言志，借岩竹表达坚韧不拔、绝不向困难低头的骨气",
+              "C. 夸张，说风刮得特别大"
+            ],
+            "ans": 1,
+            "exp": "选 B！诗人表面写竹子扎根岩石不怕风吹击打，实则寄托自己刚正不阿、顽强不屈的品格与志向，是托物言志的典范。"
+          }
+        },
+        {
+          "id": "kp12b",
+          "num": "★ 专题辨析",
+          "title": "一眼分清：比喻 · 拟人 · 托物言志",
+          "tagline": "用同一个主角“梅花”对比，彻底不再搞混！",
+          "what": [
+            "这三个概念经常在阅读题里同时出现，其实它们分属不同层面、目的完全不同。拿同一个主角<strong>“梅花”</strong>写三段话并排对比，一眼看透："
+          ],
+          "table": {
+            "headers": [
+              "概念",
+              "属于什么层面",
+              "核心特征（看什么）",
+              "目的（为了啥）",
+              "同题示范（都写“梅花”）"
+            ],
+            "rows": [
+              [
+                "比喻",
+                "句子级修辞",
+                "把 A 比成不同类的 B（有相似点）",
+                "写出画面感（像什么）",
+                "枝头绽放的红梅，像一团团跳动的小火焰，点亮了雪白的冬天。"
+              ],
+              [
+                "拟人",
+                "句子级修辞",
+                "把物当成人（人的动作、心情、语言）",
+                "写出活泼亲切感（像人一样活）",
+                "寒风呼呼吹过，梅花却昂起小脑袋，冲着风雪微微一笑。"
+              ],
+              [
+                "托物言志",
+                "篇章/段落写作手法",
+                "表面写物的特点，背后寄托人的品格与志向",
+                "表达人生志向与精神（教做人）",
+                "梅花不在暖春争艳，偏在冰天雪地里独自盛开。做人也应当像梅花一样，面对困难不低头，坚守自己的骨气。"
+              ]
+            ]
+          },
+          "why": [
+            "把三者放在同一张表里对照，就能立刻明白：<strong>比喻和拟人是“造句的小手法”</strong>，而<strong>托物言志是“立意的大写法”</strong>。"
+          ],
+          "how": [
+            "做阅读题遇到复合句子/段落时，先看题目问的是<strong>“这一句用了什么修辞”</strong>（答比喻/拟人），还是<strong>“全文运用了什么写作手法”</strong>（答托物言志）。"
+          ],
+          "where": [
+            "<strong>阅读理解高频易混题</strong>：状物散文与咏物诗的赏析题、手法辨析选择题。"
+          ],
+          "examples": [
+            "<strong>复合用法提醒：</strong>一篇托物言志的文章里，常常会同时用到比喻句和拟人句来把“物”写活，它们并不冲突——就像盖一栋房子（托物言志），里面既可以用漂亮瓷砖（比喻）也可以装暖色灯光（拟人）。"
+          ],
+          "pitfall": "不要把拟人句当成比喻句（“花儿笑了”没有比喻词也没有喻体，是拟人不是比喻）；也不要把普通写物当成托物言志。",
+          "mnemonic": "找相似、画画面——是比喻；给动作、像活人——是拟人；夸事物、讲做人——是托物言志！",
+          "miniQuiz": {
+            "q": "句子“寒风呼呼吹过，梅花却昂起小脑袋，冲着风雪微微一笑”主要运用了什么手法？",
+            "opts": [
+              "A. 比喻",
+              "B. 拟人",
+              "C. 托物言志"
+            ],
+            "ans": 1,
+            "exp": "选 B！这句话赋予了梅花“昂起小脑袋”“微微一笑”这样人的动作与神态，还没有上升到讲做人志向的层面，因此是句子级的拟人修辞。"
+          }
+        },
+        {
+          "id": "kp13",
+          "num": "知识点 13",
+          "title": "排比与夸张",
+          "tagline": "三句并排增气势（排比），往大往小说极致（夸张）",
+          "what": [
+            "<strong>排比</strong>：把<strong>三个或三个以上</strong>结构相似、字数差不多、语气一致的短语或句子排在一起。",
+            "<strong>夸张</strong>：故意把事物的大小、高低、快慢、多少往极大或极小里说，明知不可能，却觉得特别形象过瘾。"
+          ],
+          "why": [
+            "<strong>排比的作用</strong>：增强语势，读起来朗朗上口、有节奏感，把事物写得特别丰富、有气势。",
+            "<strong>夸张的作用</strong>：把某一个特点放大到极致，给读者留下极其强烈的印象。"
+          ],
+          "how": [
+            "<strong>排比标志</strong>：“有的……有的……还有的……”“它像……它像……它像……”。",
+            "<strong>夸张技巧</strong>：抓住“极静、极热、极饿、极快、极高”等极致感受去放大想象。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：修辞赏析题。",
+            "<strong>作文实战</strong>：渲染热烈场面（排比）、突出强烈感受（夸张）。"
+          ],
+          "examples": [
+            "<strong>排比示范：</strong>桂林的山真奇啊，一座座拔地而起，各不相连，<mark>像老人，像巨象，像骆驼</mark>，奇峰罗列，形态万千。",
+            "<strong>夸张示范：</strong>教室里静得<mark>连一根针掉在地上都能听见</mark>。 / 他饿得<mark>能吞下一头大象</mark>。 / <mark>飞流直下三千尺</mark>。"
+          ],
+          "pitfall": "<strong>两个</strong>结构相同的句子并排<strong>不算排比</strong>，必须至少<strong>三个及以上</strong>才算排比！",
+          "mnemonic": "排比至少要三句，句式整齐有气势；夸张敢往极致吹，特点鲜明记心里。",
+          "miniQuiz": {
+            "q": "“巴掌大的小院子里，竟然种满了各种各样的花草。”这句话中“巴掌大”运用了什么修辞？",
+            "opts": [
+              "A. 排比",
+              "B. 夸张（缩小夸张）",
+              "C. 拟人"
+            ],
+            "ans": 1,
+            "exp": "选 B！院子不可能真的只有巴掌那么大，这是故意往极小里说（缩小夸张），突出院子非常小。"
+          }
+        },
+        {
+          "id": "kp14",
+          "num": "知识点 14",
+          "title": "对比与反复",
+          "tagline": "一比见高低（对比），重说强情绪（反复）",
+          "what": [
+            "<strong>对比</strong>：把<strong>两个相反或差距很大</strong>的事物、人物，或同一个事物前后不同的样子放在一起比较（高与矮、勤劳与懒惰、以前与现在）。",
+            "<strong>反复</strong>：为了强调某种强烈的感情，故意把<strong>同一个词语或句子连续写两遍以上</strong>。"
+          ],
+          "why": [
+            "<strong>对比的作用</strong>：没有比较就没有反差，一对比，好坏、变化或某一方的特点立刻变得格外鲜明。",
+            "<strong>反复的作用</strong>：一咏三叹，像音乐里的重音，把激动、盼望、悲伤或赞美推向高潮。"
+          ],
+          "how": [
+            "<strong>阅读中找对比</strong>：看到文章花笔墨写“别人怎样，主角却怎样”或“过去怎样，现在怎样”，立刻想到<strong>对比衬托</strong>。",
+            "<strong>写作中用反复</strong>：在开头、结尾抒情最强烈的时刻，把核心词连呼两遍（如“盼望着，盼望着”）。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“作者为什么要写另一个人 / 以前的样子？”（答：通过<strong>对比</strong>，突出主角的XX品质或事物的巨大变化。）",
+            "<strong>作文实战</strong>：写成长变化（前后对比）、写思念与离别（反复抒情）。"
+          ],
+          "examples": [
+            "<strong>对比示范：</strong><mark>夏天</mark>，这里绿树成荫、游人如织；<mark>冬天</mark>，这里白雪皑皑、万籁俱寂。",
+            "<strong>反复示范：</strong><mark>盼望着，盼望着</mark>，东风来了，春天的脚步近了。 / <mark>再见了</mark>，亲爱的母校！<mark>再见了</mark>，敬爱的老师！"
+          ],
+          "pitfall": "平时写作文无意义的词句罗嗦重复是语病，只有<strong>有意识地为了强调强烈感情</strong>而重复，才叫反复修辞。",
+          "mnemonic": "对比好坏放一起，反差越大越鲜明；反复重说同一句，强烈感情往外涌。",
+          "miniQuiz": {
+            "q": "“沉默啊，沉默啊！不在沉默中爆发，就在沉默中灭亡。”开头连用两个“沉默啊”运用了什么修辞？",
+            "opts": [
+              "A. 反复",
+              "B. 比喻",
+              "C. 设问"
+            ],
+            "ans": 0,
+            "exp": "选 A！故意连续重复“沉默啊”两次，增强强烈的情感冲击力，属于反复修辞。"
+          }
+        },
+        {
+          "id": "kp15",
+          "num": "知识点 15",
+          "title": "三类问句大辨析（疑问 · 设问 · 反问）",
+          "tagline": "看到问号别慌张，先看答案在不在",
+          "what": [
+            "同样带着问号（？），疑问、设问、反问的脾气完全不同，区别全在<strong>“有没有答案、谁来答”</strong>："
+          ],
+          "table": {
+            "headers": [
+              "问句类型",
+              "核心特征",
+              "为什么这么用（作用）",
+              "举例"
+            ],
+            "rows": [
+              [
+                "疑问句",
+                "真不知道，提出问题等别人回答（有问无答）",
+                "询问信息、表达真实疑惑",
+                "“明天运动会还照常举行吗？”"
+              ],
+              [
+                "设问句",
+                "明知故问，自问自答（问完紧接着自己回答）",
+                "引起读者注意和思考，自然引出下文",
+                "“海底是否没有一点儿声音呢？不是的。海底的动物常常在窃窃私语。”"
+              ],
+              [
+                "反问句",
+                "问中有答，不用回答（答案藏在句子反面）",
+                "加强语气，比普通陈述句更有力量",
+                "“这么简单的道理，难道你还不懂吗？”（意思：你应该懂。）"
+              ]
+            ]
+          },
+          "why": [
+            "设问像上课前老师先抛一个悬念把大家注意力拉回来；反问像拍桌子强调“这还用说吗？”，比平平淡淡说出来有力量得多。"
+          ],
+          "how": [
+            "<strong>三步判断法</strong>：① 往后看一句，作者自己回答了吗？答了 → <strong>设问</strong>；② 没答，但答案已经很明显、不需要别人回答，且带“难道/怎么能” → <strong>反问</strong>；③ 真不知道，等别人回复 → <strong>疑问</strong>。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：修辞辨析题、句子作用题。",
+            "<strong>作文实战</strong>：开头用<strong>设问</strong>吸引读者，结尾用<strong>反问</strong>增强气势。"
+          ],
+          "examples": [
+            "<strong>设问：</strong>是谁呼风唤雨呢？<mark>当然是人类。</mark>（自问自答）",
+            "<strong>反问：</strong>这比山还高比海还深的情谊，我们<mark>怎么能忘怀？</mark>（意思是：绝对不能忘怀！）"
+          ],
+          "pitfall": "看到“？”，千万别一口咬定就是反问句！一定要往后多看一句，如果后面紧跟着作者自己的回答，那就是<strong>设问句</strong>。",
+          "mnemonic": "疑问真不懂，设问自己答，反问不用答、语气顶呱呱！",
+          "miniQuiz": {
+            "q": "“花儿为什么这样红？首先有它的物质基础。”这句话属于哪种问句？",
+            "opts": [
+              "A. 疑问句",
+              "B. 设问句",
+              "C. 反问句"
+            ],
+            "ans": 1,
+            "exp": "选 B！前面提出问题“花儿为什么这样红？”，后面紧接着自己给出了答案，是标准的自问自答——设问句。"
+          }
+        },
+        {
+          "id": "kp16",
+          "num": "知识点 16",
+          "title": "说明方法四大法宝（举例子 · 列数字 · 作比较 · 打比方）",
+          "tagline": "科普说明文的四大工具，分清“打比方”与“比喻”",
+          "what": [
+            "当文章不是讲故事，而是像“小百科”一样介绍动物、植物、建筑或科学现象时，作者最常用这四种<strong>说明方法</strong>："
+          ],
+          "table": {
+            "headers": [
+              "说明方法",
+              "是什么",
+              "标志特征",
+              "答题作用（好处）",
+              "举例"
+            ],
+            "rows": [
+              [
+                "举例子",
+                "举一个熟悉的例子来说明道理",
+                "例如、比如、像……就是",
+                "使说明具体、好懂、有说服力",
+                "很多动物都会冬眠，比如青蛙、刺猬和狗熊。"
+              ],
+              [
+                "列数字",
+                "用准确数字介绍大小、长短、重量等",
+                "具体数字、百分比、约数",
+                "使说明准确、科学、令人信服",
+                "赵州桥桥长 50多米，有 9米多宽。"
+              ],
+              [
+                "作比较",
+                "拿熟悉事物和被介绍事物比一比",
+                "比、相当于、而、远大于",
+                "用熟悉衬托陌生，突出强调特点",
+                "鲸的一条舌头就有十几头大肥猪那么重。"
+              ],
+              [
+                "打比方",
+                "用比喻把陌生科学事物说清楚",
+                "像、仿佛、好像、宛如",
+                "把枯燥知识写得生动形象、通俗易懂",
+                "太阳会发光，会发热，是个大火球。"
+              ]
+            ]
+          },
+          "why": [
+            "科学知识本来很抽象（比如“鲸有多重”“太阳有多热”），用上数字、比较、例子和打比方，小学生也能秒懂。"
+          ],
+          "how": [
+            "<strong>答题模板</strong>：这句话运用了<strong>【XX说明方法】</strong>，<strong>【对应作用词：准确/具体/突出/生动形象】</strong>地说明了（事物）<strong>【某某特点】</strong>。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：科普类课文与说明文阅读理解（如《太阳》《松鼠》《赵州桥》《什么比猎豹的速度更快》）。",
+            "<strong>作文实战</strong>：写《介绍一种事物》说明文时，至少用上 2–3 种说明方法就能拿高分。"
+          ],
+          "examples": [
+            "<strong>复合说明方法示范：</strong>“一百三十万个地球的体积才能抵得上一个太阳。”——同时用了<mark>列数字</mark>（一百三十万个）和<mark>作比较</mark>（地球与太阳比），准确又突出地说明了太阳体积非常大！"
+          ],
+          "pitfall": "<strong>“打比方” vs “比喻”</strong>本质上是同一件事，只是穿的马甲不同！在写景写人的文章问<strong>修辞手法</strong>时答“比喻”；在科普文章问<strong>说明方法</strong>时答“打比方”，千万别答串！",
+          "mnemonic": "科普说明四法宝：举例子具体、列数字准确、作比较突出、打比方生动；看清题干问修辞还是问说明！",
+          "miniQuiz": {
+            "q": "科普文《太阳》中写道：“太阳离我们约有一亿五千万千米远。到太阳上去，如果步行，日夜不停地走，差不多要走三千五百年。”这句话主要用了哪两种说明方法？",
+            "opts": [
+              "A. 举例子、列数字",
+              "B. 打比方、作比较",
+              "C. 排比、夸张"
+            ],
+            "ans": 0,
+            "exp": "选 A！“一亿五千万千米”“三千五百年”是列数字，“如果步行……要走三千五百年”是用步行的具体假设例子让人感受距离之远，属于举例子。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod5",
+      "num": "模块五",
+      "title": "阅读理解基本功",
+      "subtitle": "告别“每个字都认识，合起来不知道讲啥”",
+      "icon": "🔎",
+      "color": "#0369a1",
+      "intro": "很多孩子读长文章最怕两件事：一是概括段意变成照抄原文，二是遇到生词就卡住。掌握下面“概括三招”和“解词四法”，读长文章也能心里有底。",
+      "points": [
+        {
+          "id": "kp17",
+          "num": "知识点 17",
+          "title": "概括段意与主要内容“三招”",
+          "tagline": "摘句 · 合并 · 要素串联，三句话内说清全文",
+          "what": [
+            "把一大段话或整篇文章压缩成 <strong>1–3 句简洁通顺的话</strong>，保留最核心信息，删掉细节描写和废话。"
+          ],
+          "why": [
+            "考试必考“概括主要内容”；平时养成边读边概括的习惯，才不会读到后面忘了前面。"
+          ],
+          "how": [
+            "<strong>第一招：摘句法（最省力，优先用）</strong><br>如果这段有<strong>总起句、中心句或总结句</strong>，直接把那句话摘出来稍微整理通顺，就是段意！（适合总分结构的写景、状物段落）",
+            "<strong>第二招：合并法（分块拼装）</strong><br>一段话讲了两三层意思、没有现成中心句时，先把每层压缩成一小句，再用连接词拼在一起。",
+            "<strong>第三招：要素串联法（写事文章万能钥匙）</strong><br>只要是讲故事的文章，套进：<code>谁 + 在什么时候/什么地方 + 干了什么事（起因、经过）+ 结果怎么样</code>。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“用简洁的语言概括第X段段意”“这篇文章主要讲了一件什么事？”"
+          ],
+          "examples": [
+            "<strong>合并法示范：</strong>第1层写大熊猫外形憨态可掬，第2层写它爱吃竹子 → 合并：“这一段主要介绍了大熊猫可爱的外形和爱吃竹子的生活习性。”",
+            "<strong>要素法示范：</strong>“（时间）一个雨天，（谁）爷爷（干什么）坚持打伞送‘我’上学并把伞全歪向‘我’，（结果）自己淋湿了却笑着安慰‘我’。”"
+          ],
+          "pitfall": "概括主要内容要做到<strong>“不漏主角、不漏结果、不写对话与琐碎细节”</strong>，不要把人物说的话原封不动抄进去！",
+          "mnemonic": "概括段意用三招：有中心句直接摘，分几层写就合并，讲故事用六要素。",
+          "miniQuiz": {
+            "q": "概括一篇写事记叙文的主要内容时，下列哪一项是最容易被漏掉、但绝不能漏的？",
+            "opts": [
+              "A. 人物穿什么颜色的衣服",
+              "B. 事情的最终结果",
+              "C. 路边有几棵树"
+            ],
+            "ans": 1,
+            "exp": "选 B！写事文章的概括一定要有“主角 + 核心经过 + 最终结果”，少了结果就像听故事没听完结局。"
+          }
+        },
+        {
+          "id": "kp18",
+          "num": "知识点 18",
+          "title": "理解难词与难句“四法”",
+          "tagline": "不查字典，四招就能猜出八九不离十",
+          "what": [
+            "遇到没学过的生词，或阅读题要求“联系上下文解释加点词语/理解画线句子含义”时的实用拆解方法。"
+          ],
+          "why": [
+            "考试时不能查字典，课外阅读也不可能每见一个词就翻手机。学会结合字义和上下文推意，阅读速度会快一倍。"
+          ],
+          "how": [
+            "<strong>理解词语四法：</strong>",
+            "1. <strong>拆字组词法</strong>：把词拆成单字，各自组一个熟悉的词再合起来。<br>例：<strong>“巍峨”</strong>→ 巍（高大）+ 峨（高耸）→ 形容山或建筑高大雄伟。",
+            "2. <strong>近/反义词替换法</strong>：找熟悉近义词替换，或用“不 + 反义词”。<br>例：<strong>“蜿蜒”</strong>≈ 弯弯曲曲；<strong>“崎岖”</strong>= 不平坦。",
+            "3. <strong>联系上下文猜意法（看前后邻居）</strong>：作者往往已经在前后句里偷偷解释了这个词！",
+            "4. <strong>生活画面法</strong>：闭上眼把词放到生活场景里想象，用大白话说出脑海画面（如“手舞足蹈”“垂头丧气”）。",
+            "<strong>理解难句三步</strong>：先拆重点词义 → 再看有没有修辞（比喻/反问） → 最后答出它背后藏着的<strong>人物心情或文章道理</strong>（表层义 + 深层义）。"
+          ],
+          "where": [
+            "<strong>阅读理解</strong>：“联系上下文，解释下列词语的意思”“你是怎样理解画线句子的？”"
+          ],
+          "examples": [
+            "<strong>上下文猜词示范：</strong>“他刚跑完一千米，<mark>气喘吁吁</mark>，扶着膝盖大口大口地喘着粗气，连话都说不出来。”——后面的“大口大口喘粗气”直接把词义送到了嘴边！"
+          ],
+          "pitfall": "解释词语不能“原地打转”（❌ 解释“津津有味”写成“形容很有津津的味道”）；回答“理解难句”时不能只翻译字面意思，还要答出<strong>言外之意/深层情感</strong>！",
+          "mnemonic": "解词四法不用慌：拆单字、找近反、看邻居、想画面；解难句要答两层，先说字面再说心。",
+          "miniQuiz": {
+            "q": "句子“经过一番跋涉，同学们终于登上了山顶，俯瞰山下，所有房屋都小得像火柴盒。”用哪种方法最能快速猜出“俯瞰”的意思？",
+            "opts": [
+              "A. 拆字组词 + 联系上下文（站在山顶向下看）",
+              "B. 随便猜一个跟跑步有关的词",
+              "C. 把它当成动物名字"
+            ],
+            "ans": 0,
+            "exp": "选 A！“俯”是低下头，“瞰”是看；再结合上下文“登上山顶”“山下房屋像火柴盒”，立刻推导出“从高处往下看”。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mod6",
+      "num": "模块六",
+      "title": "句型转换与仿写实战",
+      "subtitle": "给句子“搭积木”，从换词到整段仿写",
+      "icon": "🧱",
+      "color": "#c2410c",
+      "intro": "学生不会仿写，通常是因为盯着原句发呆，不知道哪些词该留、哪些词该换。把仿写变成“留骨架 → 换积木 → 查毛病”三步游戏，再练熟扩缩句与句式转换，立刻就能上手！",
+      "points": [
+        {
+          "id": "kp19",
+          "num": "知识点 19",
+          "title": "仿写通用“三步拆解法”与四大雷区",
+          "tagline": "留骨架 · 换积木 · 查三关",
+          "what": [
+            "仿写不是照抄，也不是乱编，而是<strong>借用原句的“模具（结构、修辞、标点）”</strong>，装进自己观察到的<strong>新画面、新主题</strong>。"
+          ],
+          "why": [
+            "先学会模仿优秀作家的好句式，日积月累，写作文时自然就能出口成章。"
+          ],
+          "how": [
+            "1. <strong>第一步：留骨架（画横线）</strong>——把原句里的连接词、修辞标志词、固定句式和标点原封不动留下来，把具体事物、动作、形容词挖成空。",
+            "2. <strong>第二步：换积木（挑熟悉场景）</strong>——想一个新主题（晚霞、荷叶、礼花、操场），把积累的形容词、动词、重叠词填进空里。",
+            "3. <strong>第三步：查三关（出声念一遍）</strong>——① <strong>结构词性对不对</strong>（形容词对形容词，动词对动词）；② <strong>意思合不合理</strong>（比喻像不像）；③ <strong>语气感情搭不搭</strong>（问句配问句，赞美配赞美）。"
+          ],
+          "where": [
+            "<strong>语文基础知识与阅读拓展</strong>：“照样子，写句子”“仿照第X段写法写一段话”。",
+            "<strong>作文实战</strong>：直接套用课文好句式给作文润色加分。"
+          ],
+          "examples": [
+            "<strong>原句：</strong>天上的白云，有时像奔跑的骏马，有时像温顺的绵羊。",
+            "<strong>抽骨架：</strong>____的____，有时像____的____，有时像____的____。",
+            "<strong>仿写成品：</strong><mark>天边的晚霞，有时像燃烧的火海，有时像飘动的丝绸。</mark>"
+          ],
+          "pitfall": "<strong>四大扣分雷区：</strong><br>1. <strong>只换两三个字变“抄原句”</strong>（弯弯的月亮像小船 → ❌圆圆的月亮像大船；✅红红的太阳像火球）。<br>2. <strong>结构中途断档</strong>（春风吹绿了柳枝，吹红了桃花，吹醒了青蛙 → ❌秋风吹黄了树叶，吹落了花朵，大家都很开心；✅秋风吹黄了树叶，吹熟了稻谷，吹香了桂花）。<br>3. <strong>比喻牵强</strong>（❌厚厚的字典像一根细针；✅厚厚的字典像一块沉甸甸的砖头）。<br>4. <strong>感情色彩跑偏</strong>（原句赞美，仿句别写成吐槽）。",
+          "mnemonic": "仿写三步走：先抽模具留骨架，再选新题填积木，最后念读查三关！",
+          "miniQuiz": {
+            "q": "原句：“春风吹绿了柳枝，吹红了桃花，吹醒了青蛙。”下面哪句仿写最规范？",
+            "opts": [
+              "A. 秋风吹黄了树叶，吹红了枫叶，吹得我们很冷。",
+              "B. 秋风吹黄了稻田，吹红了苹果，吹香了桂花。",
+              "C. 春风吹绿了小草，吹红了玫瑰，吹醒了小熊。"
+            ],
+            "ans": 1,
+            "exp": "选 B！B 换掉了季节和全部事物，且三句严格保持“吹 + 形容词结果 + 名词”的整齐排比结构。A 第三句结构断档，C 仍沿用“春风、吹绿、吹红、吹醒”，过于像抄原句。"
+          }
+        },
+        {
+          "id": "kp20",
+          "num": "知识点 20",
+          "title": "扩句与缩句（一胖一瘦，相辅相成）",
+          "tagline": "扩句穿漂亮衣服，缩句留核心骨架",
+          "what": [
+            "<strong>扩句</strong>：在简单的“谁 + 干什么”基础上，加上<strong>时间、地点、样子（形容词）、怎么做的（动作/状态）</strong>，让句子变丰满。",
+            "<strong>缩句</strong>：把句子里所有修饰成分（“……的”“……地”“在什么地方/什么时候”）去掉，只留下最核心的<strong>“谁/什么 + 干什么/怎么样”</strong>。"
+          ],
+          "why": [
+            "<strong>扩句</strong>解决作文干瘪、没画面、凑不够字数的问题；<strong>缩句</strong>帮学生一眼抓住长难句的核心主干，读长文章不绕晕。"
+          ],
+          "how": [
+            "<strong>扩句提问法：</strong>原句 <code>小鸟唱歌。</code> → 什么时候？（清晨，）+ 什么样的小鸟？（几只机灵的小鸟）+ 在哪里？（在碧绿的树枝上）+ 怎么唱？（欢快地唱起了动听的歌。）",
+            "<strong>缩句“四保留”铁律（必背防扣分）：</strong>",
+            "1. <strong>保留主干</strong>（谁/什么 + 干什么/是什么/怎么样）。",
+            "2. <strong>保留“着、了、过”</strong>（去掉会改变时态！如“正在看着”→留“看着”，“飘落了下来”→留“飘落了”）。",
+            "3. <strong>保留否定词</strong>（“不、没、没有”绝不能删，删了意思全反！）。",
+            "4. <strong>保留完整专有名词</strong>（如“小红帽”不能缩成“帽”）。"
+          ],
+          "where": [
+            "<strong>基础题</strong>：“按要求扩写句子（至少扩两处）”“缩句”。",
+            "<strong>作文与阅读</strong>：作文修改时多用扩句，阅读抓长句主干时用缩句。"
+          ],
+          "examples": [
+            "<strong>扩句示范：</strong>小鸟唱歌。 → <mark>清晨，几只机灵的小鸟在碧绿的树枝上欢快地唱起了动听的歌。</mark>",
+            "<strong>缩句示范：</strong>可爱的妹妹在明亮的教室里认真地写着工整的毛笔字。 → <mark>妹妹写着毛笔字。</mark>（保留了“着”！）"
+          ],
+          "pitfall": "扩句不能改变原句本意（“小鸟唱歌”不能扩成“小鸟飞走了”）；缩句最常错在<strong>把“着、了、过”或“不、没”误删</strong>！",
+          "mnemonic": "扩句多问何时何地什么样，不改原意变丰满；缩句删掉的与地，着了过和否定词千万留！",
+          "miniQuiz": {
+            "q": "将句子“活泼的小松鼠在茂密的树林里悄悄地藏起了刚捡到的松果。”缩句，最准确的是？",
+            "opts": [
+              "A. 小松鼠藏松果。",
+              "B. 小松鼠藏起了松果。",
+              "C. 树林里藏起了松果。"
+            ],
+            "ans": 1,
+            "exp": "选 B！主干是“小松鼠 + 藏起了 + 松果”，必须保留表示动作完成的“了”，A 漏了“起了”，C 找错了主语。"
+          }
+        },
+        {
+          "id": "kp21",
+          "num": "知识点 21",
+          "title": "三大高频句型仿写模板（修辞 · 关联词 · 总分段落）",
+          "tagline": "常用“逻辑胶水”与可直接套用的高分支架",
+          "what": [
+            "掌握<strong>修辞句支架、六大常用关联词、总分段落支架</strong>这三大高频模板，几乎能搞定小学 90% 的仿写题。"
+          ],
+          "table": {
+            "headers": [
+              "逻辑关系",
+              "常用关联词",
+              "白话理解",
+              "仿写示范",
+              "避坑提醒"
+            ],
+            "rows": [
+              [
+                "并列关系",
+                "一边……一边…… / 既……又……",
+                "两件事同时做，或两个特点同时有",
+                "妈妈一边听歌，一边做饭。/ 这本书既有趣又长见识。",
+                "必须是能同时做的两件事（❌一边吃饭一边睡觉）"
+              ],
+              [
+                "递进关系",
+                "不仅……而且…… / 不但……还……",
+                "后半句比前半句更进一步",
+                "他不仅自己学会了，还耐心教同桌。",
+                "必须前轻后重，不能倒过来写"
+              ],
+              [
+                "转折关系",
+                "虽然……但是…… / 尽管……还是……",
+                "前后意思相反、出人意料",
+                "虽然下着大雨，但是大家还是准时到了。",
+                "前后意思必须有反差"
+              ],
+              [
+                "因果关系",
+                "因为……所以…… / 既然……就……",
+                "前面是原因，后面是结果",
+                "因为每天坚持练字，所以他的字越来越工整。",
+                "别把原因和结果写颠倒"
+              ],
+              [
+                "假设关系",
+                "如果……就…… / 即使……也……",
+                "还没发生，先假设一种情况",
+                "如果明天晴天，我们就去郊游。",
+                "“即使……也……”带有“就算那样也不怕”的让步语气"
+              ],
+              [
+                "条件关系",
+                "只要……就…… / 只有……才……",
+                "满足前面条件，才有后面结果",
+                "只要留心观察，就能发现身边的美。/ 只有坚持练习，才能练出好本领。",
+                "“只要…就…”门槛较低；“只有…才…”是唯一必要条件"
+              ]
+            ]
+          },
+          "why": [
+            "关联词就像连接两句话的“逻辑胶水”，选错胶水，整句话的意思就会拧巴；记住修辞和总分支架，动笔不再发呆。"
+          ],
+          "how": [
+            "<strong>修辞句支架：</strong>",
+            "• 比喻：<code>（事物）像（喻体），（补充画面/动作）。</code>",
+            "• 拟人：<code>（事物）+（人的动作/表情）+（干什么）。</code>",
+            "• 排比：<code>（总起），有的……，有的……，还有的……。</code>",
+            "<strong>总分段落支架：</strong><code>（总起句点特点）。（分写1）。（分写2）。（分写3）。</code>"
+          ],
+          "where": [
+            "<strong>基础题</strong>：填关联词、用关联词造句、照样子仿写排比/比喻/拟人句和总分段落。",
+            "<strong>作文实战</strong>：提升句子连贯度与段落层次感。"
+          ],
+          "examples": [
+            "<strong>总分段落仿写示范：</strong><mark>夏夜的池塘边像在开音乐会。</mark> 青蛙在荷叶上“呱呱”地唱高音，蟋蟀在草丛里“瞿瞿”地拉小提琴，知了在树梢上“知了知了”地伴奏，热闹极了！"
+          ],
+          "pitfall": "用“不仅……而且……”时，绝不能前重后轻（❌“他不仅得了全国冠军，还会做1+1”）；用“只有……才……”时不能写成“只有……就……”（搭配错位）！",
+          "mnemonic": "并列同时做，递进深一层，转折有反差，因果前因后果，假设未发生，条件看只要与只有。",
+          "miniQuiz": {
+            "q": "填入最恰当的关联词：“（　）刮风下雨，交警叔叔（　）坚守在十字路口指挥交通。”",
+            "opts": [
+              "A. 因为……所以……",
+              "B. 即使……也……",
+              "C. 只要……就……"
+            ],
+            "ans": 1,
+            "exp": "选 B！“即使……也……”表示假设让步（就算刮风下雨也不怕，依然坚守），最符合句意。"
+          }
+        },
+        {
+          "id": "kp22",
+          "num": "知识点 22",
+          "title": "三大高频句式转换（反问 · 把被句 · 转述句）",
+          "tagline": "记准步骤口诀，考试送分稳稳拿",
+          "what": [
+            "把同一句话换一种句式表达，但<strong>绝对不能改变原句本来的意思</strong>。小学阶段最常考三大转换：",
+            "1. <strong>陈述句 ↔ 反问句</strong>",
+            "2. <strong>“把”字句 ↔ “被”字句</strong>",
+            "3. <strong>直述句 → 转述句（去掉双引号，变成第三人转告）</strong>"
+          ],
+          "why": [
+            "懂得灵活切换句式，阅读时能秒懂反问句和转述句的真意，写作文时语气更有变化，考试基础题不丢分。"
+          ],
+          "how": [
+            "<strong>1. 陈述 ↔ 反问（口诀：一加一减、否定互换、改标点、读通检查）</strong><br>• 陈述→反问：加反问词（难道……吗？/怎么能……呢？），肯定变否定（或否定变肯定），句号改问号。<br>• 反问→陈述：去反问词与语气词，否定变肯定（或肯定变否定），问号改句号。",
+            "<strong>2. “把”字句 ↔ “被”字句（口诀：“把”换“被”，前后两个名词手拉手互换位置，后面动作原封不动！）</strong><br>• 把字句：<code>动作发出者 + 把 + 动作承受者 + 怎么样了</code><br>• 被字句：<code>动作承受者 + 被 + 动作发出者 + 怎么样了</code>",
+            "<strong>3. 直述句 → 转述句（四步走）</strong><br>① <strong>改标点</strong>：冒号（：）变逗号（，），去掉双引号（“ ”）。<br>② <strong>改人称</strong>：引号里的“我/我们”改为说话人或“他/她/他们”；“你/你们”改为听话人或“我/我们”。<br>③ <strong>调指示词</strong>：必要时把“这”改“那”，“来”改“去”。<br>④ <strong>通读检查</strong>：看看有没有“他/她”指代不清，容易混就直接写名字！"
+          ],
+          "where": [
+            "<strong>小学语文必考句型转换题</strong>（三至六年级每次月考、期中期末几乎必考）。"
+          ],
+          "examples": [
+            "<strong>反问转换：</strong>我们应该爱护花草树木。 ⇄ <mark>难道我们不应该爱护花草树木吗？</mark>",
+            "<strong>把/被转换：</strong><mark>大风</mark>把<mark>路边的小树</mark>吹倒了。 ⇄ <mark>路边的小树</mark>被<mark>大风</mark>吹倒了。",
+            "<strong>转述转换①：</strong>妈妈笑着对我说：“今天晚上，我带你去公园看灯会。” → 妈妈笑着对我说，今天晚上，<mark>她</mark>带<mark>我</mark>去公园看灯会。",
+            "<strong>转述转换②：</strong>小明对小红说：“你的橡皮掉在我的桌子下面了。” → 小明对小红说，<mark>小红（她）</mark>的橡皮掉在<mark>他</mark>的桌子下面了。"
+          ],
+          "pitfall": "改完句式后<strong>一定要大声读一遍！</strong>最常见的失误：① 反问改陈述忘了去“不”，导致意思完全相反；② 转述句忘了把冒号改逗号，或者人称改乱了！",
+          "mnemonic": "反问换否定改问号，把被互换两名词，转述去引号冒改逗、看清谁对谁说话！",
+          "miniQuiz": {
+            "q": "把直述句“王老师对明明说：‘你明天把作文本交给我。’”改成转述句，最清晰准确的是？",
+            "opts": [
+              "A. 王老师对明明说，你明天把作文本交给我。",
+              "B. 王老师对明明说，明明明天把作文本交给王老师（他）。",
+              "C. 王老师对明明说：“他明天把作文本交给他。”"
+            ],
+            "ans": 1,
+            "exp": "选 B！冒号改逗号、去掉双引号，“你”指听话人明明，“我”指说话人王老师（他），意思清楚无歧义。"
+          }
+        }
+      ]
+    }
+  ],
+  "quizBank": [
+    {
+      "mod": "mod1",
+      "kp": "kp1",
+      "tag": "总起句判断",
+      "q": "下列哪一段的第一句话是“总起句”？",
+      "opts": [
+        "昨天下午，我和爸爸去了动物园。我们先看了大象，又去喂了长颈鹿。",
+        "西沙群岛一带海水五光十色，瑰丽无比。有深蓝的，淡青的，浅绿的，杏黄的。",
+        "早上七点半，闹钟准时响了。我赶紧起床刷牙洗脸，背起书包往学校跑。"
+      ],
+      "ans": 1,
+      "exp": "第二项第一句“海水五光十色，瑰丽无比”概括了全段特点，后面列举各种颜色全在证明它，是标准总起句。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp2",
+      "tag": "段落结构",
+      "q": "一段话开头写“公园里的花真多啊！”，中间写“有的红如火，有的白似雪，有的黄若金”，结尾写“这么多美丽的花儿，真让人流连忘返！”。这是什么结构？",
+      "opts": [
+        "总—分结构",
+        "分—总结构",
+        "总—分—总结构"
+      ],
+      "ans": 2,
+      "exp": "开头总起特点，中间分写各种颜色的花，结尾再次总结赞美，属于“总—分—总”结构。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp3",
+      "tag": "写作顺序",
+      "q": "写《游览颐和园》，先写“进了东宫门”，再写“走过长廊”，接着写“来到万寿山脚下”，最后写“登上佛香阁”。这是按什么顺序写的？",
+      "opts": [
+        "时间顺序",
+        "空间/游览顺序",
+        "事情发展顺序",
+        "逻辑顺序"
+      ],
+      "ans": 1,
+      "exp": "跟着作者的脚步移动（进门→长廊→山脚→阁楼），属于空间/游览顺序（移步换景）。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp4",
+      "tag": "过渡句作用",
+      "q": "上一段写大熊猫外形憨态可掬，下一段开头写“大熊猫不仅长得可爱，吃起竹子来也很有趣”，接着写它怎么吃竹子。画线句的作用是？",
+      "opts": [
+        "总领全文",
+        "首尾呼应",
+        "承上启下（过渡）",
+        "点明中心"
+      ],
+      "ans": 2,
+      "exp": "“不仅长得可爱”承接上文，“吃起竹子来也很有趣”引出下文，起承上启下的过渡作用。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp5",
+      "tag": "首尾呼应",
+      "q": "文章开头写“书桌上一直摆着那个有点裂纹的小陶碗”，结尾写“如今它依然静静摆在书桌上，提醒着我那份珍贵的友谊”。这种写法的好处是？",
+      "opts": [
+        "首尾呼应，使文章结构严谨完整、情感更深",
+        "这是把开头又重复抄了一遍，显得啰嗦",
+        "只是为了凑字数"
+      ],
+      "ans": 0,
+      "exp": "开头和结尾围绕同一物品“小陶碗”遥相呼应，且结尾升华了情感，属于首尾呼应。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp6",
+      "tag": "详写与略写",
+      "q": "写作文《记一次难忘的拔河比赛》，为了做到详略得当，最应该详写哪一部分？",
+      "opts": [
+        "比赛前一天晚上早早睡觉的过程",
+        "比赛陷入僵持时，大家咬紧牙关、喊着口号齐心协力反败为胜的过程",
+        "比赛结束后排队回教室喝水的过程"
+      ],
+      "ans": 1,
+      "exp": "拔河陷入僵持并齐心协力取胜的瞬间最能突出“难忘”和团结精神，应当放慢镜头详写。"
+    },
+    {
+      "mod": "mod1",
+      "kp": "kp1",
+      "tag": "中心句辨析",
+      "q": "关于“总起句”和“中心句”的关系，下面哪种说法是对的？",
+      "opts": [
+        "总起句一定在段首，中心句也一定在段首",
+        "总起句一定是中心句，但中心句也可以在段中或段尾",
+        "总起句和中心句完全没有关系"
+      ],
+      "ans": 1,
+      "exp": "总起句是站在开头位置的中心句；而中心句位置灵活，既可以在开头（总起句），也可以在结尾（总结句）或中间。"
+    },
+    {
+      "mod": "mod2",
+      "kp": "kp7",
+      "tag": "外貌 vs 神态",
+      "q": "“她长着一双乌黑的大眼睛，梳着两条长长的麻花辫，总是穿着一件天蓝色的连衣裙。”这属于什么描写？",
+      "opts": [
+        "神态描写",
+        "外貌描写",
+        "心理描写",
+        "动作描写"
+      ],
+      "ans": 1,
+      "exp": "描写的是长期的相貌特征与衣着打扮，不是当下情绪引起的表情变化，属于外貌描写。"
+    },
+    {
+      "mod": "mod2",
+      "kp": "kp7",
+      "tag": "人物描写角度",
+      "q": "“听到自己入选校队的消息，他一下子从座位上蹦起来，双手高高举起，激动地挥舞着。”这句主要用了什么描写？",
+      "opts": [
+        "动作描写",
+        "外貌描写",
+        "环境描写",
+        "语言描写"
+      ],
+      "ans": 0,
+      "exp": "通过“蹦起来、高高举起、挥舞”一连串生动动词表现喜悦心情，是典型的动作描写。"
+    },
+    {
+      "mod": "mod2",
+      "kp": "kp7",
+      "tag": "心理描写",
+      "q": "“我站在领奖台下，心想：万一上台时被台阶绊倒了，全校同学都会笑话我吧？”这属于什么描写？",
+      "opts": [
+        "语言描写",
+        "神态描写",
+        "心理描写"
+      ],
+      "ans": 2,
+      "exp": "写出人物内心的担忧与想法（“心想……”），属于心理描写。"
+    },
+    {
+      "mod": "mod2",
+      "kp": "kp8",
+      "tag": "环境描写作用",
+      "q": "文章写主人公考试失利后独自走回家：“灰蒙蒙的天空飘起细雨，路边的柳枝无精打采地垂着头。”这处环境描写的作用是？",
+      "opts": [
+        "交代天气适合种树",
+        "烘托主人公失落、难过的心情",
+        "赞美雨中风景十分美丽"
+      ],
+      "ans": 1,
+      "exp": "“一切景语皆情语”，灰蒙蒙的天、细雨、无精打采的柳枝都在烘托主人公难过失落的心情。"
+    },
+    {
+      "mod": "mod3",
+      "kp": "kp9",
+      "tag": "区分事与情",
+      "q": "文章写母亲省吃俭用给孩子买书，却给自己缝补穿了五年的旧棉袄。回答“表达了怎样的思想感情”时，哪一种答法最准确？",
+      "opts": [
+        "表达了妈妈很节俭，穿了五年旧棉袄。",
+        "通过写妈妈省吃俭用为“我”买书的事，赞美了无私的母爱，表达了作者对妈妈的心疼与感激之情。",
+        "表达了作者非常喜欢看书的感情。"
+      ],
+      "ans": 1,
+      "exp": "A 只复述了“事”没说“情”；C 跑偏了重点；B 完整包含了“事件 + 品质 + 精准感情（心疼、感激）”。"
+    },
+    {
+      "mod": "mod3",
+      "kp": "kp9",
+      "tag": "读懂反常细节",
+      "q": "老师嗓子已经沙哑得快说不出话，可下课后依然耐心地留下来给生病落课的同学补习。从这个细节最能体会到什么感情？",
+      "opts": [
+        "对老师的敬佩与感激之情",
+        "对生病同学的责怪之情",
+        "对下课时间太短的抱怨"
+      ],
+      "ans": 0,
+      "exp": "“嗓子沙哑却依然耐心补课”是典型的感人细节，体现老师无私敬业，表达了深深的敬佩与感激。"
+    },
+    {
+      "mod": "mod3",
+      "kp": "kp9",
+      "tag": "思想与道理",
+      "q": "以下哪句话属于文章的“思想（道理）”而不是单纯的“事件”？",
+      "opts": [
+        "小男孩捡起地上的香蕉皮扔进了垃圾桶。",
+        "只要坚持不懈，再大的困难也终会被克服。",
+        "昨天下午我们班举行了朗诵比赛。"
+      ],
+      "ans": 1,
+      "exp": "A 和 C 都是客观发生的“事件”，B 是作者想传达的人生道理（思想）。"
+    },
+    {
+      "mod": "mod3",
+      "kp": "kp9",
+      "tag": "感情词匹配",
+      "q": "一篇写自己因为贪玩打碎了同学心爱的模型、事后非常后悔并主动道歉的文章，最贴切的思想感情关键词是？",
+      "opts": [
+        "陶醉、留恋",
+        "愧疚、反思、懂得勇于担当的道理",
+        "自豪、骄傲"
+      ],
+      "ans": 1,
+      "exp": "犯错后的情绪是“愧疚、懊悔”，主动道歉体现的是“反思与勇于承担责任”。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp10",
+      "tag": "真假比喻大陷阱",
+      "q": "下面哪一句话【不是】比喻句？",
+      "opts": [
+        "平静的西湖像一面明亮的大镜子。",
+        "夜空中的星星仿佛一颗颗眨眼的钻石。",
+        "这只小猫的眼睛圆圆的，像极了它妈妈。"
+      ],
+      "ans": 2,
+      "exp": "选 C！小猫和猫妈妈是同类事物之间的相似比较，不是不同类事物打比方，因此不是比喻句！"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp11",
+      "tag": "拟人辨析",
+      "q": "下列句子中，运用了“拟人”修辞的是？",
+      "opts": [
+        "蜜蜂在花丛中嗡嗡地飞来飞去采花蜜。",
+        "宁静的夜晚，只有那天上的星星正在窃窃私语。",
+        "这棵大榕树像一把撑开的绿色巨伞。"
+      ],
+      "ans": 1,
+      "exp": "选 B！“窃窃私语”（小声说悄悄话）是人的动作，赋予星星人的行为，属于拟人。A 是蜜蜂自然习性，C 是比喻。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp12b",
+      "tag": "比喻·拟人·托物言志",
+      "q": "课文《白杨》表面写戈壁滩上高大挺秀、不怕风沙的白杨树，实际上是在赞美扎根边疆、无私奉献的建设者。这运用了什么写作手法？",
+      "opts": [
+        "比喻",
+        "拟人",
+        "托物言志（借物喻人）",
+        "夸张"
+      ],
+      "ans": 2,
+      "exp": "借白杨树的特点来赞美人的高尚品格与志向，属于篇章级的写作手法——托物言志（借物喻人）。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp13",
+      "tag": "排比判断",
+      "q": "下面哪一句属于真正的“排比句”？",
+      "opts": [
+        "春天来了，花儿红了，草儿绿了。",
+        "爱心是一片照射在冬日的阳光，爱心是一泓出现在沙漠里的泉水，爱心是一首飘荡在夜空的歌谣。",
+        "他的声音大得像打雷一样。"
+      ],
+      "ans": 1,
+      "exp": "选 B！排比必须有三个及以上结构相似的句子并排；A 只有两句，不算排比；C 是夸张兼比喻。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp14",
+      "tag": "对比 vs 反复",
+      "q": "“曾经这里黄沙漫天、寸草不生；如今经过几代人的植树造林，这里已是绿树成荫、鸟语花香。”这句话主要用了什么手法？",
+      "opts": [
+        "对比",
+        "反复",
+        "设问",
+        "拟人"
+      ],
+      "ans": 0,
+      "exp": "将“曾经”的荒凉与“如今”的生机放在一起形成强烈反差，突出治沙成果之大，属于对比。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp15",
+      "tag": "疑问·设问·反问",
+      "q": "“浪费时间，难道不就是在浪费生命吗？”这句话属于哪种问句？",
+      "opts": [
+        "疑问句",
+        "设问句",
+        "反问句"
+      ],
+      "ans": 2,
+      "exp": "问中有答、不用回答（意思是：浪费时间就是在浪费生命），带“难道……吗”，用于加强语气，是反问句！"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp15",
+      "tag": "设问辨析",
+      "q": "“是谁把春天打扮得如此美丽？是勤劳的春风和细雨。”这句话运用了什么修辞？",
+      "opts": [
+        "反问",
+        "设问",
+        "疑问",
+        "夸张"
+      ],
+      "ans": 1,
+      "exp": "自问自答，引起读者注意并自然引出答案，是标准的设问句。"
+    },
+    {
+      "mod": "mod4",
+      "kp": "kp16",
+      "tag": "说明方法辨析",
+      "q": "在科普文《鲸》中写道：“鲸的鼻孔长在脑袋顶上，呼气的时候浮出海面，从鼻孔喷出来的气形成一股水柱，就像花园里的喷泉一样。”在【说明方法】角度，这句话用了？",
+      "opts": [
+        "列数字",
+        "打比方",
+        "作比较",
+        "举例子"
+      ],
+      "ans": 1,
+      "exp": "把鲸喷出的水柱比作花园里的喷泉，因为题目问的是说明文的【说明方法】，所以答“打比方”！"
+    },
+    {
+      "mod": "mod5",
+      "kp": "kp17",
+      "tag": "概括段意方法",
+      "q": "如果一个写景段落的开头已经有了非常明确的总起句，概括这一段段意最省力、最准确的方法是？",
+      "opts": [
+        "摘句法（直接提炼中心句/总起句）",
+        "把全段所有形容词抄一遍",
+        "只看最后一个标点符号"
+      ],
+      "ans": 0,
+      "exp": "有现成中心句或总起句的段落，优先使用“摘句法”直接提炼，既准确又省力。"
+    },
+    {
+      "mod": "mod5",
+      "kp": "kp18",
+      "tag": "上下文猜词",
+      "q": "“听到这个突如其来的好消息，全班同学【欢呼雀跃】，有的跳起来拍手，有的激动地大喊‘太棒了’！”根据上下文，“欢呼雀跃”的意思最接近？",
+      "opts": [
+        "像小鸟一样飞到天上去",
+        "高兴得大声欢呼、跳来跳去",
+        "安静地坐在座位上鼓掌"
+      ],
+      "ans": 1,
+      "exp": "结合后文“跳起来拍手”“激动地大喊”，再拆字“欢呼（高兴大喊）+ 雀跃（像麻雀一样跳起来）”，意思一目了然。"
+    },
+    {
+      "mod": "mod5",
+      "kp": "kp18",
+      "tag": "理解难句",
+      "q": "阅读题问“你是怎样理解画线句子的？”，要想拿满分，通常需要答出哪两层意思？",
+      "opts": [
+        "只需要把句子里的汉字数一遍",
+        "先说明句子的字面意思，再说出句子背后藏着的人物情感或文章道理（深层含义）",
+        "把这句话原封不动再抄一遍"
+      ],
+      "ans": 1,
+      "exp": "理解含义深刻的句子要做到“由表及里”，字面意思 + 背后情感/道理双管齐下才拿满分。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp20",
+      "tag": "缩句四保留",
+      "q": "将“热情的小红在宽敞的客厅里没有看见那只顽皮的小花猫。”缩句，最正确的是？",
+      "opts": [
+        "小红看见小花猫。",
+        "小红没有看见小花猫。",
+        "客厅里没有看见小花猫。"
+      ],
+      "ans": 1,
+      "exp": "缩句必须保留否定词“没有”！如果删掉“没有”，整句话意思就完全相反了。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp21",
+      "tag": "关联词辨析",
+      "q": "下面哪一句的关联词用得【有毛病】？",
+      "opts": [
+        "因为今天下大雪，所以运动会改期了。",
+        "哥哥不仅会修复杂的电脑，还会自己系鞋带。",
+        "只要你肯多读多练，写作水平就一定会提高。"
+      ],
+      "ans": 1,
+      "exp": "选 B！“不仅……而且……”是递进关系，必须前轻后重；“修电脑”比“系鞋带”难得多，不能倒过来写。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp21",
+      "tag": "条件关系关联词",
+      "q": "填入最合适的关联词：“（　）持之以恒地练习，（　）能把毛笔字写得苍劲有力。”",
+      "opts": [
+        "只要……才……",
+        "只有……才……",
+        "虽然……但是……"
+      ],
+      "ans": 1,
+      "exp": "选 B！“只有……才……”是固定搭配，表示唯一必要条件（A 属于搭配错位，C 是转折）。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp22",
+      "tag": "反问改陈述",
+      "q": "把反问句“这么珍贵的友谊，我们怎么能轻易放弃呢？”改成陈述句，正确的是？",
+      "opts": [
+        "这么珍贵的友谊，我们能轻易放弃。",
+        "这么珍贵的友谊，我们不能轻易放弃。",
+        "难道我们能轻易放弃这么珍贵的友谊吗？"
+      ],
+      "ans": 1,
+      "exp": "选 B！去掉反问词“怎么……呢”，肯定“能”改为否定“不能”，问号改句号，读一遍符合原意。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp22",
+      "tag": "把字句与被字句",
+      "q": "把“一阵狂风把院子里的花盆吹倒了。”改成“被”字句，正确的是？",
+      "opts": [
+        "院子里的花盆被一阵狂风吹倒了。",
+        "一阵狂风被院子里的花盆吹倒了。",
+        "院子里的花盆把一阵狂风吹倒了。"
+      ],
+      "ans": 0,
+      "exp": "选 A！“把”换“被”，前后两个名词（一阵狂风 / 院子里的花盆）互换位置，后面的“吹倒了”原封不动。"
+    },
+    {
+      "mod": "mod6",
+      "kp": "kp22",
+      "tag": "直述改转述",
+      "q": "把“爸爸对我说：‘明天我出差回来，给你带一本新故事书。’”改成转述句，正确的是？",
+      "opts": [
+        "爸爸对我说，明天我出差回来，给你带一本新故事书。",
+        "爸爸对我说，明天他出差回来，给我带一本新故事书。",
+        "爸爸对我说：“明天他出差回来，给我带一本新故事书。”"
+      ],
+      "ans": 1,
+      "exp": "选 B！冒号改逗号、去双引号，“我”改为“他”（爸爸），“你”改为“我”（听话人）。"
+    }
+  ],
+  "builders": [
+    {
+      "id": "b1",
+      "name": "比喻句搭积木",
+      "tag": "模块四 · 修辞仿写",
+      "model": "弯弯的月亮像一条小船，静静地漂在夜空中。",
+      "parts": [
+        {
+          "type": "input",
+          "ph": "什么样子（如：圆圆的）",
+          "val": "圆圆的"
+        },
+        {
+          "type": "input",
+          "ph": "本体事物（如：荷叶）",
+          "val": "荷叶"
+        },
+        {
+          "type": "text",
+          "val": "像"
+        },
+        {
+          "type": "input",
+          "ph": "喻体（如：一把绿色的大伞）",
+          "val": "一把绿色的大伞"
+        },
+        {
+          "type": "text",
+          "val": "，"
+        },
+        {
+          "type": "input",
+          "ph": "补充画面（如：为小鱼挡住了烈日）",
+          "val": "为小鱼挡住了火辣辣的太阳"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：本体和喻体是不是不同类？它们有没有形状或颜色的相似点？"
+    },
+    {
+      "id": "b2",
+      "name": "拟人句搭积木",
+      "tag": "模块四 · 修辞仿写",
+      "model": "春风轻轻地抚摸着大地，唤醒了沉睡的小草。",
+      "parts": [
+        {
+          "type": "input",
+          "ph": "景物/事物（如：秋风）",
+          "val": "秋风"
+        },
+        {
+          "type": "input",
+          "ph": "人的表情/姿态（如：调皮地）",
+          "val": "调皮地"
+        },
+        {
+          "type": "input",
+          "ph": "人的动作（如：吹过树梢，拉着树叶）",
+          "val": "拉着金黄的树叶"
+        },
+        {
+          "type": "text",
+          "val": "，"
+        },
+        {
+          "type": "input",
+          "ph": "像人一样做什么（如：跳起了圆舞曲）",
+          "val": "跳起了欢快的圆舞曲"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：有没有用上只有人才会做的动作、表情或说话方式？"
+    },
+    {
+      "id": "b3",
+      "name": "总—分排比段搭积木",
+      "tag": "模块一 & 六 · 段落仿写",
+      "model": "下课了，操场上真热闹！有的在跳绳，有的在踢毽子，还有的在玩老鹰捉小鸡。",
+      "parts": [
+        {
+          "type": "input",
+          "ph": "总起句（点明一个特点）",
+          "val": "公园里的菊花开了，真美啊"
+        },
+        {
+          "type": "text",
+          "val": "！有的"
+        },
+        {
+          "type": "input",
+          "ph": "分写1",
+          "val": "淡雅洁白，像天上的云朵"
+        },
+        {
+          "type": "text",
+          "val": "，有的"
+        },
+        {
+          "type": "input",
+          "ph": "分写2",
+          "val": "金黄灿烂，像闪烁的星星"
+        },
+        {
+          "type": "text",
+          "val": "，还有的"
+        },
+        {
+          "type": "input",
+          "ph": "分写3",
+          "val": "紫红如霞，散发着阵阵清香"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：后面三句分写是不是全都在证明第一句总起句的特点？"
+    },
+    {
+      "id": "b4",
+      "name": "关联词逻辑搭积木",
+      "tag": "模块六 · 关联词仿写",
+      "model": "虽然外面下着大雨，但是大家还是准时到了学校。",
+      "parts": [
+        {
+          "type": "select",
+          "options": [
+            "虽然|但是",
+            "不仅|而且",
+            "因为|所以",
+            "如果|就",
+            "只有|才",
+            "即使|也",
+            "一边|一边"
+          ]
+        },
+        {
+          "type": "input",
+          "ph": "前半句内容",
+          "val": "这道阅读题有点难"
+        },
+        {
+          "type": "text",
+          "val": "，"
+        },
+        {
+          "type": "pair_second"
+        },
+        {
+          "type": "input",
+          "ph": "后半句内容",
+          "val": "我认真读了两遍就找到了答案"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：前后两半句的逻辑关系（转折/递进/因果/条件）和选中的关联词是否吻合？"
+    },
+    {
+      "id": "b5",
+      "name": "一步步“扩句”变丰满",
+      "tag": "模块六 · 扩句训练",
+      "model": "小鸟唱歌。 → 清晨，几只机灵的小鸟在碧绿的树枝上欢快地唱起了动听的歌。",
+      "parts": [
+        {
+          "type": "input",
+          "ph": "什么时候（如：清晨，）",
+          "val": "清晨，"
+        },
+        {
+          "type": "input",
+          "ph": "什么样子的（如：几只机灵的）",
+          "val": "几只机灵的"
+        },
+        {
+          "type": "input",
+          "ph": "主语（谁/什么）",
+          "val": "小鸟"
+        },
+        {
+          "type": "input",
+          "ph": "在哪里（如：在碧绿的树枝上）",
+          "val": "在碧绿的树枝上"
+        },
+        {
+          "type": "input",
+          "ph": "怎么做的（如：欢快地）",
+          "val": "欢快地"
+        },
+        {
+          "type": "input",
+          "ph": "干什么（如：唱起了动听的歌）",
+          "val": "唱起了动听的歌"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：加上时间、地点、样子和状态后，有没有保持原句的主干意思不变？"
+    },
+    {
+      "id": "b6",
+      "name": "托物言志结尾升华搭积木",
+      "tag": "模块四 · 作文高分结尾",
+      "model": "我喜欢梅花，不仅因为它傲雪绽放，更让我懂得：做人遇到困难不能低头，要坚守骨气。",
+      "parts": [
+        {
+          "type": "text",
+          "val": "我喜欢"
+        },
+        {
+          "type": "input",
+          "ph": "事物（如：小草/竹子/花生）",
+          "val": "花生"
+        },
+        {
+          "type": "text",
+          "val": "，不仅因为它"
+        },
+        {
+          "type": "input",
+          "ph": "物的特点（如：把果实埋在地底不炫耀）",
+          "val": "把果实埋在地底从不炫耀"
+        },
+        {
+          "type": "text",
+          "val": "，更让我懂得：做人也应该"
+        },
+        {
+          "type": "input",
+          "ph": "人的品格/志向（如：踏踏实实、做有用的人）",
+          "val": "脚踏实地、默默奉献，做一个对别人有用的人"
+        },
+        {
+          "type": "text",
+          "val": "。"
+        }
+      ],
+      "tip": "检查：物的特点和后面做人的道理之间，是不是自然相通的？"
+    }
+  ]
+};
+
+(function() {
+  'use strict';
+
+  const STORAGE_SEL_KEY = 'emsi_reading_guide_sel_v1';
+  const STORAGE_SENT_KEY = 'emsi_reading_guide_sents_v1';
+
+  const MODULES = APP_DATA.modules;
+  const QUIZ_BANK = APP_DATA.quizBank;
+  const BUILDERS = APP_DATA.builders;
+
+  const KP_MAP = new Map();
+  MODULES.forEach((m, mIdx) => {
+    m.points.forEach((p, pIdx) => {
+      KP_MAP.set(p.id, { ...p, modId: m.id, modIdx: mIdx, modNum: m.num, modTitle: m.title, modIcon: m.icon, modColor: m.color, pIdx });
+    });
+  });
+
+  let activeModIdx = 0;
+  let searchQuery = '';
+  let hideSecrets = false;
+  let selectedKpIds = new Set();
+  let activeBuilderIdx = 0;
+  let savedSentences = [];
+  let lastPreviewDataUrl = '';
+  let lastPreviewFilename = 'EMSI语文复习重点.png';
+  let lastViewBeforeQuiz = 'browse';
+
+  let quizState = { items: [], idx: 0, score: 0, answered: false, wrong: [] };
+
+  /* ================= 工具函数 ================= */
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function stripHtml(html) {
+    return String(html || '')
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+      .trim();
+  }
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+  window.closeModal = function(id) {
+    document.getElementById(id).classList.remove('show');
+  };
+
+  function loadStorage() {
+    try {
+      const s = localStorage.getItem(STORAGE_SEL_KEY);
+      if (s) {
+        const arr = JSON.parse(s);
+        if (Array.isArray(arr)) arr.forEach(id => { if (KP_MAP.has(id)) selectedKpIds.add(id); });
+      }
+      const sents = localStorage.getItem(STORAGE_SENT_KEY);
+      if (sents) {
+        const arr = JSON.parse(sents);
+        if (Array.isArray(arr)) savedSentences = arr;
+      }
+    } catch (e) {}
+  }
+  function saveSelection() {
+    try { localStorage.setItem(STORAGE_SEL_KEY, JSON.stringify(Array.from(selectedKpIds))); } catch (e) {}
+  }
+  function saveSentencesStorage() {
+    try { localStorage.setItem(STORAGE_SENT_KEY, JSON.stringify(savedSentences)); } catch (e) {}
+  }
+
+  /* ================= 视图切换 ================= */
+  window.switchView = function(name) {
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.getElementById('navBuilderBtn').classList.toggle('active-nav', name === 'builder');
+    updateSelectionUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  /* ================= 视图 1：讲义主浏览 ================= */
+  function renderModuleTabs() {
+    const mod = MODULES[activeModIdx];
+    document.documentElement.style.setProperty('--mod-accent', mod.color);
+    document.getElementById('moduleTabs').innerHTML = MODULES.map((m, idx) => `
+      <button type="button"
+              class="module-tab ${idx === activeModIdx && !searchQuery ? 'active' : ''}"
+              style="--tab-color:${m.color}"
+              onclick="selectModule(${idx})">
+        <div class="mod-tab-num">
+          <span>${m.icon} ${m.num}</span>
+          <span>${m.points.length} 项</span>
+        </div>
+        <div class="mod-tab-title">${escapeHtml(m.title)}</div>
+        <div class="mod-tab-sub">${escapeHtml(m.subtitle)}</div>
+      </button>
+    `).join('');
+  }
+
+  window.selectModule = function(idx) {
+    activeModIdx = idx;
+    if (searchQuery) {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('show');
+    }
+    renderBrowseAll();
+  };
+
+  function renderJumpBar() {
+    const bar = document.getElementById('kpJumpBar');
+    if (searchQuery) {
+      bar.style.display = 'none';
+      return;
+    }
+    bar.style.display = 'flex';
+    const mod = MODULES[activeModIdx];
+    bar.innerHTML = `<span class="kp-jump-label">本模块直达：</span>` +
+      mod.points.map(p => `
+        <button type="button" class="jump-pill" onclick="jumpToKp('${p.id}')">${escapeHtml(p.num)} · ${escapeHtml(p.title.split('（')[0])}</button>
+      `).join('');
+  }
+
+  window.jumpToKp = function(id) {
+    const el = document.getElementById('card_' + id);
+    if (!el) return;
+    el.setAttribute('open', '');
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  function buildKpCardHtml(kp, openDefault, showModTag) {
+    const isSel = selectedKpIds.has(kp.id);
+    const modColor = kp.modColor || '#1a4a8e';
+
+    let tableHtml = '';
+    if (kp.table) {
+      tableHtml = `
+        <div class="kp-table-wrap">
+          <table class="kp-table" style="--kp-color:${modColor}">
+            <thead><tr>${kp.table.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+            <tbody>
+              ${kp.table.rows.map(r => `<tr>${r.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    let miniQuizHtml = '';
+    if (kp.miniQuiz) {
+      miniQuizHtml = `
+        <div class="mini-quiz-box" id="mq_${kp.id}">
+          <div class="mini-quiz-head">
+            <span>✍️ 随堂微判断 · 即学即练</span>
+            <button type="button" class="jump-pill" style="padding:3px 9px; font-size:12px;" onclick="resetMiniQuiz('${kp.id}')">重做</button>
+          </div>
+          <div class="mini-quiz-q">${escapeHtml(kp.miniQuiz.q)}</div>
+          <div class="mini-opts">
+            ${kp.miniQuiz.opts.map((opt, idx) => `
+              <button type="button" class="mini-opt-btn" onclick="answerMiniQuiz('${kp.id}', ${idx}, this)">${escapeHtml(opt)}</button>
+            `).join('')}
+          </div>
+          <div class="mini-exp" id="mq_exp_${kp.id}"></div>
+        </div>
+      `;
+    }
+
+    return `
+      <details class="kp-card ${isSel ? 'selected-kp' : ''}" id="card_${kp.id}" style="--kp-color:${modColor}" ${openDefault ? 'open' : ''}>
+        <summary>
+          <div class="kp-sum-left">
+            <span class="kp-check-btn" title="勾选/取消加入今日选讲清单" onclick="event.preventDefault(); event.stopPropagation(); toggleSelectKp('${kp.id}')">✓</span>
+            <span class="kp-badge">${showModTag ? escapeHtml(kp.modNum + ' · ') : ''}${escapeHtml(kp.num)}</span>
+            <div class="kp-title-wrap">
+              <h3 class="kp-title">${escapeHtml(kp.title)}</h3>
+              <div class="kp-tagline">${escapeHtml(kp.tagline)}</div>
+            </div>
+          </div>
+          <span class="kp-arrow">▶</span>
+        </summary>
+        <div class="kp-body">
+          <div class="kp-grid-4">
+            <div class="info-box" style="--box-accent:#1a4a8e;">
+              <h4>📌 是什么</h4>
+              <ul>${kp.what.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="info-box" style="--box-accent:#0f766e;">
+              <h4>💡 为什么这么用</h4>
+              <ul>${kp.why.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="info-box" style="--box-accent:#4338ca;">
+              <h4>🧭 怎么找 / 怎么用</h4>
+              <ul>${kp.how.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+            <div class="info-box" style="--box-accent:#9333ea;">
+              <h4>🎯 用到哪（阅读与写作）</h4>
+              <ul>${kp.where.map(x => `<li>${x}</li>`).join('')}</ul>
+            </div>
+          </div>
+
+          ${tableHtml}
+
+          <div class="example-box">
+            <h4>📖 举例与分析</h4>
+            ${kp.examples.map(ex => `<p>${ex}</p>`).join('')}
+          </div>
+
+          <div class="pitfall-box">
+            <strong class="pit-head">⚠️ 常见避坑提醒</strong>
+            <div class="secret-blur" onclick="this.classList.toggle('revealed')">${kp.pitfall}</div>
+          </div>
+
+          <div class="mnemonic-box">
+            <div style="flex:1;">
+              🌟 课堂记忆口诀：<span class="secret-blur" onclick="this.classList.toggle('revealed')">${escapeHtml(kp.mnemonic)}</span>
+            </div>
+            <button type="button" class="jump-pill" style="background:#fff; border-color:#f59e0b; color:#92400e;" onclick="speakKpMnemonic('${kp.id}')">🔊 朗读口诀</button>
+          </div>
+
+          ${miniQuizHtml}
+        </div>
+      </details>
+    `;
+  }
+
+  function renderBrowseContent() {
+    const container = document.getElementById('browseContent');
+
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const matched = [];
+      for (const kp of KP_MAP.values()) {
+        const hay = [
+          kp.modTitle, kp.num, kp.title, kp.tagline,
+          ...kp.what, ...kp.why, ...kp.how, ...kp.where, ...kp.examples,
+          kp.pitfall, kp.mnemonic,
+          kp.table ? JSON.stringify(kp.table) : ''
+        ].join(' ').toLowerCase();
+        if (hay.includes(q)) matched.push(kp);
+      }
+      if (matched.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div style="font-size:40px;">🔎</div><h3>没有找到与“${escapeHtml(searchQuery)}”相关的知识点</h3><p>换一个关键词试试，比如“总起句、比喻、拟人、托物言志、反问、缩句”。</p></div>`;
+        return;
+      }
+      container.innerHTML = `
+        <div class="module-banner" style="--mod-accent:#1a4a8e;">
+          <div>
+            <h2>🔎 跨模块搜索“${escapeHtml(searchQuery)}”：共找到 ${matched.length} 个知识点</h2>
+            <p>已自动展开全部匹配卡片，点击左上角方框即可加入今日选讲清单。</p>
+          </div>
+          <button type="button" class="pill-btn" onclick="clearSearch()">✕ 清空搜索</button>
+        </div>
+        ${matched.map(kp => buildKpCardHtml(kp, true, true)).join('')}
+      `;
+      return;
+    }
+
+    const mod = MODULES[activeModIdx];
+    const modKps = mod.points.map(p => KP_MAP.get(p.id));
+    const selCount = modKps.filter(k => selectedKpIds.has(k.id)).length;
+    const allSel = selCount === modKps.length;
+
+    container.innerHTML = `
+      <div class="module-banner" style="--mod-accent:${mod.color};">
+        <div style="flex:1; min-width:260px;">
+          <h2>${mod.icon} ${escapeHtml(mod.num)}：${escapeHtml(mod.title)} <span style="font-size:14px; font-weight:600; color:#64748b;">（${escapeHtml(mod.subtitle)}）</span></h2>
+          <p>${escapeHtml(mod.intro)}</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="toggleModuleSelection(${activeModIdx}, ${!allSel})">
+            ${allSel ? '☐ 取消全选本模块' : `☑ 全选本模块 (${modKps.length}项)`}
+          </button>
+        </div>
+      </div>
+      ${modKps.map((kp, i) => buildKpCardHtml(kp, i === 0, false)).join('')}
+    `;
+  }
+
+  function renderBrowseAll() {
+    renderModuleTabs();
+    renderJumpBar();
+    renderBrowseContent();
+    updateSelectionUI();
+  }
+
+  /* 卡片内微测验交互 */
+  window.answerMiniQuiz = function(kpId, pickedIdx, btn) {
+    const kp = KP_MAP.get(kpId);
+    if (!kp || !kp.miniQuiz) return;
+    const box = document.getElementById('mq_' + kpId);
+    const btns = box.querySelectorAll('.mini-opt-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === kp.miniQuiz.ans) b.classList.add('correct');
+    });
+    const exp = document.getElementById('mq_exp_' + kpId);
+    if (pickedIdx === kp.miniQuiz.ans) {
+      exp.className = 'mini-exp show ok';
+      exp.textContent = '🎉 回答正确！' + kp.miniQuiz.exp;
+    } else {
+      btn.classList.add('wrong');
+      exp.className = 'mini-exp show bad';
+      exp.textContent = '💡 再看看解析：' + kp.miniQuiz.exp;
+    }
+  };
+
+  window.resetMiniQuiz = function(kpId) {
+    const box = document.getElementById('mq_' + kpId);
+    if (!box) return;
+    box.querySelectorAll('.mini-opt-btn').forEach(b => {
+      b.disabled = false;
+      b.classList.remove('correct', 'wrong');
+    });
+    const exp = document.getElementById('mq_exp_' + kpId);
+    exp.className = 'mini-exp';
+    exp.textContent = '';
+  };
+
+  /* 工具栏功能 */
+  window.toggleAllDetails = function(openState) {
+    document.querySelectorAll('#browseContent details.kp-card').forEach(el => {
+      if (openState) el.setAttribute('open', '');
+      else el.removeAttribute('open');
+    });
+  };
+  window.toggleHideSecrets = function() {
+    hideSecrets = !hideSecrets;
+    document.body.classList.toggle('hide-secrets', hideSecrets);
+    document.querySelectorAll('.secret-blur').forEach(el => el.classList.remove('revealed'));
+    const btn = document.getElementById('btnHideSecrets');
+    btn.classList.toggle('active', hideSecrets);
+    btn.textContent = hideSecrets ? '👁️ 显示全部口诀与避坑' : '🙈 遮挡口诀与避坑';
+    if (hideSecrets) showToast('已开启提问模式：点击模糊文字可单独揭晓');
+  };
+  window.onSearchInput = function() {
+    searchQuery = document.getElementById('searchInput').value.trim();
+    document.getElementById('searchClearBtn').classList.toggle('show', searchQuery.length > 0);
+    renderBrowseAll();
+  };
+  window.clearSearch = function() {
+    searchQuery = '';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchClearBtn').classList.remove('show');
+    renderBrowseAll();
+  };
+
+  /* ================= 勾选管理 ================= */
+  window.toggleSelectKp = function(id) {
+    if (selectedKpIds.has(id)) selectedKpIds.delete(id);
+    else selectedKpIds.add(id);
+    saveSelection();
+    updateSelectionUI();
+
+    const card = document.getElementById('card_' + id);
+    if (card) card.classList.toggle('selected-kp', selectedKpIds.has(id));
+    if (document.getElementById('view-selected').classList.contains('active')) {
+      renderSelectedView();
+    }
+  };
+
+  window.toggleModuleSelection = function(modIdx, flag) {
+    const mod = MODULES[modIdx];
+    mod.points.forEach(p => flag ? selectedKpIds.add(p.id) : selectedKpIds.delete(p.id));
+    saveSelection();
+    renderBrowseAll();
+    showToast(flag ? `已将「${mod.title}」全部 ${mod.points.length} 项加入今日选讲清单` : `已取消「${mod.title}」选中`);
+  };
+
+  window.clearAllSelected = function() {
+    if (selectedKpIds.size === 0) return;
+    if (!confirm(`确定清空已选中的 ${selectedKpIds.size} 个知识点吗？`)) return;
+    selectedKpIds.clear();
+    saveSelection();
+    renderBrowseAll();
+    if (document.getElementById('view-selected').classList.contains('active')) renderSelectedView();
+    showToast('已清空今日选讲清单');
+  };
+
+  function getGroupedSelectedKps() {
+    const groups = [];
+    for (const m of MODULES) {
+      const picked = m.points.filter(p => selectedKpIds.has(p.id)).map(p => KP_MAP.get(p.id));
+      if (picked.length > 0) {
+        groups.push({ mod: m, points: picked });
+      }
+    }
+    return { groups, totalCount: selectedKpIds.size };
+  }
+
+  function updateSelectionUI() {
+    const { groups, totalCount } = getGroupedSelectedKps();
+    document.getElementById('topSelCount').textContent = totalCount;
+    document.getElementById('floatSelCount').textContent = totalCount;
+    document.getElementById('floatModCount').textContent = groups.length;
+    const inBrowse = document.getElementById('view-browse').classList.contains('active');
+    document.getElementById('floatingBar').classList.toggle('show', totalCount > 0 && inBrowse);
+  }
+
+  /* ================= 视图 2：今日选讲清单 ================= */
+  window.openSelectedView = function() {
+    switchView('selected');
+    renderSelectedView();
+  };
+
+  function renderSelectedView() {
+    const { groups, totalCount } = getGroupedSelectedKps();
+    document.getElementById('selSummaryText').textContent =
+      `已按原讲义归类：共 ${totalCount} 个知识点 · ${groups.length} 个模块`;
+
+    const box = document.getElementById('selectedGroupedContent');
+    if (totalCount === 0) {
+      box.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:44px;">⭐</div>
+          <h3>您还没有勾选今天要讲的知识点</h3>
+          <p style="margin:8px 0 16px;">返回讲义，点击任意知识点卡片左上角的复选框（或点「全选本模块」），即可按模块汇总到这里并一键导出高清复习图！</p>
+          <button type="button" class="pill-btn active" onclick="switchView('browse')">← 返回讲义去挑选</button>
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = groups.map(g => `
+      <div class="sel-mod-block">
+        <div class="sel-mod-head" style="background:${g.mod.color}">
+          <span>${g.mod.icon} ${escapeHtml(g.mod.num)}：${escapeHtml(g.mod.title)}</span>
+          <span style="font-size:13px; opacity:0.92;">已选 ${g.points.length} 项</span>
+        </div>
+        ${g.points.map(kp => `
+          <div class="sel-kp-item">
+            <div class="sel-kp-top">
+              <h4><span style="color:${g.mod.color};">${escapeHtml(kp.num)}</span> · ${escapeHtml(kp.title)}</h4>
+              <button type="button" class="jump-pill" style="color:#dc2626; border-color:#fecaca;" onclick="toggleSelectKp('${kp.id}')">✕ 移出</button>
+            </div>
+            <div style="font-size:13.5px; color:#475569; margin-bottom:6px;">
+              <strong>一句话核心：</strong>${escapeHtml(kp.tagline)}
+            </div>
+            <div style="font-size:13.5px; color:#334155; margin-bottom:6px;">
+              <strong>📌 是什么：</strong>${kp.what.map(stripHtml).join(' ')}
+            </div>
+            <div style="font-size:13.5px; color:#334155; margin-bottom:6px;">
+              <strong>🧭 怎么用：</strong>${kp.how.map(stripHtml).join(' ')}
+            </div>
+            <div style="font-size:13.5px; color:#991b1b; background:#fef2f2; padding:7px 11px; border-radius:8px; margin-bottom:6px;">
+              <strong>⚠️ 避坑：</strong>${stripHtml(kp.pitfall)}
+            </div>
+            <div style="font-size:13.5px; color:#78350f; background:#fff9db; padding:7px 11px; border-radius:8px; font-weight:700;">
+              🌟 口诀：${escapeHtml(kp.mnemonic)}
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  /* ================= 原生 Canvas 2× 高清复习图导出引擎 ================= */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    const paragraphs = String(text || '').split('\n');
+    const lines = [];
+    for (const para of paragraphs) {
+      if (!para.trim()) continue;
+      let cur = '';
+      for (let i = 0; i < para.length; i++) {
+        const ch = para[i];
+        const test = cur + ch;
+        if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+          lines.push(cur);
+          cur = ch;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+    }
+    return lines;
+  }
+
+  function generateHandoutCanvas() {
+    const { groups, totalCount } = getGroupedSelectedKps();
+    if (totalCount === 0) {
+      showToast('请先勾选至少 1 个知识点再导出图片！');
+      return null;
+    }
+
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI 小学语文 · 今日阅读与写作重点').trim();
+    const subtitle = (document.getElementById('imgSubInput').value || '').trim();
+    const mode = document.getElementById('imgDetailSelect').value; // summary | full | mnemonic
+    const themeKey = document.getElementById('imgThemeSelect').value;
+
+    const themes = {
+      emsi: {
+        bg: '#f1f5f9', hTop: '#0f2e5e', hBot: '#1a4a8e', accent: '#f1c40f',
+        hText: '#ffffff', subText: '#dbeafe', cardBg: '#ffffff', cardBorder: '#cbd5e1',
+        text: '#1e293b', muted: '#475569', mnemBg: '#fff9db', mnemBorder: '#f1c40f', mnemText: '#78350f',
+        pitBg: '#fef2f2', pitBorder: '#ef4444', pitText: '#991b1b', exBg: '#f0f9ff', exBorder: '#38bdf8',
+        useModColor: true
+      },
+      mint: {
+        bg: '#f0fdf4', hTop: '#065f46', hBot: '#0f766e', accent: '#fcd34d',
+        hText: '#ffffff', subText: '#ccfbf1', cardBg: '#ffffff', cardBorder: '#bbf7d0',
+        text: '#064e3b', muted: '#3f6212', mnemBg: '#fefce8', mnemBorder: '#eab308', mnemText: '#713f12',
+        pitBg: '#fef2f2', pitBorder: '#ef4444', pitText: '#991b1b', exBg: '#ecfeff', exBorder: '#06b6d4',
+        useModColor: false, fixedColor: '#0f766e'
+      },
+      print: {
+        bg: '#ffffff', hTop: '#ffffff', hBot: '#ffffff', accent: '#1e293b',
+        hText: '#0f172a', subText: '#475569', cardBg: '#ffffff', cardBorder: '#94a3b8',
+        text: '#000000', muted: '#334155', mnemBg: '#f8fafc', mnemBorder: '#475569', mnemText: '#0f172a',
+        pitBg: '#f8fafc', pitBorder: '#64748b', pitText: '#0f172a', exBg: '#ffffff', exBorder: '#94a3b8',
+        useModColor: false, fixedColor: '#1e293b', isPrint: true
+      }
+    };
+    const T = themes[themeKey] || themes.emsi;
+
+    const W = 1160;
+    const padX = 44;
+    const innerW = W - padX * 2;
+    const textMaxW = innerW - 44;
+    const fontFamily = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif';
+
+    // 临时 canvas 用于测量文本换行
+    const mCanvas = document.createElement('canvas');
+    const mCtx = mCanvas.getContext('2d');
+
+    const headerH = subtitle ? 132 : 108;
+    const footerH = 60;
+    let curY = headerH + 26;
+    const drawOps = [];
+
+    for (const g of groups) {
+      const mColor = T.useModColor ? g.mod.color : (T.fixedColor || '#1a4a8e');
+      const blockStartY = curY;
+      curY += 50; // 模块彩色顶条
+
+      const kpPlans = [];
+      for (const kp of g.points) {
+        const kpY = curY;
+        const segments = [];
+        curY += 14;
+
+        // 标题行
+        const headText = `${kp.num} · ${kp.title}`;
+        mCtx.font = `800 20px ${fontFamily}`;
+        const headLines = wrapLines(mCtx, headText, textMaxW);
+        segments.push({ type: 'title', lines: headLines, y: curY });
+        curY += headLines.length * 28 + 6;
+
+        // 一句话核心
+        mCtx.font = `600 15px ${fontFamily}`;
+        const tagLines = wrapLines(mCtx, `核心要点：${kp.tagline}`, textMaxW);
+        segments.push({ type: 'tagline', lines: tagLines, y: curY });
+        curY += tagLines.length * 22 + 10;
+
+        if (mode !== 'mnemonic') {
+          // 是什么
+          mCtx.font = `500 15.5px ${fontFamily}`;
+          const whatLines = wrapLines(mCtx, `📌 是什么：${kp.what.map(stripHtml).join(' ')}`, textMaxW);
+          segments.push({ type: 'para', lines: whatLines, y: curY });
+          curY += whatLines.length * 24 + 8;
+
+          if (mode === 'full') {
+            const whyLines = wrapLines(mCtx, `💡 为什么用：${kp.why.map(stripHtml).join(' ')}`, textMaxW);
+            segments.push({ type: 'para', lines: whyLines, y: curY });
+            curY += whyLines.length * 24 + 8;
+          }
+
+          const howLines = wrapLines(mCtx, `🧭 怎么找/怎么用：${kp.how.map(stripHtml).join(' ')}`, textMaxW);
+          segments.push({ type: 'para', lines: howLines, y: curY });
+          curY += howLines.length * 24 + 8;
+
+          if (mode === 'full') {
+            const whereLines = wrapLines(mCtx, `🎯 用到哪：${kp.where.map(stripHtml).join(' ')}`, textMaxW);
+            segments.push({ type: 'para', lines: whereLines, y: curY });
+            curY += whereLines.length * 24 + 10;
+
+            // 表格（如有）
+            if (kp.table) {
+              const cols = kp.table.headers.length;
+              const colW = Math.floor(textMaxW / cols);
+              const tStartY = curY;
+              const tRows = [];
+              mCtx.font = `700 13.5px ${fontFamily}`;
+              const hdrWrapped = kp.table.headers.map(h => wrapLines(mCtx, h, colW - 14));
+              const hdrH = Math.max(...hdrWrapped.map(l => l.length)) * 20 + 14;
+              curY += hdrH;
+              mCtx.font = `500 13.5px ${fontFamily}`;
+              for (const row of kp.table.rows) {
+                const rWrapped = row.map(c => wrapLines(mCtx, c, colW - 14));
+                const rH = Math.max(...rWrapped.map(l => l.length)) * 20 + 12;
+                tRows.push({ cells: rWrapped, y: curY, h: rH });
+                curY += rH;
+              }
+              segments.push({ type: 'table', y: tStartY, hdrH, hdrWrapped, rows: tRows, colW, totalW: colW * cols });
+              curY += 10;
+            }
+
+            // 举例
+            mCtx.font = `500 14.5px ${fontFamily}`;
+            const exLines = wrapLines(mCtx, `📖 举例：${kp.examples.map(stripHtml).join('\n')}`, textMaxW - 24);
+            const exH = exLines.length * 22 + 20;
+            segments.push({ type: 'box', style: 'ex', lines: exLines, y: curY, h: exH });
+            curY += exH + 10;
+          }
+
+          // 避坑
+          mCtx.font = `600 14.5px ${fontFamily}`;
+          const pitLines = wrapLines(mCtx, `⚠️ 避坑提醒：${stripHtml(kp.pitfall)}`, textMaxW - 24);
+          const pitH = pitLines.length * 22 + 18;
+          segments.push({ type: 'box', style: 'pit', lines: pitLines, y: curY, h: pitH });
+          curY += pitH + 10;
+        }
+
+        // 口诀
+        mCtx.font = `700 15.5px ${fontFamily}`;
+        const mnLines = wrapLines(mCtx, `🌟 记忆口诀：${kp.mnemonic}`, textMaxW - 24);
+        const mnH = mnLines.length * 23 + 18;
+        segments.push({ type: 'box', style: 'mnem', lines: mnLines, y: curY, h: mnH });
+        curY += mnH + 18;
+
+        kpPlans.push({ y: kpY, endY: curY, segments });
+      }
+
+      drawOps.push({ mod: g.mod, mColor, startY: blockStartY, endY: curY + 4, kpPlans });
+      curY += 24;
+    }
+
+    const totalH = curY + footerH;
+    let scale = 2;
+    if (totalH * 2 > 14000) scale = 1.5;
+    if (totalH * 1.5 > 14000) scale = 1;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(totalH * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    // 1. 背景
+    ctx.fillStyle = T.bg;
+    ctx.fillRect(0, 0, W, totalH);
+
+    // 2. 顶部横幅
+    if (T.isPrint) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, headerH);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(padX, headerH - 4, innerW, 3);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, W, headerH);
+      grad.addColorStop(0, T.hTop);
+      grad.addColorStop(1, T.hBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, headerH);
+      ctx.fillStyle = T.accent;
+      ctx.fillRect(0, headerH - 5, W, 5);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = T.hText;
+    ctx.font = `800 31px ${fontFamily}`;
+    ctx.fillText(title, W / 2, subtitle ? 46 : 52);
+
+    const modeName = mode === 'mnemonic' ? '极简口诀卡' : (mode === 'full' ? '完整精讲长图' : '精华速查图');
+    const subStr = subtitle
+      ? `${subtitle}   |   共 ${totalCount} 个核心知识点 · ${modeName}`
+      : `共收录 ${totalCount} 个核心知识点 · ${groups.length} 个模块 · ${modeName}`;
+    ctx.fillStyle = T.subText;
+    ctx.font = `600 15.5px ${fontFamily}`;
+    ctx.fillText(subStr, W / 2, subtitle ? 88 : 84);
+
+    // 3. 绘制模块卡片
+    for (const op of drawOps) {
+      const boxH = op.endY - op.startY;
+      roundRectPath(ctx, padX, op.startY, innerW, boxH, 16);
+      ctx.fillStyle = T.cardBg;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = T.cardBorder;
+      ctx.stroke();
+
+      // 模块彩色顶条
+      ctx.save();
+      roundRectPath(ctx, padX, op.startY, innerW, 46, 16);
+      ctx.clip();
+      ctx.fillStyle = T.isPrint ? '#f1f5f9' : op.mColor;
+      ctx.fillRect(padX, op.startY, innerW, 46);
+      ctx.restore();
+      if (!T.isPrint) {
+        ctx.fillStyle = op.mColor;
+        ctx.fillRect(padX, op.startY + 30, innerW, 16);
+      } else {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(padX, op.startY + 45, innerW, 1);
+      }
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = T.isPrint ? '#0f172a' : '#ffffff';
+      ctx.font = `800 19px ${fontFamily}`;
+      ctx.fillText(`${op.mod.num}：${op.mod.title}（${op.mod.subtitle}）`, padX + 20, op.startY + 23);
+
+      ctx.textAlign = 'right';
+      ctx.font = `600 14px ${fontFamily}`;
+      ctx.fillText(`已选 ${op.kpPlans.length} 项`, padX + innerW - 20, op.startY + 23);
+
+      // 逐个知识点绘制
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'top';
+      op.kpPlans.forEach((kpP, kIdx) => {
+        if (kIdx > 0) {
+          ctx.beginPath();
+          ctx.setLineDash([5, 5]);
+          ctx.moveTo(padX + 20, kpP.y);
+          ctx.lineTo(padX + innerW - 20, kpP.y);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        const x = padX + 22;
+        for (const seg of kpP.segments) {
+          if (seg.type === 'title') {
+            ctx.fillStyle = T.isPrint ? '#000000' : op.mColor;
+            ctx.font = `800 20px ${fontFamily}`;
+            seg.lines.forEach((l, i) => ctx.fillText(l, x, seg.y + i * 28));
+          } else if (seg.type === 'tagline') {
+            ctx.fillStyle = T.muted;
+            ctx.font = `600 15px ${fontFamily}`;
+            seg.lines.forEach((l, i) => ctx.fillText(l, x, seg.y + i * 22));
+          } else if (seg.type === 'para') {
+            ctx.fillStyle = T.text;
+            ctx.font = `500 15.5px ${fontFamily}`;
+            seg.lines.forEach((l, i) => ctx.fillText(l, x, seg.y + i * 24));
+          } else if (seg.type === 'box') {
+            const bg = seg.style === 'mnem' ? T.mnemBg : (seg.style === 'pit' ? T.pitBg : T.exBg);
+            const bd = seg.style === 'mnem' ? T.mnemBorder : (seg.style === 'pit' ? T.pitBorder : T.exBorder);
+            const fg = seg.style === 'mnem' ? T.mnemText : (seg.style === 'pit' ? T.pitText : T.text);
+            roundRectPath(ctx, x, seg.y, textMaxW, seg.h, 8);
+            ctx.fillStyle = bg;
+            ctx.fill();
+            ctx.fillStyle = bd;
+            ctx.fillRect(x, seg.y, 5, seg.h);
+            ctx.fillStyle = fg;
+            ctx.font = seg.style === 'mnem' ? `700 15.5px ${fontFamily}` : (seg.style === 'pit' ? `600 14.5px ${fontFamily}` : `500 14.5px ${fontFamily}`);
+            const lh = seg.style === 'mnem' ? 23 : 22;
+            seg.lines.forEach((l, i) => ctx.fillText(l, x + 14, seg.y + 9 + i * lh));
+          } else if (seg.type === 'table') {
+            // 表头
+            ctx.fillStyle = T.isPrint ? '#e2e8f0' : op.mColor;
+            ctx.fillRect(x, seg.y, seg.totalW, seg.hdrH);
+            ctx.fillStyle = T.isPrint ? '#0f172a' : '#ffffff';
+            ctx.font = `700 13.5px ${fontFamily}`;
+            seg.hdrWrapped.forEach((lines, ci) => {
+              lines.forEach((l, li) => ctx.fillText(l, x + ci * seg.colW + 7, seg.y + 7 + li * 20));
+            });
+            // 表体
+            seg.rows.forEach((r, ri) => {
+              ctx.fillStyle = ri % 2 === 1 ? '#f8fafc' : '#ffffff';
+              ctx.fillRect(x, r.y, seg.totalW, r.h);
+              ctx.strokeStyle = '#cbd5e1';
+              ctx.lineWidth = 1;
+              ctx.strokeRect(x, r.y, seg.totalW, r.h);
+              ctx.fillStyle = T.text;
+              ctx.font = `500 13.5px ${fontFamily}`;
+              r.cells.forEach((lines, ci) => {
+                if (ci > 0) {
+                  ctx.beginPath();
+                  ctx.moveTo(x + ci * seg.colW, seg.y);
+                  ctx.lineTo(x + ci * seg.colW, r.y + r.h);
+                  ctx.stroke();
+                }
+                lines.forEach((l, li) => ctx.fillText(l, x + ci * seg.colW + 7, r.y + 6 + li * 20));
+              });
+            });
+          }
+        }
+      });
+    }
+
+    // 4. 页脚
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `600 14px ${fontFamily}`;
+    ctx.fillText('© 2026 EMSI 马德里国际中文学校 · 小学语文阅读与表达核心讲义', W / 2, totalH - 30);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  window.previewHandoutImage = function() {
+    const url = generateHandoutCanvas();
+    if (!url) return;
+    lastPreviewDataUrl = url;
+    const t = (document.getElementById('imgTitleInput').value || 'EMSI语文重点').trim().replace(/[\\/:*?"<>|]/g, '_');
+    lastPreviewFilename = t + '.png';
+    document.getElementById('imgModalTitle').textContent = '🖼️ 精选知识点复习图 · 高清预览';
+    document.getElementById('imgPreviewContainer').innerHTML = `<img src="${url}" alt="复习图预览">`;
+    document.getElementById('imgModal').classList.add('show');
+  };
+
+  window.downloadHandoutImage = function() {
+    const url = generateHandoutCanvas();
+    if (!url) return;
+    const t = (document.getElementById('imgTitleInput').value || 'EMSI语文重点').trim().replace(/[\\/:*?"<>|]/g, '_');
+    triggerDownload(url, t + '.png');
+  };
+
+  window.downloadCurrentPreviewImg = function() {
+    if (!lastPreviewDataUrl) return;
+    triggerDownload(lastPreviewDataUrl, lastPreviewFilename);
+  };
+
+  function triggerDownload(dataUrl, filename) {
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('高清 PNG 图片已导出下载！');
+  }
+
+  window.exportSelectedTxt = function() {
+    const { groups, totalCount } = getGroupedSelectedKps();
+    if (totalCount === 0) { showToast('请先勾选知识点'); return; }
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI语文复习重点').trim();
+    const lines = [`# ${title}（共 ${totalCount} 项）\n`];
+    groups.forEach(g => {
+      lines.push(`## ${g.mod.num}：${g.mod.title}（${g.mod.subtitle}）`);
+      g.points.forEach(kp => {
+        lines.push(`\n### ${kp.num}：${kp.title}`);
+        lines.push(`- 一句话核心：${kp.tagline}`);
+        lines.push(`- 是什么：${kp.what.map(stripHtml).join(' ')}`);
+        lines.push(`- 为什么用：${kp.why.map(stripHtml).join(' ')}`);
+        lines.push(`- 怎么找/怎么用：${kp.how.map(stripHtml).join(' ')}`);
+        lines.push(`- 用到哪：${kp.where.map(stripHtml).join(' ')}`);
+        lines.push(`- 举例：${kp.examples.map(stripHtml).join(' / ')}`);
+        lines.push(`- 避坑提醒：${stripHtml(kp.pitfall)}`);
+        lines.push(`- 课堂口诀：${kp.mnemonic}`);
+      });
+      lines.push('');
+    });
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = title.replace(/[\\/:*?"<>|]/g, '_') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('已导出 TXT 文本讲义！');
+  };
+
+  /* ================= 视图 3：句型仿写搭积木 ================= */
+  window.openBuilderView = function() {
+    switchView('builder');
+    renderBuilderTabs();
+    renderBuilderWorkspace();
+    renderSavedSentences();
+  };
+
+  function renderBuilderTabs() {
+    document.getElementById('builderTabs').innerHTML = BUILDERS.map((b, i) => `
+      <button type="button" class="pill-btn ${i === activeBuilderIdx ? 'active' : ''}" onclick="selectBuilder(${i})">
+        🧱 ${escapeHtml(b.name)}
+      </button>
+    `).join('');
+  }
+
+  window.selectBuilder = function(idx) {
+    activeBuilderIdx = idx;
+    renderBuilderTabs();
+    renderBuilderWorkspace();
+  };
+
+  function renderBuilderWorkspace() {
+    const b = BUILDERS[activeBuilderIdx];
+    const ws = document.getElementById('builderWorkspace');
+    let pairSecondVal = '';
+
+    const partsHtml = b.parts.map((part, pIdx) => {
+      if (part.type === 'text') {
+        return `<span class="b-text">${escapeHtml(part.val)}</span>`;
+      }
+      if (part.type === 'select') {
+        const firstOpt = part.options[0].split('|');
+        pairSecondVal = firstOpt[1] || '';
+        return `<select class="b-select" id="bpart_${pIdx}" onchange="updateLiveSentence()">
+          ${part.options.map(opt => {
+            const [a, c] = opt.split('|');
+            return `<option value="${escapeHtml(opt)}">${escapeHtml(a)}……${escapeHtml(c)}……</option>`;
+          }).join('')}
+        </select>`;
+      }
+      if (part.type === 'pair_second') {
+        return `<span class="b-text" id="bpair_second" style="color:#d97706;">${escapeHtml(pairSecondVal)}</span>`;
+      }
+      return `<input type="text" class="b-input" id="bpart_${pIdx}" placeholder="${escapeHtml(part.ph)}" value="${escapeHtml(part.val || '')}" oninput="updateLiveSentence()">`;
+    }).join('');
+
+    ws.innerHTML = `
+      <div class="builder-stage">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="quiz-tag-pill" style="margin:0;">${escapeHtml(b.tag)}</span>
+          <button type="button" class="jump-pill" onclick="clearBuilderInputs()">🧹 清空填空重写</button>
+        </div>
+        <div style="font-size:14px; color:#475569; background:#fff; padding:10px 14px; border-radius:10px; border:1px solid #e2e8f0;">
+          <strong>📖 范例原句：</strong>${escapeHtml(b.model)}
+        </div>
+        <div class="builder-blocks">${partsHtml}</div>
+        <div style="font-size:13.5px; color:#92400e; background:#fff9db; padding:8px 12px; border-radius:8px; border-left:4px solid #f1c40f;">
+          ✅ 自查小贴士：${escapeHtml(b.tip)}
+        </div>
+
+        <div class="live-sentence-box">
+          <div style="font-size:12.5px; font-weight:700; color:#64748b;">✨ 实时拼出的成品句（适合课堂大屏朗读）：</div>
+          <div class="live-sentence-text" id="liveSentenceOut"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="pill-btn active" onclick="saveCurrentSentence()">➕ 存入今日展示板</button>
+            <button type="button" class="pill-btn" onclick="speakLiveSentence()">🔊 朗读这句话</button>
+            <button type="button" class="pill-btn" onclick="copyLiveSentence()">📋 复制文字</button>
+          </div>
+        </div>
+      </div>
+    `;
+    updateLiveSentence();
+  }
+
+  window.updateLiveSentence = function() {
+    const b = BUILDERS[activeBuilderIdx];
+    let secondWord = '';
+    let result = '';
+    b.parts.forEach((part, pIdx) => {
+      if (part.type === 'text') {
+        result += part.val;
+      } else if (part.type === 'select') {
+        const sel = document.getElementById('bpart_' + pIdx);
+        const [a, c] = (sel ? sel.value : part.options[0]).split('|');
+        secondWord = c || '';
+        result += a;
+        const secEl = document.getElementById('bpair_second');
+        if (secEl) secEl.textContent = secondWord;
+      } else if (part.type === 'pair_second') {
+        result += secondWord;
+      } else if (part.type === 'input') {
+        const inp = document.getElementById('bpart_' + pIdx);
+        const v = inp ? inp.value.trim() : '';
+        result += v || '（____）';
+      }
+    });
+    document.getElementById('liveSentenceOut').textContent = result;
+  };
+
+  window.clearBuilderInputs = function() {
+    document.querySelectorAll('#builderWorkspace .b-input').forEach(inp => inp.value = '');
+    updateLiveSentence();
+  };
+
+  window.speakLiveSentence = function() {
+    const txt = document.getElementById('liveSentenceOut').textContent || '';
+    speakChinese(txt.replace(/（____）/g, ''));
+  };
+
+  window.copyLiveSentence = function() {
+    const txt = document.getElementById('liveSentenceOut').textContent || '';
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    showToast('已复制成品句！');
+  };
+
+  window.saveCurrentSentence = function() {
+    const b = BUILDERS[activeBuilderIdx];
+    const txt = (document.getElementById('liveSentenceOut').textContent || '').trim();
+    if (!txt || txt.includes('（____）')) {
+      showToast('请先把空格填完整再保存哦！');
+      return;
+    }
+    savedSentences.unshift({ id: Date.now(), type: b.name, text: txt });
+    saveSentencesStorage();
+    renderSavedSentences();
+    showToast('已存入今日仿写展示板！');
+  };
+
+  window.deleteSavedSentence = function(id) {
+    savedSentences = savedSentences.filter(s => s.id !== id);
+    saveSentencesStorage();
+    renderSavedSentences();
+  };
+
+  window.clearSavedSentences = function() {
+    if (savedSentences.length === 0) return;
+    if (!confirm('确定清空今日仿写展示板吗？')) return;
+    savedSentences = [];
+    saveSentencesStorage();
+    renderSavedSentences();
+  };
+
+  function renderSavedSentences() {
+    document.getElementById('savedSentCount').textContent = savedSentences.length;
+    const box = document.getElementById('savedSentList');
+    if (savedSentences.length === 0) {
+      box.innerHTML = `<div style="text-align:center; padding:24px; color:#94a3b8; font-size:14px;">还没有保存的课堂仿写句子，在上方填空后点击「➕ 存入今日展示板」即可记录并导出图片！</div>`;
+      return;
+    }
+    box.innerHTML = savedSentences.map((s, idx) => `
+      <div class="saved-sent-card">
+        <div>
+          <span class="quiz-tag-pill" style="margin:0 0 4px; font-size:11.5px;">#${savedSentences.length - idx} · ${escapeHtml(s.type)}</span>
+          <div style="font-size:17px; font-weight:700; color:#0f172a;">${escapeHtml(s.text)}</div>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="jump-pill" onclick="speakSavedSent(${s.id})">🔊</button>
+          <button type="button" class="jump-pill" style="color:#dc2626;" onclick="deleteSavedSentence(${s.id})">✕</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  window.exportSentencesAsImage = function() {
+    if (savedSentences.length === 0) {
+      showToast('展示板里还没有句子，请先保存几句再导出图片！');
+      return;
+    }
+    const W = 1080, padX = 48, innerW = W - padX * 2;
+    const fontFamily = '"PingFang SC", "Microsoft YaHei", sans-serif';
+    const mCtx = document.createElement('canvas').getContext('2d');
+
+    let curY = 148;
+    const plans = [];
+    mCtx.font = `700 21px ${fontFamily}`;
+    savedSentences.forEach((s, i) => {
+      const lines = wrapLines(mCtx, s.text, innerW - 44);
+      const h = 44 + lines.length * 32 + 18;
+      plans.push({ idx: i + 1, type: s.type, lines, y: curY, h });
+      curY += h + 16;
+    });
+    const totalH = curY + 64;
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = W * scale;
+    canvas.height = totalH * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillRect(0, 0, W, totalH);
+    const grad = ctx.createLinearGradient(0, 0, W, 120);
+    grad.addColorStop(0, '#0f2e5e');
+    grad.addColorStop(1, '#1a4a8e');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, 120);
+    ctx.fillStyle = '#f1c40f';
+    ctx.fillRect(0, 115, W, 5);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 30px ${fontFamily}`;
+    ctx.fillText('EMSI 小学语文 · 今日课堂句型仿写成果', W / 2, 46);
+    ctx.fillStyle = '#dbeafe';
+    ctx.font = `600 15px ${fontFamily}`;
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    ctx.fillText(`日期：${dateStr}   |   共完成 ${savedSentences.length} 句精选仿写`, W / 2, 84);
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    plans.forEach(p => {
+      roundRectPath(ctx, padX, p.y, innerW, p.h, 14);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = '#1a4a8e';
+      ctx.fillRect(padX, p.y + 12, 6, p.h - 24);
+
+      ctx.fillStyle = '#d97706';
+      ctx.font = `700 14px ${fontFamily}`;
+      ctx.fillText(`第 ${p.idx} 句 · ${p.type}`, padX + 22, p.y + 16);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = `700 21px ${fontFamily}`;
+      p.lines.forEach((l, li) => ctx.fillText(l, padX + 22, p.y + 44 + li * 32));
+    });
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `600 14px ${fontFamily}`;
+    ctx.fillText('© 2026 EMSI 马德里国际中文学校 · 句型仿写搭积木', W / 2, totalH - 30);
+
+    const url = canvas.toDataURL('image/png');
+    lastPreviewDataUrl = url;
+    lastPreviewFilename = `EMSI课堂仿写成果_${dateStr}.png`;
+    document.getElementById('imgModalTitle').textContent = '🖼️ 今日课堂仿写成果图 · 高清预览';
+    document.getElementById('imgPreviewContainer').innerHTML = `<img src="${url}" alt="仿写成果图">`;
+    document.getElementById('imgModal').classList.add('show');
+  };
+
+  /* ================= 视图 4：随堂互动测验 ================= */
+  window.openQuizLauncher = function(preferSelected) {
+    const sel = document.getElementById('quizSourceSelect');
+    const mod = MODULES[activeModIdx];
+    const selQs = QUIZ_BANK.filter(q => selectedKpIds.has(q.kp));
+    const modQs = QUIZ_BANK.filter(q => q.mod === mod.id);
+
+    let html = '';
+    if (selQs.length > 0) {
+      html += `<option value="selected" ${preferSelected ? 'selected' : ''}>⭐ 今日已选知识点（匹配 ${selQs.length} 题）</option>`;
+    }
+    html += `<option value="module" ${!preferSelected && selQs.length === 0 ? 'selected' : ''}>📌 当前模块：${escapeHtml(mod.title)}（${modQs.length} 题）</option>`;
+    html += `<option value="all">🌐 全六大模块综合闯关（共 ${QUIZ_BANK.length} 题）</option>`;
+    sel.innerHTML = html;
+    document.getElementById('quizModal').classList.add('show');
+  };
+
+  window.startQuiz = function() {
+    const src = document.getElementById('quizSourceSelect').value;
+    const limit = parseInt(document.getElementById('quizCountSelect').value, 10) || 10;
+    const mod = MODULES[activeModIdx];
+
+    let pool = [];
+    let label = '';
+    if (src === 'selected') {
+      pool = QUIZ_BANK.filter(q => selectedKpIds.has(q.kp));
+      label = '⭐ 今日已选知识点随堂测验';
+    } else if (src === 'module') {
+      pool = QUIZ_BANK.filter(q => q.mod === mod.id);
+      label = `${mod.icon} ${mod.title} · 专项测验`;
+    } else {
+      pool = QUIZ_BANK.slice();
+      label = '🌐 六大模块综合闯关测验';
+    }
+
+    if (pool.length === 0) {
+      showToast('该范围暂无配套题目，已为您切换为全模块综合测验');
+      pool = QUIZ_BANK.slice();
+      label = '🌐 六大模块综合闯关测验';
+    }
+
+    closeModal('quizModal');
+    lastViewBeforeQuiz = document.getElementById('view-selected').classList.contains('active') ? 'selected' : 'browse';
+    quizState = { items: shuffle(pool).slice(0, limit), idx: 0, score: 0, answered: false, wrong: [] };
+    document.getElementById('quizHeaderTitle').textContent = label;
+    switchView('quiz');
+    renderQuizStage();
+  };
+
+  window.exitQuiz = function() {
+    switchView(lastViewBeforeQuiz || 'browse');
+  };
+
+  function renderQuizStage() {
+    const total = quizState.items.length;
+    if (quizState.idx >= total) { renderQuizResult(); return; }
+
+    document.getElementById('quizCounter').textContent = `${quizState.idx + 1} / ${total}`;
+    document.getElementById('quizProgress').style.width = `${((quizState.idx + 1) / total) * 100}%`;
+
+    const item = quizState.items[quizState.idx];
+    quizState.answered = false;
+    const letters = ['A', 'B', 'C', 'D'];
+
+    document.getElementById('quizStage').innerHTML = `
+      <div class="quiz-stem-box">
+        <div class="quiz-tag-pill">${escapeHtml(item.tag)}</div>
+        <div class="quiz-q-text">${escapeHtml(item.q)}</div>
+      </div>
+      <div class="quiz-opt-list" id="quizOptList">
+        ${item.opts.map((opt, i) => `
+          <button type="button" class="quiz-opt-btn" onclick="submitQuizAns(this, ${i})">
+            <strong>${letters[i]}.</strong> ${escapeHtml(opt)}
+          </button>
+        `).join('')}
+      </div>
+      <div id="quizFb" style="margin-top:16px; padding:12px 15px; border-radius:10px; font-size:14.5px; font-weight:600; display:none;"></div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button type="button" class="pill-btn active" id="btnQuizNext" style="display:none; padding:10px 20px;" onclick="nextQuizItem()">
+          ${quizState.idx + 1 < total ? '下一题 →' : '查看成绩报告 🏆'}
+        </button>
+      </div>
+    `;
+  }
+
+  window.submitQuizAns = function(btn, idx) {
+    if (quizState.answered) return;
+    quizState.answered = true;
+    const item = quizState.items[quizState.idx];
+    const btns = document.querySelectorAll('#quizOptList .quiz-opt-btn');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add('correct');
+    });
+
+    const fb = document.getElementById('quizFb');
+    fb.style.display = 'block';
+    if (idx === item.ans) {
+      quizState.score++;
+      fb.style.background = '#dcfce7';
+      fb.style.color = '#166534';
+      fb.textContent = '🎉 回答正确！' + item.exp;
+    } else {
+      btn.classList.add('wrong');
+      quizState.wrong.push(item);
+      fb.style.background = '#fee2e2';
+      fb.style.color = '#991b1b';
+      fb.textContent = '❌ 解答解析：' + item.exp;
+    }
+    document.getElementById('btnQuizNext').style.display = 'inline-flex';
+  };
+
+  window.nextQuizItem = function() {
+    quizState.idx++;
+    renderQuizStage();
+  };
+
+  function renderQuizResult() {
+    const total = quizState.items.length;
+    const pct = Math.round((quizState.score / total) * 100);
+    const hasWrong = quizState.wrong.length > 0;
+    document.getElementById('quizProgress').style.width = '100%';
+    document.getElementById('quizStage').innerHTML = `
+      <div style="text-align:center; padding:16px 8px;">
+        <div style="font-size:52px;">${pct >= 90 ? '🏆' : (pct >= 70 ? '🎉' : '💪')}</div>
+        <h2 style="margin:8px 0; color:var(--emsi-blue-dark);">随堂测验完成！</h2>
+        <div style="font-size:48px; font-weight:800; color:var(--emsi-gold-deep); margin:8px 0;">${pct}%</div>
+        <p style="font-size:16px; color:#475569;">共答 <strong>${total}</strong> 题，答对 <strong>${quizState.score}</strong> 题</p>
+        ${hasWrong ? `
+          <div style="text-align:left; background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px 16px; margin:16px 0;">
+            <div style="font-weight:800; color:#991b1b; margin-bottom:8px;">📌 错题回看（共 ${quizState.wrong.length} 题）：</div>
+            ${quizState.wrong.map((w, i) => `
+              <div style="margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed #fca5a5; font-size:14px;">
+                <div><strong>${i + 1}. [${escapeHtml(w.tag)}]</strong> ${escapeHtml(w.q)}</div>
+                <div style="color:#166534; margin-top:3px;">✅ 正解：${escapeHtml(w.opts[w.ans])}</div>
+                <div style="color:#475569; font-size:13px;">💡 ${escapeHtml(w.exp)}</div>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          ${hasWrong ? `<button type="button" class="pill-btn gold" onclick="retryWrongQuiz()">🔁 只重练这 ${quizState.wrong.length} 道错题</button>` : ''}
+          <button type="button" class="pill-btn active" onclick="openQuizLauncher()">🎮 再测一轮</button>
+          <button type="button" class="pill-btn" onclick="exitQuiz()">返回讲义</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.retryWrongQuiz = function() {
+    quizState = { items: shuffle(quizState.wrong), idx: 0, score: 0, answered: false, wrong: [] };
+    renderQuizStage();
+  };
+
+  /* 语音朗读 */
+  window.speakKpMnemonic = function(kpId) {
+    const kp = KP_MAP.get(kpId);
+    if (kp) speakChinese(kp.mnemonic);
+  };
+  window.speakSavedSent = function(sentId) {
+    const s = savedSentences.find(x => x.id === sentId);
+    if (s) speakChinese(s.text);
+  };
+  window.speakChinese = function(text) {
+    if (!('speechSynthesis' in window)) { showToast('当前浏览器不支持语音朗读'); return; }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.88;
+    window.speechSynthesis.speak(u);
+  };
+
+  /* 初始化 */
+  function init() {
+    loadStorage();
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const subInp = document.getElementById('imgSubInput');
+    if (subInp && !subInp.value) subInp.value = `日期：${dateStr} · EMSI 马德里国际中文学校`;
+
+    document.querySelectorAll('.modal-mask').forEach(mask => {
+      mask.addEventListener('click', e => { if (e.target === mask) mask.classList.remove('show'); });
+    });
+
+    renderBrowseAll();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
