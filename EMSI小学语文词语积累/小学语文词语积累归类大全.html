@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马德里国际中文学校 · 今日精选词汇清单</title>
+<style>
+  :root {
+    --emsi-blue: #1a4a8e;
+    --emsi-blue-dark: #0f2e5e;
+    --emsi-blue-soft: #eef4fc;
+    --emsi-gold: #f1c40f;
+    --emsi-gold-deep: #d97706;
+    --emsi-gold-soft: #fef9c3;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --green: #16a34a;
+    --green-soft: #dcfce7;
+    --red: #dc2626;
+    --red-soft: #fee2e2;
+    --radius: 14px;
+    --shadow: 0 4px 16px rgba(15, 46, 94, 0.07);
+    --ch-accent: #1a4a8e;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 84px;
+  }
+
+  /* 顶部 EMSI 横幅 */
+  .hero-header {
+    background: linear-gradient(135deg, var(--emsi-blue-dark) 0%, var(--emsi-blue) 65%, #2563eb 100%);
+    color: #fff;
+    padding: 18px 20px 22px;
+    box-shadow: 0 4px 18px rgba(15, 46, 94, 0.22);
+    border-bottom: 4px solid var(--emsi-gold);
+    position: relative;
+  }
+  .hero-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .hero-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid rgba(255,255,255,0.28);
+    transition: all 0.2s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-home:hover {
+    background: rgba(255,255,255,0.28);
+    transform: translateY(-1px);
+  }
+  .hero-title-group {
+    text-align: center;
+    flex: 1;
+    min-width: 240px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .hero-title span { color: var(--emsi-gold); }
+  .hero-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: rgba(255,255,255,0.88);
+  }
+  .hero-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .btn-selected-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--emsi-gold);
+    color: #1e293b;
+    font-weight: 800;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.18);
+    transition: all 0.2s;
+  }
+  .btn-selected-top:hover {
+    background: #fde047;
+    transform: translateY(-1px);
+  }
+  .btn-selected-top .badge {
+    background: var(--emsi-blue-dark);
+    color: #fff;
+    padding: 1px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  /* 主容器 */
+  .main-wrapper {
+    max-width: 1320px;
+    width: 100%;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    flex: 1;
+  }
+
+  /* 视图切换 */
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* 五章大导航 */
+  .chapter-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  @media (max-width: 860px) {
+    .chapter-tabs { grid-template-columns: repeat(2, 1fr); }
+  }
+  .chapter-tab {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    box-shadow: 0 2px 6px rgba(15, 46, 94, 0.04);
+  }
+  .chapter-tab:hover {
+    border-color: var(--emsi-blue);
+    transform: translateY(-2px);
+  }
+  .chapter-tab.active {
+    background: var(--ch-color, var(--emsi-blue));
+    border-color: var(--ch-color, var(--emsi-blue));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(26, 74, 142, 0.22);
+  }
+  .ch-tab-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .ch-tab-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .chapter-tab.active .ch-tab-meta { color: rgba(255,255,255,0.88); }
+
+  /* 控制面板 */
+  .control-panel {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .toolbar-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 240px;
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-input {
+    width: 100%;
+    padding: 10px 38px 10px 36px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .search-input:focus {
+    border-color: var(--emsi-blue);
+    box-shadow: 0 0 0 3px rgba(26, 74, 142, 0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    color: #94a3b8;
+    font-size: 15px;
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    border: none;
+    background: #e2e8f0;
+    color: #475569;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: inline-flex; }
+
+  .controls-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill-btn {
+    padding: 8px 13px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.18s;
+  }
+  .pill-btn:hover {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .pill-btn.active {
+    background: var(--emsi-blue);
+    color: #fff;
+    border-color: var(--emsi-blue);
+  }
+  .pill-btn.gold {
+    background: var(--emsi-gold);
+    border-color: #eab308;
+    color: #1e293b;
+  }
+  .pill-btn.gold:hover { background: #fde047; }
+  .pill-btn.green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  .pill-btn.green:hover { background: #15803d; }
+  .pill-btn.danger {
+    color: var(--red);
+    border-color: #fecaca;
+    background: #fff;
+  }
+  .pill-btn.danger:hover {
+    background: var(--red-soft);
+    border-color: var(--red);
+  }
+
+  .select-control {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    background: #fff;
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* 二级目录（小节导航） */
+  .section-nav-wrap {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .section-nav-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .section-nav-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .section-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    max-height: 156px;
+    overflow-y: auto;
+    padding: 2px 0;
+  }
+  .section-pills.expanded { max-height: none; }
+  .sec-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sec-pill:hover {
+    border-color: var(--ch-accent);
+    color: var(--ch-accent);
+    background: #fff;
+  }
+  .sec-pill.active {
+    background: var(--ch-accent);
+    border-color: var(--ch-accent);
+    color: #fff;
+  }
+  .sec-pill .cnt {
+    font-size: 11px;
+    opacity: 0.78;
+  }
+
+  /* 当前小节内容区 */
+  .section-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    background: #fff;
+    border-radius: var(--radius);
+    border-left: 5px solid var(--ch-accent);
+    box-shadow: 0 2px 10px rgba(15, 46, 94, 0.05);
+  }
+  .section-banner h2 {
+    margin: 0;
+    font-size: 19px;
+    color: var(--text);
+  }
+  .section-banner-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* 小组块 */
+  .group-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .group-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+  .group-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .group-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--ch-accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .group-badge .g-py {
+    font-weight: 500;
+    font-size: 13px;
+    opacity: 0.9;
+  }
+  .group-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .group-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .mini-btn {
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mini-btn:hover {
+    border-color: var(--emsi-blue);
+    color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+
+  /* 词卡网格 */
+  .word-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+    gap: 10px;
+  }
+  .word-grid.wide-grid {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .word-card {
+    position: relative;
+    background: #f8fafc;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 12px 10px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.16s;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 76px;
+  }
+  .word-card:hover {
+    border-color: var(--ch-accent);
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(15, 46, 94, 0.08);
+  }
+  .word-card.selected {
+    background: #fffbeb;
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+  }
+  .word-check {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: transparent;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    z-index: 2;
+  }
+  .word-card.selected .word-check {
+    background: #f59e0b;
+    border-color: #d97706;
+    color: #fff;
+  }
+  .word-speak {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    z-index: 2;
+  }
+  .word-speak:hover {
+    background: var(--emsi-blue-soft);
+    color: var(--emsi-blue);
+  }
+  .word-prompt {
+    font-size: 12px;
+    color: #b45309;
+    background: #fef3c7;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    margin-top: 8px;
+  }
+  .word-py {
+    font-size: 12.5px;
+    color: #475569;
+    margin-bottom: 3px;
+    line-height: 1.3;
+    padding: 0 18px;
+    word-break: break-word;
+  }
+  body.hide-pinyin .word-py { display: none; }
+  .word-hz {
+    font-size: 19px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.35;
+    letter-spacing: 0.5px;
+    word-break: keep-all;
+  }
+  .word-hz.long-text { font-size: 15.5px; }
+  .word-hz .q-hl {
+    color: var(--emsi-blue);
+    background: #dbeafe;
+    padding: 0 3px;
+    border-radius: 4px;
+    margin: 0 1px;
+  }
+
+  /* 遮挡样式 */
+  .mask-chip {
+    display: inline-block;
+    background: var(--emsi-blue);
+    color: transparent !important;
+    border-radius: 6px;
+    padding: 0 8px;
+    min-width: 32px;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .mask-chip::after {
+    content: "？";
+    color: rgba(255,255,255,0.85);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+  }
+  .word-card.revealed .mask-chip {
+    background: #dcfce7;
+    color: #166534 !important;
+  }
+  .word-card.revealed .mask-chip::after { content: ""; }
+
+  .word-cat-tag {
+    margin-top: 5px;
+    font-size: 11px;
+    color: #64748b;
+    background: #e2e8f0;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  /* =========================================================
+     已选词汇 · 按分类单独显示视图
+  ========================================================= */
+  .selected-panel-top {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .selected-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #f1f5f9;
+  }
+  .selected-title-h2 {
+    margin: 0;
+    font-size: 21px;
+    color: var(--emsi-blue-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .export-config-box {
+    background: #f8fafc;
+    border: 1.5px solid #dbeafe;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    align-items: end;
+  }
+  .cfg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .cfg-field label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+  .cfg-input, .cfg-select {
+    padding: 8px 11px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 13.5px;
+    background: #fff;
+    color: var(--text);
+    outline: none;
+  }
+  .cfg-input:focus, .cfg-select:focus { border-color: var(--emsi-blue); }
+
+  .export-btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sel-chapter-block {
+    background: #fff;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    overflow: hidden;
+  }
+  .sel-chapter-head {
+    padding: 12px 18px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sel-section-block {
+    padding: 14px 18px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  .sel-section-block:last-child { border-bottom: none; }
+  .sel-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sel-group-row {
+    margin-bottom: 12px;
+  }
+  .sel-group-row:last-child { margin-bottom: 0; }
+  .sel-group-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+    padding: 3px 11px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .sel-remove-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sel-remove-btn:hover { background: #dc2626; color: #fff; }
+
+  /* =========================================================
+     互动练习视图
+  ========================================================= */
+  .practice-card {
+    max-width: 820px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .practice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--emsi-blue), #3b82f6);
+    width: 0%;
+    transition: width 0.25s;
+  }
+  .quiz-box {
+    text-align: center;
+    padding: 22px 16px;
+    background: #f8fafc;
+    border-radius: 14px;
+    border: 1.5px solid #e2e8f0;
+    margin-bottom: 18px;
+  }
+  .quiz-meta-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--emsi-blue-soft);
+    color: var(--emsi-blue);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .quiz-stem {
+    font-size: 32px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 8px 0;
+    line-height: 1.4;
+  }
+  .quiz-sub {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  @media (max-width: 560px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    padding: 15px 14px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .opt-btn.correct {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: #166534;
+  }
+  .opt-btn.wrong {
+    background: var(--red-soft);
+    border-color: var(--red);
+    color: #991b1b;
+  }
+
+  /* 翻卡 */
+  .flash-stage {
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 28px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .flash-stage:hover {
+    border-color: var(--emsi-blue);
+    box-shadow: 0 8px 22px rgba(26, 74, 142, 0.1);
+  }
+  .flash-big {
+    font-size: 38px;
+    font-weight: 800;
+    color: var(--emsi-blue-dark);
+    margin: 8px 0;
+  }
+  .flash-py {
+    font-size: 20px;
+    color: #475569;
+    font-weight: 600;
+  }
+  .flash-back {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1.5px dashed #cbd5e1;
+    width: 100%;
+  }
+
+  /* 连线配对 */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-item {
+    padding: 14px 12px;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+  .match-item:hover:not(.matched) {
+    border-color: var(--emsi-blue);
+    background: var(--emsi-blue-soft);
+  }
+  .match-item.picked {
+    border-color: var(--emsi-gold-deep);
+    background: #fef9c3;
+    transform: scale(1.02);
+  }
+  .match-item.matched {
+    border-color: var(--green);
+    background: var(--green-soft);
+    color: #166534;
+    opacity: 0.65;
+    cursor: default;
+  }
+  .match-item.shake {
+    animation: shake 0.35s;
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  /* 底部悬浮操作条 */
+  .floating-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 14px;
+    transform: translateX(-50%);
+    background: rgba(15, 46, 94, 0.96);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 28px rgba(15, 46, 94, 0.35);
+    border: 2px solid var(--emsi-gold);
+    display: none;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    z-index: 90;
+    max-width: 96vw;
+  }
+  .floating-bar.show { display: flex; }
+  .floating-info {
+    font-size: 14px;
+    font-weight: 700;
+    padding-right: 4px;
+    white-space: nowrap;
+  }
+  .floating-info span { color: var(--emsi-gold); font-size: 16px; }
+  .fb-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: none;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.16s;
+    white-space: nowrap;
+  }
+  .fb-btn.gold { background: var(--emsi-gold); color: #1e293b; }
+  .fb-btn.gold:hover { background: #fde047; }
+  .fb-btn.white { background: #fff; color: var(--emsi-blue-dark); }
+  .fb-btn.white:hover { background: #e2e8f0; }
+  .fb-btn.ghost { background: rgba(255,255,255,0.15); color: #fff; }
+  .fb-btn.ghost:hover { background: rgba(255,255,255,0.28); }
+
+  /* 弹窗（图片预览 & 练习模式选择 & 词库导入） */
+  .modal-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 16px;
+  }
+  .modal-mask.show { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 880px;
+    width: 100%;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+  .modal-head {
+    padding: 14px 20px;
+    background: var(--emsi-blue-dark);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 17px; }
+  .modal-close {
+    background: rgba(255,255,255,0.18);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .modal-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+    background: #f8fafc;
+  }
+  .modal-foot {
+    padding: 12px 20px;
+    background: #fff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .preview-img-wrap {
+    text-align: center;
+    background: #e2e8f0;
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .preview-img-wrap img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.18);
+    background: #fff;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 46px 20px;
+    background: #fff;
+    border-radius: var(--radius);
+    border: 2px dashed #cbd5e1;
+    color: var(--muted);
+  }
+  .empty-state h3 { margin: 8px 0 6px; color: var(--text); }
+
+  .toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 300;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 20px 12px 10px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部导航横幅 -->
+<header class="hero-header">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <a href="../index.html" class="btn-home">← 返回主页</a>
+    </div>
+    <div class="hero-title-group">
+      <h1 class="hero-title"><span>EMSI</span> 小学语文 · 词语积累归类大全</h1>
+      <p class="hero-subtitle" id="heroSubtitle">正在读取外部词库 ./data/ciyu_data.js ...</p>
+    </div>
+    <div class="hero-right">
+      <button type="button" class="btn-selected-top" onclick="openSelectedView()">
+        ⭐ 已选词汇清单 <span class="badge" id="topSelCount">0</span>
+      </button>
+      <button type="button" class="btn-home" onclick="openPracticeLauncher()">🎮 互动练习</button>
+      <button type="button" class="btn-home" onclick="triggerFileImport()" title="手动加载本地 .js 或 .txt 词库文件">📂 加载词库</button>
+      <input type="file" id="manualFileInput" accept=".js,.txt" style="display:none" onchange="handleManualFile(event)">
+    </div>
+  </div>
+</header>
+
+<main class="main-wrapper">
+
+  <!-- =======================================================
+       视图 1：完整词库浏览与随堂勾选
+  ======================================================= -->
+  <section id="view-browse" class="view-section active">
+    <!-- 五章导航 -->
+    <div class="chapter-tabs" id="chapterTabs"></div>
+
+    <!-- 搜索与随堂工具栏 -->
+    <div class="control-panel">
+      <div class="toolbar-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input"
+                 placeholder="跨五章搜索汉字、拼音（可不带声调）或分类（如：大树、bǐ yù、比喻、春天）..."
+                 oninput="onSearchInput()">
+          <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearch()">✕</button>
+        </div>
+
+        <div class="controls-group">
+          <button type="button" id="btnTogglePinyin" class="pill-btn active" onclick="togglePinyin()">🔤 拼音：开</button>
+
+          <select id="maskModeSelect" class="select-control" onchange="onMaskModeChange()" title="课堂提问遮挡模式">
+            <option value="none">👀 正常显示（不遮挡）</option>
+            <option value="word">🙈 遮挡词语（点卡片揭晓）</option>
+            <option value="quantifier">🙈 遮挡量词（第一章专用）</option>
+            <option value="noun">🙈 遮挡名词（第一章专用）</option>
+          </select>
+
+          <select id="speechRateSelect" class="select-control" title="中文语音朗读速度">
+            <option value="0.7">🔊 语速 0.7x</option>
+            <option value="0.85" selected>🔊 语速 0.85x</option>
+            <option value="1.0">🔊 语速 1.0x</option>
+          </select>
+
+          <button type="button" class="pill-btn gold" onclick="openPracticeLauncher()">🎯 开始练习</button>
+        </div>
+      </div>
+
+      <!-- 本章小节目录 -->
+      <div class="section-nav-wrap" id="sectionNavWrap">
+        <div class="section-nav-header">
+          <span class="section-nav-title" id="sectionNavTitle">本章小节目录</span>
+          <button type="button" class="mini-btn" id="btnExpandSecs" style="display:none" onclick="toggleExpandSections()">展开全部小节 ▾</button>
+        </div>
+        <div class="section-pills" id="sectionPills"></div>
+      </div>
+    </div>
+
+    <!-- 词卡主展示区 -->
+    <div id="browseContent"></div>
+  </section>
+
+  <!-- =======================================================
+       视图 2：已选词汇 · 按分类单独展示 & 导出高清图片
+  ======================================================= -->
+  <section id="view-selected" class="view-section">
+    <div class="selected-panel-top">
+      <div class="selected-header-row">
+        <h2 class="selected-title-h2">
+          ⭐ 已选词汇 · 分类专属清单
+          <span id="selSummaryBadge" style="font-size:14px; font-weight:700; color:#64748b;"></span>
+        </h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="switchView('browse')">← 返回词库继续挑选</button>
+          <button type="button" class="pill-btn active" id="btnSelPinyin" onclick="togglePinyin()">🔤 拼音：开</button>
+          <button type="button" class="pill-btn gold" onclick="openPracticeLauncher(true)">🎮 练习已选词汇</button>
+          <button type="button" class="pill-btn danger" onclick="clearAllSelected()">🗑️ 清空已选</button>
+        </div>
+      </div>
+
+      <!-- 导出图片自定义配置区 -->
+      <div class="export-config-box">
+        <div class="cfg-field">
+          <label for="imgTitleInput">🏷️ 图片主标题</label>
+          <input type="text" id="imgTitleInput" class="cfg-input" value="马德里国际中文学校 · 今日精选词汇清单">
+        </div>
+        <div class="cfg-field">
+          <label for="imgSubInput">📅 副标题 / 课堂备注（可留空）</label>
+          <input type="text" id="imgSubInput" class="cfg-input" placeholder="如：三年级第5周必背 · 请熟读并造句">
+        </div>
+        <div class="cfg-field">
+          <label for="imgModeSelect">🖼️ 图片内容样式</label>
+          <select id="imgModeSelect" class="cfg-select">
+            <option value="full">📖 带拼音积累卡（汉字 + 拼音）</option>
+            <option value="hanzi">📝 纯汉字认读单（无拼音）</option>
+            <option value="worksheet">✍️ 随堂练习图（量词挖空 / 看拼音写词）</option>
+          </select>
+        </div>
+        <div class="cfg-field">
+          <label for="imgColsSelect">📐 每行词卡列数</label>
+          <select id="imgColsSelect" class="cfg-select">
+            <option value="auto">自动适配（推荐）</option>
+            <option value="3">每行 3 列（大字护眼）</option>
+            <option value="4">每行 4 列（标准均衡）</option>
+            <option value="5">每行 5 列（紧凑多词）</option>
+          </select>
+        </div>
+        <div class="cfg-field">
+          <label for="imgThemeSelect">🎨 图片配色风格</label>
+          <select id="imgThemeSelect" class="cfg-select">
+            <option value="emsi">EMSI 经典深蓝金</option>
+            <option value="mint">清新护眼松绿</option>
+            <option value="print">极简黑白省墨（打印推荐）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="export-btn-row">
+        <div style="font-size:13px; color:#64748b;">
+          💡 选中的词汇已自动按 <strong>「章 → 节 → 小组」</strong> 分类汇总，支持纯离线 2× 高清 PNG 长图导出。
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="exportSelectedText()">📄 导出 TXT 文本</button>
+          <button type="button" class="pill-btn" onclick="exportSelectedCSV()">📊 导出 CSV 表格</button>
+          <button type="button" class="pill-btn active" onclick="previewSelectedImage()">👁️ 预览图片效果</button>
+          <button type="button" class="pill-btn green" onclick="downloadSelectedImage()">🖼️ 一键导出高清图片</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="selectedGroupedContent"></div>
+  </section>
+
+  <!-- =======================================================
+       视图 3：随堂互动练习（填空/选择题 · 翻卡 · 配对连线）
+  ======================================================= -->
+  <section id="view-practice" class="view-section">
+    <div class="practice-card">
+      <div class="practice-top">
+        <button type="button" class="pill-btn" onclick="exitPractice()">← 退出练习</button>
+        <div style="font-weight:800; color:var(--emsi-blue-dark);" id="practiceHeaderTitle">随堂互动练习</div>
+        <div style="font-weight:800; color:var(--emsi-gold-deep);" id="practiceCounter">1 / 10</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="practiceProgress"></div></div>
+
+      <div id="practiceStage"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 底部悬浮已选清单条 -->
+<div class="floating-bar" id="floatingBar">
+  <div class="floating-info">⭐ 已选 <span id="floatSelCount">0</span> 个词（<span id="floatCatCount">0</span> 个分类）</div>
+  <button type="button" class="fb-btn gold" onclick="openSelectedView()">📋 按分类查看</button>
+  <button type="button" class="fb-btn white" onclick="previewSelectedImage()">🖼️ 导出图片</button>
+  <button type="button" class="fb-btn white" onclick="openPracticeLauncher(true)">🎮 练习已选</button>
+  <button type="button" class="fb-btn ghost" onclick="clearAllSelected()">清空</button>
+</div>
+
+<!-- 弹窗 1：高清图片预览与下载 -->
+<div class="modal-mask" id="imgModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🖼️ 精选词汇分类图 · 高清预览</h3>
+      <button type="button" class="modal-close" onclick="closeModal('imgModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="preview-img-wrap" id="imgPreviewContainer"></div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="pill-btn" onclick="closeModal('imgModal')">关闭</button>
+      <button type="button" class="pill-btn green" onclick="downloadCurrentPreviewImg()">💾 下载 PNG 高清图片</button>
+    </div>
+  </div>
+</div>
+
+<!-- 弹窗 2：随堂互动练习启动器 -->
+<div class="modal-mask" id="practiceModal">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-head">
+      <h3>🎮 选择随堂互动练习模式</h3>
+      <button type="button" class="modal-close" onclick="closeModal('practiceModal')">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex; flex-direction:column; gap:14px;">
+      <div class="cfg-field">
+        <label>📚 练习词库来源</label>
+        <select id="pracSourceSelect" class="cfg-select"></select>
+      </div>
+      <div class="cfg-field">
+        <label>🔢 抽取题量</label>
+        <select id="pracCountSelect" class="cfg-select">
+          <option value="10" selected>10 题（随堂快练）</option>
+          <option value="15">15 题（标准练习）</option>
+          <option value="20">20 题（进阶巩固）</option>
+          <option value="999">全部词汇</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr; gap:10px; margin-top:4px;">
+        <button type="button" class="pill-btn active" style="justify-content:center; padding:13px; font-size:15px;" onclick="launchPractice('quiz')">
+          🎯 智能填空 / 分类选择题（量词填空 · 看拼音选词 · 趣味成语）
+        </button>
+        <button type="button" class="pill-btn gold" style="justify-content:center; padding:13px; font-size:15px;" onclick="launchPractice('flash')">
+          🃏 翻卡抽查（看拼音说词 / 看词说拼音 · 掌握度统计）
+        </button>
+        <button type="button" class="pill-btn green" style="justify-content:center; padding:13px; font-size:15px;" onclick="launchPractice('match')">
+          🔗 趣味配对连线（每轮 5 组闯关 · 词卡与拼音/提示配对）
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer">
+  © 2026 EMSI 马德里国际中文学校 · 小学语文词语积累归类大全（相对路径外置词库版 · 支持离线与 GitHub Pages）
+</footer>
+
+<!-- =========================================================================
+     📌 相对路径自动读取外部词库（同时兼容 GitHub Pages 和本地双击离线打开！）
+     请确保本 HTML 同级目录下存在 data/ciyu_data.js
+========================================================================= -->
+<script src="./data/ciyu_data.js"></script>
+
+<script>
+(function() {
+  'use strict';
+
+  const STORAGE_SEL_KEY = 'emsi_ciyu_selected_v2';
+  const CHAPTER_META = [
+    { icon: '📏', color: '#1a4a8e' },
+    { icon: '🎨', color: '#0f766e' },
+    { icon: '⚡', color: '#c2410c' },
+    { icon: '🔁', color: '#7e22ce' },
+    { icon: '📜', color: '#b45309' }
+  ];
+
+  // 全局数据状态
+  let DB = { chapters: [], flatMap: new Map(), totalWords: 0, totalSections: 0, totalGroups: 0 };
+  let activeChapterIdx = 0;
+  let activeSectionIdx = 0;
+  let showPinyin = true;
+  let maskMode = 'none'; // none | word | quantifier | noun
+  let searchQuery = '';
+  let sectionsExpanded = false;
+  let selectedIds = new Set();
+  let lastPreviewDataUrl = '';
+  let lastViewBeforePractice = 'browse';
+
+  // 练习状态
+  let pracState = {
+    mode: '',
+    items: [],
+    idx: 0,
+    score: 0,
+    answered: false,
+    wrongItems: [],
+    flashFront: 'pinyin', // pinyin | hanzi
+    flashFlipped: false,
+    matchRound: 0,
+    matchPickedLeft: null,
+    matchPickedRight: null,
+    matchMatchedIds: new Set()
+  };
+
+  /* =========================================================
+     1. 词库解析引擎（支持 ## 章 / ### 节 / * 组：词（拼音）、...）
+  ========================================================= */
+  function stripTone(py) {
+    return (py || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+
+  function parseVocabText(rawText) {
+    const chapters = [];
+    const flatMap = new Map();
+    let curCh = null;
+    let curSec = null;
+    let chCounter = 0;
+    let secCounter = 0;
+    let grpCounter = 0;
+    let wordCounter = 0;
+
+    const lines = (rawText || '').split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line) continue;
+
+      if (line.startsWith('## ')) {
+        const title = line.slice(3).trim();
+        const meta = CHAPTER_META[chCounter] || { icon: '📘', color: '#1a4a8e' };
+        curCh = {
+          id: 'ch_' + chCounter,
+          idx: chCounter,
+          title,
+          icon: meta.icon,
+          color: meta.color,
+          sections: [],
+          wordCount: 0
+        };
+        chapters.push(curCh);
+        chCounter++;
+        curSec = null;
+      } else if (line.startsWith('### ')) {
+        if (!curCh) continue;
+        const title = line.slice(4).trim();
+        curSec = {
+          id: 'sec_' + secCounter,
+          idx: curCh.sections.length,
+          chIdx: curCh.idx,
+          title,
+          groups: [],
+          wordCount: 0
+        };
+        curCh.sections.push(curSec);
+        secCounter++;
+      } else if (line.startsWith('* ')) {
+        if (!curSec) continue;
+        const body = line.slice(2).trim();
+        const colonIdx = body.indexOf('：') !== -1 ? body.indexOf('：') : body.indexOf(':');
+        if (colonIdx === -1) continue;
+
+        const gHead = body.slice(0, colonIdx).trim();
+        const gItemsStr = body.slice(colonIdx + 1).trim();
+        const headMatch = gHead.match(/^(.*?)（([^）]+)）$/) || gHead.match(/^(.*?)\(([^)]+)\)$/);
+        const gName = headMatch ? headMatch[1].trim() : gHead;
+        const gPy = headMatch ? headMatch[2].trim() : '';
+
+        const grp = {
+          id: 'grp_' + grpCounter,
+          idx: curSec.groups.length,
+          name: gName,
+          py: gPy,
+          items: []
+        };
+        grpCounter++;
+
+        const tokens = gItemsStr.split('、');
+        for (let t = 0; t < tokens.length; t++) {
+          let tok = tokens[t].trim();
+          if (!tok) continue;
+
+          let prompt = '';
+          const eqIdx = tok.indexOf('=');
+          if (eqIdx !== -1) {
+            prompt = tok.slice(0, eqIdx).trim();
+            tok = tok.slice(eqIdx + 1).trim();
+          }
+
+          const m = tok.match(/^(.*?)（([^）]+)）$/) || tok.match(/^(.*?)\(([^)]+)\)$/);
+          const w = m ? m[1].trim() : tok;
+          const py = m ? m[2].trim() : '';
+          if (!w) continue;
+
+          const itemId = `w_${curCh.idx}_${curSec.idx}_${grp.idx}_${grp.items.length}`;
+          const item = {
+            id: itemId,
+            w,
+            py,
+            pyPlain: stripTone(py),
+            prompt,
+            chIdx: curCh.idx,
+            chTitle: curCh.title,
+            chColor: curCh.color,
+            secIdx: curSec.idx,
+            secTitle: curSec.title,
+            grpIdx: grp.idx,
+            grpName: gName,
+            grpPy: gPy,
+            isQuantifier: curCh.idx === 0,
+            order: wordCounter
+          };
+          grp.items.push(item);
+          flatMap.set(itemId, item);
+          wordCounter++;
+        }
+
+        if (grp.items.length > 0) {
+          curSec.groups.push(grp);
+          curSec.wordCount += grp.items.length;
+          curCh.wordCount += grp.items.length;
+        }
+      }
+    }
+
+    return {
+      chapters,
+      flatMap,
+      totalWords: wordCounter,
+      totalSections: secCounter,
+      totalGroups: grpCounter
+    };
+  }
+
+  /* =========================================================
+     2. 初始化加载：优先 ./data/ciyu_data.js，其次 fetch .txt
+  ========================================================= */
+  async function initApp() {
+    loadSavedSelection();
+    setDefaultExportSubtitle();
+
+    if (typeof window.VOCAB_RAW_TEXT === 'string' && window.VOCAB_RAW_TEXT.trim().length > 20) {
+      loadDatabaseFromText(window.VOCAB_RAW_TEXT, './data/ciyu_data.js');
+      return;
+    }
+
+    // 回退方案：尝试通过相对路径 fetch 读取 .txt（适用于 GitHub Pages 仅放置 txt 的情况）
+    const fallbackPaths = [
+      './data/词语积累归类大全_完整词库.txt',
+      './data/ciyu_data.txt'
+    ];
+    for (const path of fallbackPaths) {
+      try {
+        const res = await fetch(path);
+        if (res.ok) {
+          const txt = await res.text();
+          if (txt && txt.trim().length > 20) {
+            loadDatabaseFromText(txt, path);
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 两者均未找到时，显示友好引导
+    document.getElementById('heroSubtitle').textContent = '未检测到同目录下的 data/ciyu_data.js，请点击右上角手动加载';
+    document.getElementById('browseContent').innerHTML = `
+      <div class="empty-state">
+        <div style="font-size:44px;">📂</div>
+        <h3>未自动读取到外部词库文件</h3>
+        <p style="max-width:560px; margin:8px auto 18px; line-height:1.7;">
+          请确保 <code>data/ciyu_data.js</code> 与本网页文件放在同一目录下（不要只解压单个 HTML 文件）。<br>
+          您也可以直接点击下方按钮手动选择电脑上的 <code>ciyu_data.js</code> 或 <code>词语积累归类大全_完整词库.txt</code> 文件立即加载：
+        </p>
+        <button type="button" class="pill-btn active" style="padding:11px 22px; font-size:15px;" onclick="triggerFileImport()">
+          📂 手动选择词库文件 (.js / .txt)
+        </button>
+      </div>`;
+  }
+
+  function loadDatabaseFromText(rawText, sourceLabel) {
+    let cleaned = rawText;
+    // 如果用户手动选了 .js 文件，自动提取反引号中的内容
+    const jsMatch = cleaned.match(/window\.VOCAB_RAW_TEXT\s*=\s*`([\s\S]*?)`\s*;?/);
+    if (jsMatch) {
+      cleaned = jsMatch[1].replace(/\\`/g, '`').replace(/\\\$\{/g, '${').replace(/\\\\/g, '\\');
+    }
+
+    DB = parseVocabText(cleaned);
+    if (DB.chapters.length === 0) {
+      showToast('词库格式解析失败，请检查文件内容');
+      return;
+    }
+
+    // 清理已选列表中不存在于当前词库的 ID
+    for (const id of Array.from(selectedIds)) {
+      if (!DB.flatMap.has(id)) selectedIds.delete(id);
+    }
+    saveSelection();
+
+    activeChapterIdx = 0;
+    activeSectionIdx = 0;
+
+    document.getElementById('heroSubtitle').textContent =
+      `全五章完整收录 · ${DB.totalSections} 个分类 · ${DB.totalWords} 个带拼音词条（来源：${sourceLabel}）`;
+
+    renderAll();
+  }
+
+  window.triggerFileImport = function() {
+    document.getElementById('manualFileInput').click();
+  };
+
+  window.handleManualFile = function(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      loadDatabaseFromText(reader.result || '', file.name);
+      showToast(`已成功加载词库：${file.name}（共 ${DB.totalWords} 词）`);
+    };
+    reader.readAsText(file, 'utf-8');
+    event.target.value = '';
+  };
+
+  function setDefaultExportSubtitle() {
+    const d = new Date();
+    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    const inp = document.getElementById('imgSubInput');
+    if (inp && !inp.value) {
+      inp.value = `日期：${dateStr} · EMSI 马德里国际中文学校`;
+    }
+  }
+
+  /* =========================================================
+     3. 本地持久化选中词汇
+  ========================================================= */
+  function loadSavedSelection() {
+    try {
+      const raw = localStorage.getItem(STORAGE_SEL_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) selectedIds = new Set(arr);
+      }
+    } catch (e) {}
+  }
+
+  function saveSelection() {
+    try {
+      localStorage.setItem(STORAGE_SEL_KEY, JSON.stringify(Array.from(selectedIds)));
+    } catch (e) {}
+  }
+
+  /* =========================================================
+     4. 视图与导航渲染
+  ========================================================= */
+  function escapeHtml(s) {
+    return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderAll() {
+    applyChapterAccent();
+    renderChapterTabs();
+    renderSectionPills();
+    renderBrowseContent();
+    updateSelectionUI();
+    if (document.getElementById('view-selected').classList.contains('active')) {
+      renderSelectedView();
+    }
+  }
+
+  function applyChapterAccent() {
+    const ch = DB.chapters[activeChapterIdx];
+    const color = ch ? ch.color : '#1a4a8e';
+    document.documentElement.style.setProperty('--ch-accent', color);
+  }
+
+  function renderChapterTabs() {
+    const box = document.getElementById('chapterTabs');
+    box.innerHTML = DB.chapters.map((ch, idx) => `
+      <button type="button"
+              class="chapter-tab ${idx === activeChapterIdx && !searchQuery ? 'active' : ''}"
+              style="--ch-color:${ch.color}"
+              onclick="selectChapter(${idx})">
+        <div class="ch-tab-top">
+          <span>${ch.icon} ${escapeHtml(ch.title)}</span>
+        </div>
+        <div class="ch-tab-meta">${ch.sections.length} 个分类 · ${ch.wordCount} 词</div>
+      </button>
+    `).join('');
+  }
+
+  window.selectChapter = function(idx) {
+    activeChapterIdx = idx;
+    activeSectionIdx = 0;
+    sectionsExpanded = false;
+    if (searchQuery) {
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClearBtn').classList.remove('show');
+    }
+    // 切换出第一章时，如果处于量词专用遮挡模式，自动恢复正常
+    if (idx !== 0 && (maskMode === 'quantifier' || maskMode === 'noun')) {
+      maskMode = 'none';
+      document.getElementById('maskModeSelect').value = 'none';
+    }
+    renderAll();
+  };
+
+  function renderSectionPills() {
+    const wrap = document.getElementById('sectionNavWrap');
+    if (searchQuery) {
+      wrap.style.display = 'none';
+      return;
+    }
+    wrap.style.display = 'block';
+    const ch = DB.chapters[activeChapterIdx];
+    if (!ch) return;
+
+    document.getElementById('sectionNavTitle').textContent = `${ch.icon} ${ch.title} · 共 ${ch.sections.length} 个分类小节`;
+    const btnExp = document.getElementById('btnExpandSecs');
+    btnExp.style.display = ch.sections.length > 14 ? 'inline-block' : 'none';
+    btnExp.textContent = sectionsExpanded ? '收起小节目录 ▴' : `展开全部 ${ch.sections.length} 个小节 ▾`;
+
+    const pills = document.getElementById('sectionPills');
+    pills.classList.toggle('expanded', sectionsExpanded);
+    pills.innerHTML = ch.sections.map((sec, idx) => `
+      <button type="button" class="sec-pill ${idx === activeSectionIdx ? 'active' : ''}" onclick="selectSection(${idx})">
+        <span>${escapeHtml(sec.title)}</span>
+        <span class="cnt">(${sec.wordCount})</span>
+      </button>
+    `).join('');
+  }
+
+  window.toggleExpandSections = function() {
+    sectionsExpanded = !sectionsExpanded;
+    renderSectionPills();
+  };
+
+  window.selectSection = function(idx) {
+    activeSectionIdx = idx;
+    renderSectionPills();
+    renderBrowseContent();
+  };
+
+  /* =========================================================
+     5. 词卡渲染与遮挡逻辑
+  ========================================================= */
+  function splitQuantifierPhrase(item) {
+    // 识别 "一棵大树" / "几根头发" / "两粒花生"
+    const q = item.grpName;
+    const w = item.w;
+    const qPos = w.indexOf(q);
+    if (qPos > 0 && qPos <= 2) {
+      return {
+        num: w.slice(0, qPos),
+        quant: q,
+        noun: w.slice(qPos + q.length)
+      };
+    }
+    return null;
+  }
+
+  function renderWordHanziHtml(item) {
+    const isLong = item.w.length >= 6;
+    const cls = isLong ? 'word-hz long-text' : 'word-hz';
+
+    if (maskMode === 'word') {
+      return `<div class="${cls}"><span class="mask-chip">${escapeHtml(item.w)}</span></div>`;
+    }
+
+    if (item.isQuantifier) {
+      const parts = splitQuantifierPhrase(item);
+      if (parts) {
+        if (maskMode === 'quantifier') {
+          return `<div class="${cls}">${escapeHtml(parts.num)}<span class="mask-chip">${escapeHtml(parts.quant)}</span>${escapeHtml(parts.noun)}</div>`;
+        }
+        if (maskMode === 'noun') {
+          return `<div class="${cls}">${escapeHtml(parts.num)}<span class="q-hl">${escapeHtml(parts.quant)}</span><span class="mask-chip">${escapeHtml(parts.noun)}</span></div>`;
+        }
+        return `<div class="${cls}">${escapeHtml(parts.num)}<span class="q-hl">${escapeHtml(parts.quant)}</span>${escapeHtml(parts.noun)}</div>`;
+      }
+    }
+    return `<div class="${cls}">${escapeHtml(item.w)}</div>`;
+  }
+
+  function buildWordCardHtml(item, options = {}) {
+    const isSel = selectedIds.has(item.id);
+    const inSelectedView = !!options.inSelectedView;
+    const showCatTag = !!options.showCatTag;
+
+    const topLeftBtn = inSelectedView
+      ? `<button type="button" class="sel-remove-btn" title="移出已选清单" onclick="event.stopPropagation(); toggleSelectWord('${item.id}')">✕</button>`
+      : `<span class="word-check" title="勾选/取消选中" onclick="event.stopPropagation(); toggleSelectWord('${item.id}')">✓</span>`;
+
+    const cardClick = inSelectedView
+      ? `onWordCardClick(this, '${item.id}', true)`
+      : `onWordCardClick(this, '${item.id}', false)`;
+
+    return `
+      <div class="word-card ${isSel && !inSelectedView ? 'selected' : ''}" data-wid="${item.id}" onclick="${cardClick}">
+        ${topLeftBtn}
+        <button type="button" class="word-speak" title="中文语音朗读" onclick="event.stopPropagation(); speakChinese('${item.w.replace(/'/g, "\\'")}')">🔊</button>
+        ${item.prompt ? `<div class="word-prompt">${escapeHtml(item.prompt)}</div>` : ''}
+        <div class="word-py">${escapeHtml(item.py)}</div>
+        ${renderWordHanziHtml(item)}
+        ${showCatTag ? `<div class="word-cat-tag">${escapeHtml(item.chTitle)} · ${escapeHtml(item.grpName)}</div>` : ''}
+      </div>
+    `;
+  }
+
+  window.onWordCardClick = function(el, wid, inSelectedView) {
+    if (maskMode !== 'none') {
+      el.classList.toggle('revealed');
+      return;
+    }
+    if (!inSelectedView) {
+      toggleSelectWord(wid);
+    } else {
+      const item = DB.flatMap.get(wid);
+      if (item) speakChinese(item.w);
+    }
+  };
+
+  function renderBrowseContent() {
+    const container = document.getElementById('browseContent');
+    if (DB.chapters.length === 0) return;
+
+    // 搜索模式：跨五章实时检索
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const qPlain = stripTone(q);
+      const matches = [];
+      for (const item of DB.flatMap.values()) {
+        if (
+          item.w.includes(searchQuery) ||
+          item.py.toLowerCase().includes(q) ||
+          item.pyPlain.includes(qPlain) ||
+          (item.prompt && item.prompt.includes(searchQuery)) ||
+          item.grpName.includes(searchQuery) ||
+          item.secTitle.includes(searchQuery) ||
+          item.chTitle.includes(searchQuery)
+        ) {
+          matches.push(item);
+        }
+      }
+
+      if (matches.length === 0) {
+        container.innerHTML = `<div class="empty-state"><div style="font-size:38px;">🔎</div><h3>没有找到包含“${escapeHtml(searchQuery)}”的词语</h3><p>试试搜索汉字、不带声调的拼音（如 chuntian）或分类名称。</p></div>`;
+        return;
+      }
+
+      const displayList = matches.slice(0, 240);
+      const wide = displayList.some(x => x.w.length >= 6);
+      container.innerHTML = `
+        <div class="section-banner">
+          <h2>🔎 全局搜索“${escapeHtml(searchQuery)}”：共找到 ${matches.length} 个词条${matches.length > 240 ? '（当前显示前 240 条）' : ''}</h2>
+          <div class="section-banner-actions">
+            <button type="button" class="pill-btn" onclick="batchSelectIds([${displayList.map(x => `'${x.id}'`).join(',')}], true)">☑ 全选搜索结果</button>
+            <button type="button" class="pill-btn" onclick="clearSearch()">✕ 清空搜索</button>
+          </div>
+        </div>
+        <div class="group-card">
+          <div class="word-grid ${wide ? 'wide-grid' : ''}">
+            ${displayList.map(item => buildWordCardHtml(item, { showCatTag: true })).join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // 正常章节模式
+    const ch = DB.chapters[activeChapterIdx];
+    const sec = ch && ch.sections[activeSectionIdx];
+    if (!sec) return;
+
+    const allSecIds = sec.groups.flatMap(g => g.items.map(i => i.id));
+    const secSelCount = allSecIds.filter(id => selectedIds.has(id)).length;
+    const allSecSelected = secSelCount === allSecIds.length && allSecIds.length > 0;
+
+    let html = `
+      <div class="section-banner">
+        <h2>${ch.icon} ${escapeHtml(ch.title)} · ${escapeHtml(sec.title)} <span style="font-size:14px; font-weight:600; color:#64748b;">（共 ${sec.wordCount} 词${secSelCount ? ` · 已选 ${secSelCount}` : ''}）</span></h2>
+        <div class="section-banner-actions">
+          <button type="button" class="pill-btn" onclick="toggleSectionSelection(${ch.idx}, ${sec.idx}, ${!allSecSelected})">
+            ${allSecSelected ? '☐ 取消全选本节' : '☑ 全选本节全部词'}
+          </button>
+          ${maskMode !== 'none' ? `<button type="button" class="pill-btn" onclick="revealAllCards(true)">👀 全部揭晓</button><button type="button" class="pill-btn" onclick="revealAllCards(false)">🙈 重新遮挡</button>` : ''}
+        </div>
+      </div>
+    `;
+
+    sec.groups.forEach((grp, gIdx) => {
+      const grpSelCount = grp.items.filter(i => selectedIds.has(i.id)).length;
+      const allGrpSel = grpSelCount === grp.items.length;
+      const isWide = grp.items.some(i => i.w.length >= 6 || i.prompt);
+
+      html += `
+        <div class="group-card">
+          <div class="group-header">
+            <div class="group-title-wrap">
+              <span class="group-badge">
+                ${escapeHtml(grp.name)}
+                ${grp.py ? `<span class="g-py">${escapeHtml(grp.py)}</span>` : ''}
+              </span>
+              <span class="group-meta">${grp.items.length} 个词条${grpSelCount ? ` · 已选 ${grpSelCount}` : ''}</span>
+            </div>
+            <div class="group-actions">
+              <button type="button" class="mini-btn" onclick="toggleGroupSelection(${ch.idx}, ${sec.idx}, ${gIdx}, ${!allGrpSel})">
+                ${allGrpSel ? '☐ 取消本组' : '☑ 全选本组'}
+              </button>
+            </div>
+          </div>
+          <div class="word-grid ${isWide ? 'wide-grid' : ''}">
+            ${grp.items.map(item => buildWordCardHtml(item)).join('')}
+          </div>
+        </div>
+      `;
+    });
+
+    container.innerHTML = html;
+  }
+
+  window.revealAllCards = function(show) {
+    document.querySelectorAll('.word-card').forEach(el => el.classList.toggle('revealed', show));
+  };
+
+  /* =========================================================
+     6. 词汇勾选 & 工具栏控制
+  ========================================================= */
+  window.toggleSelectWord = function(wid) {
+    if (selectedIds.has(wid)) selectedIds.delete(wid);
+    else selectedIds.add(wid);
+    saveSelection();
+    updateSelectionUI();
+
+    // 轻量更新当前视图中的卡片状态
+    const card = document.querySelector(`#view-browse .word-card[data-wid="${wid}"]`);
+    if (card) card.classList.toggle('selected', selectedIds.has(wid));
+
+    if (document.getElementById('view-selected').classList.contains('active')) {
+      renderSelectedView();
+    } else if (!searchQuery) {
+      // 更新本节/本组计数显示（保持滚动条不跳动）
+      renderBrowseContent();
+    }
+  };
+
+  window.toggleGroupSelection = function(chIdx, secIdx, grpIdx, selectFlag) {
+    const grp = DB.chapters[chIdx]?.sections[secIdx]?.groups[grpIdx];
+    if (!grp) return;
+    grp.items.forEach(item => {
+      if (selectFlag) selectedIds.add(item.id);
+      else selectedIds.delete(item.id);
+    });
+    saveSelection();
+    updateSelectionUI();
+    renderBrowseContent();
+    showToast(selectFlag ? `已勾选「${grp.name}」全部 ${grp.items.length} 词` : `已取消「${grp.name}」选中`);
+  };
+
+  window.toggleSectionSelection = function(chIdx, secIdx, selectFlag) {
+    const sec = DB.chapters[chIdx]?.sections[secIdx];
+    if (!sec) return;
+    sec.groups.forEach(g => g.items.forEach(item => {
+      if (selectFlag) selectedIds.add(item.id);
+      else selectedIds.delete(item.id);
+    }));
+    saveSelection();
+    updateSelectionUI();
+    renderBrowseContent();
+    showToast(selectFlag ? `已勾选本节全部 ${sec.wordCount} 词` : '已取消本节选中');
+  };
+
+  window.batchSelectIds = function(ids, selectFlag) {
+    ids.forEach(id => selectFlag ? selectedIds.add(id) : selectedIds.delete(id));
+    saveSelection();
+    updateSelectionUI();
+    renderBrowseContent();
+    showToast(`已选中 ${ids.length} 个词条`);
+  };
+
+  window.clearAllSelected = function() {
+    if (selectedIds.size === 0) return;
+    if (!confirm(`确定清空已选中的全部 ${selectedIds.size} 个词汇吗？`)) return;
+    selectedIds.clear();
+    saveSelection();
+    updateSelectionUI();
+    renderBrowseContent();
+    if (document.getElementById('view-selected').classList.contains('active')) {
+      renderSelectedView();
+    }
+    showToast('已清空所有选中词汇');
+  };
+
+  function getGroupedSelectedData() {
+    // 严格按照原书「章 → 节 → 小组」顺序组织选中的词汇
+    const result = [];
+    let totalCats = 0;
+    for (const ch of DB.chapters) {
+      const chSections = [];
+      let chCount = 0;
+      for (const sec of ch.sections) {
+        const secGroups = [];
+        let secCount = 0;
+        for (const grp of sec.groups) {
+          const picked = grp.items.filter(it => selectedIds.has(it.id));
+          if (picked.length > 0) {
+            secGroups.push({ name: grp.name, py: grp.py, items: picked });
+            secCount += picked.length;
+            totalCats++;
+          }
+        }
+        if (secGroups.length > 0) {
+          chSections.push({ title: sec.title, groups: secGroups, count: secCount });
+          chCount += secCount;
+        }
+      }
+      if (chSections.length > 0) {
+        result.push({
+          title: ch.title,
+          icon: ch.icon,
+          color: ch.color,
+          sections: chSections,
+          count: chCount
+        });
+      }
+    }
+    return { chapters: result, totalCount: selectedIds.size, totalGroups: totalCats };
+  }
+
+  function updateSelectionUI() {
+    const cnt = selectedIds.size;
+    document.getElementById('topSelCount').textContent = cnt;
+    document.getElementById('floatSelCount').textContent = cnt;
+
+    const grouped = getGroupedSelectedData();
+    document.getElementById('floatCatCount').textContent = grouped.totalGroups;
+
+    const floatBar = document.getElementById('floatingBar');
+    const inBrowse = document.getElementById('view-browse').classList.contains('active');
+    floatBar.classList.toggle('show', cnt > 0 && inBrowse);
+  }
+
+  window.togglePinyin = function() {
+    showPinyin = !showPinyin;
+    document.body.classList.toggle('hide-pinyin', !showPinyin);
+    const label = showPinyin ? '🔤 拼音：开' : '🔤 拼音：关';
+    const b1 = document.getElementById('btnTogglePinyin');
+    const b2 = document.getElementById('btnSelPinyin');
+    [b1, b2].forEach(b => {
+      if (!b) return;
+      b.textContent = label;
+      b.classList.toggle('active', showPinyin);
+    });
+  };
+
+  window.onMaskModeChange = function() {
+    maskMode = document.getElementById('maskModeSelect').value;
+    if ((maskMode === 'quantifier' || maskMode === 'noun') && activeChapterIdx !== 0 && !searchQuery) {
+      showToast('「遮挡量词 / 遮挡名词」仅对第一章《量词》生效，已自动为您切到第一章');
+      activeChapterIdx = 0;
+      activeSectionIdx = 0;
+      renderAll();
+      return;
+    }
+    renderBrowseContent();
+    if (document.getElementById('view-selected').classList.contains('active')) {
+      renderSelectedView();
+    }
+  };
+
+  window.onSearchInput = function() {
+    searchQuery = document.getElementById('searchInput').value.trim();
+    document.getElementById('searchClearBtn').classList.toggle('show', searchQuery.length > 0);
+    renderChapterTabs();
+    renderSectionPills();
+    renderBrowseContent();
+  };
+
+  window.clearSearch = function() {
+    searchQuery = '';
+    document.getElementById('searchInput').value = '';
+    document.getElementById('searchClearBtn').classList.remove('show');
+    renderAll();
+  };
+
+  /* =========================================================
+     7. 视图 2：已选词汇按分类单独展示
+  ========================================================= */
+  window.switchView = function(name) {
+    document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    updateSelectionUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  window.openSelectedView = function() {
+    switchView('selected');
+    renderSelectedView();
+  };
+
+  function renderSelectedView() {
+    const grouped = getGroupedSelectedData();
+    document.getElementById('selSummaryBadge').textContent =
+      `共 ${grouped.totalCount} 个词 · ${grouped.chapters.length} 章 · ${grouped.totalGroups} 个细分类`;
+
+    const container = document.getElementById('selectedGroupedContent');
+    if (grouped.totalCount === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div style="font-size:44px;">⭐</div>
+          <h3>您还没有勾选任何词汇</h3>
+          <p style="margin:8px 0 16px;">返回词库点击词卡（或点「全选本组 / 全选本节」），即可把今天要讲或要背的词汇按分类汇总到这里并导出高清图片。</p>
+          <button type="button" class="pill-btn active" onclick="switchView('browse')">← 返回词库去挑选</button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = grouped.chapters.map(ch => `
+      <div class="sel-chapter-block">
+        <div class="sel-chapter-head" style="background:${ch.color}">
+          <span>${ch.icon} ${escapeHtml(ch.title)}</span>
+          <span style="font-size:13px; opacity:0.92;">已选 ${ch.count} 词</span>
+        </div>
+        ${ch.sections.map(sec => `
+          <div class="sel-section-block">
+            <h3 class="sel-section-title">
+              <span>📌 ${escapeHtml(sec.title)}</span>
+              <span style="font-size:12px; color:#64748b; font-weight:600;">(${sec.count}词)</span>
+            </h3>
+            ${sec.groups.map(grp => {
+              const wide = grp.items.some(i => i.w.length >= 6 || i.prompt);
+              return `
+                <div class="sel-group-row">
+                  <div class="sel-group-label" style="color:${ch.color}">
+                    ${escapeHtml(grp.name)}${grp.py ? `（${escapeHtml(grp.py)}）` : ''} · ${grp.items.length}词
+                  </div>
+                  <div class="word-grid ${wide ? 'wide-grid' : ''}">
+                    ${grp.items.map(it => buildWordCardHtml(it, { inSelectedView: true })).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+
+  /* =========================================================
+     8. 纯原生 Canvas 2× 高清 PNG 图片导出（100% 离线可用！）
+  ========================================================= */
+  function roundRectPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function buildWorksheetLabel(item) {
+    if (item.isQuantifier) {
+      const parts = splitQuantifierPhrase(item);
+      if (parts) return `${parts.num}（　）${parts.noun}`;
+    }
+    if (item.prompt) {
+      return `${item.prompt}：（　　　　）`;
+    }
+    return '（　　　　）';
+  }
+
+  function generateSelectedCanvasImage() {
+    const grouped = getGroupedSelectedData();
+    if (grouped.totalCount === 0) {
+      showToast('请先勾选至少 1 个词汇再导出图片！');
+      return null;
+    }
+
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI 小学语文 · 今日精选词汇清单').trim();
+    const subtitle = (document.getElementById('imgSubInput').value || '').trim();
+    const imgMode = document.getElementById('imgModeSelect').value; // full | hanzi | worksheet
+    const colSetting = document.getElementById('imgColsSelect').value;
+    const themeKey = document.getElementById('imgThemeSelect').value;
+
+    const themes = {
+      emsi: {
+        bg: '#f1f5f9', headerTop: '#0f2e5e', headerBot: '#1a4a8e', accent: '#f1c40f',
+        headerText: '#ffffff', subText: '#dbeafe',
+        cardBg: '#ffffff', cardBorder: '#cbd5e1', pillBg: '#f8fafc', pillBorder: '#e2e8f0',
+        hzColor: '#0f172a', pyColor: '#475569', promptColor: '#b45309',
+        useChColor: true
+      },
+      mint: {
+        bg: '#f0fdf4', headerTop: '#065f46', headerBot: '#0f766e', accent: '#fcd34d',
+        headerText: '#ffffff', subText: '#ccfbf1',
+        cardBg: '#ffffff', cardBorder: '#bbf7d0', pillBg: '#f0fdf4', pillBorder: '#bbf7d0',
+        hzColor: '#064e3b', pyColor: '#3f6212', promptColor: '#b45309',
+        useChColor: false, fixedChColor: '#0f766e'
+      },
+      print: {
+        bg: '#ffffff', headerTop: '#ffffff', headerBot: '#ffffff', accent: '#1e293b',
+        headerText: '#0f172a', subText: '#475569',
+        cardBg: '#ffffff', cardBorder: '#94a3b8', pillBg: '#ffffff', pillBorder: '#cbd5e1',
+        hzColor: '#000000', pyColor: '#334155', promptColor: '#334155',
+        useChColor: false, fixedChColor: '#1e293b', isPrint: true
+      }
+    };
+    const T = themes[themeKey] || themes.emsi;
+
+    const W = 1200;
+    const padX = 44;
+    const innerW = W - padX * 2;
+    const fontFamily = '"PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Segoe UI", sans-serif';
+
+    // 第一遍：精确计算每个区块布局与总高度
+    const headerH = subtitle ? 132 : 108;
+    const footerH = 62;
+    let curY = headerH + 26;
+
+    const layoutPlan = [];
+
+    for (const ch of grouped.chapters) {
+      const chPlan = { ch, y: curY, sections: [] };
+      curY += 50; // 章节标题栏
+
+      for (const sec of ch.sections) {
+        const secPlan = { sec, y: curY, groups: [] };
+        curY += 36; // 小节标题
+
+        for (const grp of sec.groups) {
+          const maxCharLen = Math.max(...grp.items.map(it => {
+            if (imgMode === 'worksheet' && it.prompt) return it.prompt.length + 6;
+            return it.w.length;
+          }));
+
+          let cols = 4;
+          if (colSetting !== 'auto') {
+            cols = parseInt(colSetting, 10);
+            if (maxCharLen >= 9 && cols > 2) cols = 2;
+            else if (maxCharLen >= 6 && cols > 3) cols = 3;
+          } else {
+            if (maxCharLen >= 9) cols = 2;
+            else if (maxCharLen >= 6) cols = 3;
+            else if (maxCharLen <= 2) cols = 5;
+            else cols = 4;
+          }
+
+          const hasPrompt = grp.items.some(it => !!it.prompt);
+          const cellGap = 12;
+          const cellW = Math.floor((innerW - 36 - cellGap * (cols - 1)) / cols);
+          let cellH = imgMode === 'hanzi' ? 54 : 74;
+          if (hasPrompt && imgMode !== 'worksheet') cellH += 20;
+          if (maxCharLen >= 10) cellH += 14;
+
+          const rows = Math.ceil(grp.items.length / cols);
+          const grpY = curY;
+          curY += 34; // 小组标签行
+          const gridY = curY;
+          curY += rows * cellH + (rows - 1) * cellGap + 18;
+
+          secPlan.groups.push({ grp, grpY, gridY, cols, cellW, cellH, cellGap, rows, maxCharLen });
+        }
+
+        secPlan.endY = curY;
+        chPlan.sections.push(secPlan);
+        curY += 10;
+      }
+
+      chPlan.endY = curY + 4;
+      layoutPlan.push(chPlan);
+      curY += 24;
+    }
+
+    const totalH = curY + footerH;
+    // 动态 DPR 防止超长词单超出浏览器 Canvas 像素上限
+    let scale = 2;
+    if (totalH * 2 > 14000) scale = 1.5;
+    if (totalH * 1.5 > 14000) scale = 1;
+
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(W * scale);
+    canvas.height = Math.round(totalH * scale);
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    // 1. 整体背景
+    ctx.fillStyle = T.bg;
+    ctx.fillRect(0, 0, W, totalH);
+
+    // 2. 顶部横幅
+    if (T.isPrint) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, W, headerH);
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(padX, headerH - 4, innerW, 3);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, W, headerH);
+      grad.addColorStop(0, T.headerTop);
+      grad.addColorStop(1, T.headerBot);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, headerH);
+      ctx.fillStyle = T.accent;
+      ctx.fillRect(0, headerH - 5, W, 5);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = T.headerText;
+    ctx.font = `800 32px ${fontFamily}`;
+    ctx.fillText(title, W / 2, subtitle ? 46 : 52);
+
+    const modeBadge = imgMode === 'full' ? '带拼音积累卡' : (imgMode === 'hanzi' ? '纯汉字认读单' : '随堂练习单');
+    const statLine = subtitle
+      ? `${subtitle}   |   共 ${grouped.totalCount} 词 · ${grouped.totalGroups} 分类 · ${modeBadge}`
+      : `共收录 ${grouped.totalCount} 个精选词汇 · ${grouped.totalGroups} 个分类 · ${modeBadge}`;
+    ctx.fillStyle = T.subText;
+    ctx.font = `600 16px ${fontFamily}`;
+    ctx.fillText(statLine, W / 2, subtitle ? 88 : 84);
+
+    // 3. 逐章逐节绘制卡片
+    for (const chPlan of layoutPlan) {
+      const ch = chPlan.ch;
+      const chColor = T.useChColor ? ch.color : (T.fixedChColor || '#1a4a8e');
+      const boxH = chPlan.endY - chPlan.y;
+
+      // 章节外白卡
+      roundRectPath(ctx, padX, chPlan.y, innerW, boxH, 16);
+      ctx.fillStyle = T.cardBg;
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = T.cardBorder;
+      ctx.stroke();
+
+      // 章节彩色顶条
+      ctx.save();
+      roundRectPath(ctx, padX, chPlan.y, innerW, 46, 16);
+      ctx.clip();
+      ctx.fillStyle = T.isPrint ? '#f1f5f9' : chColor;
+      ctx.fillRect(padX, chPlan.y, innerW, 46);
+      ctx.restore();
+      if (!T.isPrint) {
+        ctx.fillStyle = chColor;
+        ctx.fillRect(padX, chPlan.y + 30, innerW, 16);
+      } else {
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(padX, chPlan.y + 45, innerW, 1);
+      }
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = T.isPrint ? '#0f172a' : '#ffffff';
+      ctx.font = `800 20px ${fontFamily}`;
+      ctx.fillText(`${ch.title}`, padX + 20, chPlan.y + 24);
+
+      ctx.textAlign = 'right';
+      ctx.font = `600 15px ${fontFamily}`;
+      ctx.fillText(`已选 ${ch.count} 词`, padX + innerW - 20, chPlan.y + 24);
+
+      // 绘制各小节
+      for (let sIdx = 0; sIdx < chPlan.sections.length; sIdx++) {
+        const secPlan = chPlan.sections[sIdx];
+        if (sIdx > 0) {
+          ctx.beginPath();
+          ctx.setLineDash([5, 5]);
+          ctx.moveTo(padX + 18, secPlan.y - 6);
+          ctx.lineTo(padX + innerW - 18, secPlan.y - 6);
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // 小节标题
+        ctx.fillStyle = chColor;
+        ctx.fillRect(padX + 18, secPlan.y + 7, 5, 18);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f172a';
+        ctx.font = `800 18px ${fontFamily}`;
+        ctx.fillText(`${secPlan.sec.title}（${secPlan.sec.count}词）`, padX + 31, secPlan.y + 17);
+
+        // 绘制各小组
+        for (const gp of secPlan.groups) {
+          const gLabel = gp.grp.py ? `${gp.grp.name}（${gp.grp.py}）` : gp.grp.name;
+          ctx.font = `700 14px ${fontFamily}`;
+          const labelW = ctx.measureText(gLabel).width + 24;
+          roundRectPath(ctx, padX + 18, gp.grpY + 2, labelW, 26, 13);
+          ctx.fillStyle = T.isPrint ? '#f1f5f9' : (chColor + '18');
+          ctx.fill();
+          ctx.strokeStyle = T.isPrint ? '#94a3b8' : (chColor + '55');
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = T.isPrint ? '#0f172a' : chColor;
+          ctx.fillText(gLabel, padX + 30, gp.grpY + 15);
+
+          // 绘制词卡格子
+          gp.grp.items.forEach((item, idx) => {
+            const col = idx % gp.cols;
+            const row = Math.floor(idx / gp.cols);
+            const cx = padX + 18 + col * (gp.cellW + gp.cellGap);
+            const cy = gp.gridY + row * (gp.cellH + gp.cellGap);
+
+            roundRectPath(ctx, cx, cy, gp.cellW, gp.cellH, 10);
+            ctx.fillStyle = T.pillBg;
+            ctx.fill();
+            ctx.strokeStyle = T.pillBorder;
+            ctx.lineWidth = 1.2;
+            ctx.stroke();
+
+            const centerX = cx + gp.cellW / 2;
+            ctx.textAlign = 'center';
+
+            if (imgMode === 'hanzi') {
+              if (item.prompt) {
+                ctx.fillStyle = T.promptColor;
+                ctx.font = `700 12.5px ${fontFamily}`;
+                ctx.fillText(item.prompt, centerX, cy + 18, gp.cellW - 14);
+                ctx.fillStyle = T.hzColor;
+                ctx.font = `800 20px ${fontFamily}`;
+                ctx.fillText(item.w, centerX, cy + 44, gp.cellW - 14);
+              } else {
+                const hzSize = item.w.length >= 10 ? 17 : (item.w.length >= 7 ? 19 : 22);
+                ctx.fillStyle = T.hzColor;
+                ctx.font = `800 ${hzSize}px ${fontFamily}`;
+                ctx.fillText(item.w, centerX, cy + gp.cellH / 2 + 1, gp.cellW - 16);
+              }
+            } else if (imgMode === 'worksheet') {
+              const blankText = buildWorksheetLabel(item);
+              if (item.isQuantifier || item.prompt) {
+                // 量词挖空或成语之最提示填空
+                if (item.isQuantifier) {
+                  // 隐藏量词拼音以免透底，显示中文挖空题
+                  ctx.fillStyle = T.hzColor;
+                  ctx.font = `800 22px ${fontFamily}`;
+                  ctx.fillText(blankText, centerX, cy + gp.cellH / 2 + 1, gp.cellW - 16);
+                } else {
+                  ctx.fillStyle = T.hzColor;
+                  ctx.font = `700 17px ${fontFamily}`;
+                  ctx.fillText(blankText, centerX, cy + gp.cellH / 2 + 1, gp.cellW - 16);
+                }
+              } else {
+                // 看拼音写词语
+                ctx.fillStyle = T.pyColor;
+                ctx.font = `600 14.5px ${fontFamily}`;
+                ctx.fillText(item.py, centerX, cy + 23, gp.cellW - 14);
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = `700 19px ${fontFamily}`;
+                ctx.fillText(blankText, centerX, cy + 51, gp.cellW - 14);
+              }
+            } else {
+              // 完整带拼音积累卡
+              let topOffset = cy + 22;
+              if (item.prompt) {
+                ctx.fillStyle = T.promptColor;
+                ctx.font = `700 12.5px ${fontFamily}`;
+                ctx.fillText(item.prompt, centerX, cy + 17, gp.cellW - 14);
+                topOffset = cy + 39;
+              }
+              const pySize = item.py.length > 26 ? 12 : 13.5;
+              ctx.fillStyle = T.pyColor;
+              ctx.font = `500 ${pySize}px ${fontFamily}`;
+              ctx.fillText(item.py, centerX, topOffset, gp.cellW - 14);
+
+              const hzSize = item.w.length >= 10 ? 17 : (item.w.length >= 7 ? 19 : 22);
+              ctx.fillStyle = T.hzColor;
+              ctx.font = `800 ${hzSize}px ${fontFamily}`;
+              ctx.fillText(item.w, centerX, topOffset + 28, gp.cellW - 14);
+            }
+          });
+        }
+      }
+    }
+
+    // 4. 底部学校水印页脚
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `600 14px ${fontFamily}`;
+    ctx.fillText('© 2026 EMSI 马德里国际中文学校 · 小学语文词语积累归类大全', W / 2, totalH - 30);
+
+    return canvas.toDataURL('image/png');
+  }
+
+  window.previewSelectedImage = function() {
+    const dataUrl = generateSelectedCanvasImage();
+    if (!dataUrl) return;
+    lastPreviewDataUrl = dataUrl;
+    document.getElementById('imgPreviewContainer').innerHTML = `<img src="${dataUrl}" alt="精选词汇分类图预览">`;
+    document.getElementById('imgModal').classList.add('show');
+  };
+
+  window.downloadSelectedImage = function() {
+    const dataUrl = generateSelectedCanvasImage();
+    if (!dataUrl) return;
+    lastPreviewDataUrl = dataUrl;
+    triggerPngDownload(dataUrl);
+  };
+
+  window.downloadCurrentPreviewImg = function() {
+    if (!lastPreviewDataUrl) return;
+    triggerPngDownload(lastPreviewDataUrl);
+  };
+
+  function triggerPngDownload(dataUrl) {
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI精选词汇').trim().replace(/[\\/:*?"<>|]/g, '_');
+    const a = document.createElement('a');
+    a.href = dataUrl;
+    a.download = `${title}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('高清 PNG 图片已导出下载！');
+  }
+
+  /* =========================================================
+     9. 导出已选词汇 TXT / CSV
+  ========================================================= */
+  window.exportSelectedText = function() {
+    const grouped = getGroupedSelectedData();
+    if (grouped.totalCount === 0) { showToast('请先勾选词汇'); return; }
+    let lines = [];
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI精选词汇清单').trim();
+    lines.push(`# ${title}（共 ${grouped.totalCount} 词）\n`);
+    grouped.chapters.forEach(ch => {
+      lines.push(`## ${ch.title}`);
+      ch.sections.forEach(sec => {
+        lines.push(`### ${sec.title}`);
+        sec.groups.forEach(grp => {
+          const head = grp.py ? `${grp.name}（${grp.py}）` : grp.name;
+          const body = grp.items.map(it => {
+            const p = it.prompt ? `${it.prompt}=` : '';
+            return `${p}${it.w}（${it.py}）`;
+          }).join('、');
+          lines.push(`* ${head}：${body}`);
+        });
+      });
+      lines.push('');
+    });
+    downloadBlob(lines.join('\n'), `${title.replace(/[\\/:*?"<>|]/g, '_')}.txt`, 'text/plain;charset=utf-8');
+    showToast('已导出分类 TXT 文本！');
+  };
+
+  window.exportSelectedCSV = function() {
+    const grouped = getGroupedSelectedData();
+    if (grouped.totalCount === 0) { showToast('请先勾选词汇'); return; }
+    let csv = '\uFEFF章节,小节分类,小组,提示,词语,拼音\n';
+    grouped.chapters.forEach(ch => {
+      ch.sections.forEach(sec => {
+        sec.groups.forEach(grp => {
+          grp.items.forEach(it => {
+            const row = [ch.title, sec.title, grp.name, it.prompt || '', it.w, it.py]
+              .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+            csv += row + '\n';
+          });
+        });
+      });
+    });
+    const title = (document.getElementById('imgTitleInput').value || 'EMSI精选词汇').trim().replace(/[\\/:*?"<>|]/g, '_');
+    downloadBlob(csv, `${title}.csv`, 'text/csv;charset=utf-8');
+    showToast('已导出分类 CSV 表格！');
+  };
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  /* =========================================================
+     10. 中文语音朗读
+  ========================================================= */
+  window.speakChinese = function(text) {
+    if (!('speechSynthesis' in window)) {
+      showToast('当前浏览器不支持语音朗读');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = parseFloat(document.getElementById('speechRateSelect').value) || 0.85;
+    window.speechSynthesis.speak(u);
+  };
+
+  /* =========================================================
+     11. 三大随堂互动练习引擎
+  ========================================================= */
+  window.openPracticeLauncher = function(preferSelected) {
+    if (DB.totalWords === 0) { showToast('请先加载词库'); return; }
+    const sel = document.getElementById('pracSourceSelect');
+    const ch = DB.chapters[activeChapterIdx];
+    const sec = ch && ch.sections[activeSectionIdx];
+
+    let opts = '';
+    if (selectedIds.size > 0) {
+      opts += `<option value="selected" ${preferSelected ? 'selected' : ''}>⭐ 已选词汇清单（共 ${selectedIds.size} 词）</option>`;
+    }
+    if (sec) {
+      opts += `<option value="section" ${!preferSelected && selectedIds.size === 0 ? 'selected' : ''}>📌 当前小节：${escapeHtml(sec.title)}（${sec.wordCount} 词）</option>`;
+    }
+    if (ch) {
+      opts += `<option value="chapter">📚 当前整章：${escapeHtml(ch.title)}（${ch.wordCount} 词）</option>`;
+    }
+    opts += `<option value="all">🌐 全书五章随机综合（${DB.totalWords} 词）</option>`;
+    sel.innerHTML = opts;
+
+    document.getElementById('practiceModal').classList.add('show');
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  window.launchPractice = function(mode) {
+    const source = document.getElementById('pracSourceSelect').value;
+    const countLimit = parseInt(document.getElementById('pracCountSelect').value, 10) || 10;
+
+    let pool = [];
+    if (source === 'selected') {
+      pool = Array.from(selectedIds).map(id => DB.flatMap.get(id)).filter(Boolean);
+    } else if (source === 'section') {
+      const sec = DB.chapters[activeChapterIdx]?.sections[activeSectionIdx];
+      if (sec) pool = sec.groups.flatMap(g => g.items);
+    } else if (source === 'chapter') {
+      const ch = DB.chapters[activeChapterIdx];
+      if (ch) pool = ch.sections.flatMap(s => s.groups.flatMap(g => g.items));
+    } else {
+      pool = Array.from(DB.flatMap.values());
+    }
+
+    if (pool.length === 0) {
+      showToast('当前词库为空，无法开始练习');
+      return;
+    }
+    if (mode === 'match' && pool.length < 2) {
+      showToast('配对连线至少需要 2 个词汇哦！');
+      return;
+    }
+
+    closeModal('practiceModal');
+    lastViewBeforePractice = document.getElementById('view-selected').classList.contains('active') ? 'selected' : 'browse';
+
+    pracState = {
+      mode,
+      items: shuffle(pool).slice(0, countLimit),
+      idx: 0,
+      score: 0,
+      answered: false,
+      wrongItems: [],
+      flashFront: 'pinyin',
+      flashFlipped: false,
+      matchRound: 0,
+      matchPickedLeft: null,
+      matchPickedRight: null,
+      matchMatchedIds: new Set()
+    };
+
+    const titles = {
+      quiz: '🎯 智能填空 / 分类挑战',
+      flash: '🃏 翻卡抽查自测',
+      match: '🔗 趣味配对连线'
+    };
+    document.getElementById('practiceHeaderTitle').textContent = titles[mode];
+    switchView('practice');
+    renderPracticeStage();
+  };
+
+  window.exitPractice = function() {
+    window.speechSynthesis && window.speechSynthesis.cancel();
+    switchView(lastViewBeforePractice || 'browse');
+  };
+
+  function renderPracticeStage() {
+    if (pracState.mode === 'quiz') renderQuizQuestion();
+    else if (pracState.mode === 'flash') renderFlashCard();
+    else if (pracState.mode === 'match') renderMatchRound();
+  }
+
+  // --- 模式 A：智能选择题 ---
+  function buildQuizQuestionData(item) {
+    // 1. 第一章量词 -> 量词填空题
+    if (item.isQuantifier) {
+      const parts = splitQuantifierPhrase(item);
+      if (parts) {
+        const allQs = Array.from(new Set(
+          DB.chapters[0].sections.flatMap(s => s.groups.map(g => g.name))
+        )).filter(q => q !== parts.quant);
+        const distractors = shuffle(allQs).slice(0, 3);
+        return {
+          tag: `量词填空 · ${item.secTitle}`,
+          stem: `${parts.num}（　）${parts.noun}`,
+          sub: '请选择最恰当的量词填入括号中',
+          answer: parts.quant,
+          options: shuffle([parts.quant, ...distractors]),
+          speakWord: item.w
+        };
+      }
+    }
+
+    // 2. 成语之最 -> 根据趣味提示选成语
+    if (item.prompt) {
+      const siblings = DB.chapters[item.chIdx].sections[item.secIdx].groups[item.grpIdx].items
+        .map(x => x.w).filter(w => w !== item.w);
+      return {
+        tag: `成语之最挑战`,
+        stem: item.prompt,
+        sub: '以下哪个成语符合这个“成语之最”？',
+        answer: item.w,
+        options: shuffle([item.w, ...shuffle(siblings).slice(0, 3)]),
+        speakWord: item.w
+      };
+    }
+
+    // 3. 通用词汇 -> 看拼音选词语
+    const sameSec = DB.chapters[item.chIdx].sections[item.secIdx].groups.flatMap(g => g.items);
+    let cand = sameSec.map(x => x.w).filter(w => w !== item.w);
+    if (cand.length < 3) {
+      cand = Array.from(DB.flatMap.values()).filter(x => x.chIdx === item.chIdx && x.w !== item.w).map(x => x.w);
+    }
+    return {
+      tag: `看拼音选词语 · ${item.chTitle} / ${item.grpName}`,
+      stem: item.py,
+      sub: `所属分类：${item.secTitle}（${item.grpName}）`,
+      answer: item.w,
+      options: shuffle([item.w, ...shuffle(Array.from(new Set(cand))).slice(0, 3)]),
+      speakWord: item.w
+    };
+  }
+
+  function renderQuizQuestion() {
+    const total = pracState.items.length;
+    if (pracState.idx >= total) { renderPracticeResult(); return; }
+
+    document.getElementById('practiceCounter').textContent = `${pracState.idx + 1} / ${total}`;
+    document.getElementById('practiceProgress').style.width = `${((pracState.idx + 1) / total) * 100}%`;
+
+    const item = pracState.items[pracState.idx];
+    const q = buildQuizQuestionData(item);
+    pracState.answered = false;
+    pracState.curQuestion = q;
+
+    document.getElementById('practiceStage').innerHTML = `
+      <div class="quiz-box">
+        <div class="quiz-meta-tag">${escapeHtml(q.tag)}</div>
+        <div class="quiz-stem">${escapeHtml(q.stem)}</div>
+        <div class="quiz-sub">${escapeHtml(q.sub)}</div>
+      </div>
+      <div class="options-grid" id="quizOpts">
+        ${q.options.map((opt, i) => `
+          <button type="button" class="opt-btn" onclick="submitQuizOption(this, ${i})">${escapeHtml(opt)}</button>
+        `).join('')}
+      </div>
+      <div id="quizFeedback" style="margin-top:16px; text-align:center; min-height:28px; font-weight:700;"></div>
+      <div style="margin-top:14px; display:flex; justify-content:space-between;">
+        <button type="button" class="pill-btn" onclick="speakChinese('${item.w.replace(/'/g, "\\'")}')">🔊 听朗读</button>
+        <button type="button" class="pill-btn active" id="btnQuizNext" style="display:none" onclick="nextPracticeItem()">下一题 →</button>
+      </div>
+    `;
+  }
+
+  window.submitQuizOption = function(btn, optIdx) {
+    if (pracState.answered) return;
+    pracState.answered = true;
+    const q = pracState.curQuestion;
+    const item = pracState.items[pracState.idx];
+    const picked = q.options[optIdx];
+    const allBtns = document.querySelectorAll('#quizOpts .opt-btn');
+
+    allBtns.forEach((b, i) => {
+      b.disabled = true;
+      if (q.options[i] === q.answer) b.classList.add('correct');
+    });
+
+    const fb = document.getElementById('quizFeedback');
+    if (picked === q.answer) {
+      pracState.score++;
+      fb.style.color = '#16a34a';
+      fb.textContent = `🎉 回答正确！${item.w}（${item.py}）`;
+      speakChinese(item.w);
+    } else {
+      btn.classList.add('wrong');
+      pracState.wrongItems.push(item);
+      fb.style.color = '#dc2626';
+      fb.textContent = `❌ 正确答案是：${q.answer}（完整词：${item.w} · ${item.py}）`;
+    }
+    document.getElementById('btnQuizNext').style.display = 'inline-flex';
+  };
+
+  window.nextPracticeItem = function() {
+    pracState.idx++;
+    renderPracticeStage();
+  };
+
+  // --- 模式 B：翻卡抽查 ---
+  function renderFlashCard() {
+    const total = pracState.items.length;
+    if (pracState.idx >= total) { renderPracticeResult(); return; }
+
+    document.getElementById('practiceCounter').textContent = `${pracState.idx + 1} / ${total}`;
+    document.getElementById('practiceProgress').style.width = `${((pracState.idx + 1) / total) * 100}%`;
+
+    const item = pracState.items[pracState.idx];
+    const flipped = pracState.flashFlipped;
+    const frontIsPy = pracState.flashFront === 'pinyin';
+
+    const frontMain = frontIsPy
+      ? (item.prompt ? `<div class="quiz-meta-tag">${escapeHtml(item.prompt)}</div><div class="flash-py">${escapeHtml(item.py)}</div>` : `<div class="flash-big">${escapeHtml(item.py)}</div>`)
+      : `<div class="flash-big">${escapeHtml(item.w)}</div>`;
+
+    document.getElementById('practiceStage').innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <span style="font-size:13px; color:#64748b;">分类：<strong>${escapeHtml(item.chTitle)} · ${escapeHtml(item.secTitle)} · ${escapeHtml(item.grpName)}</strong></span>
+        <button type="button" class="mini-btn" onclick="toggleFlashFront()">
+          切换正面：${frontIsPy ? '当前看拼音说词 ⇄' : '当前看汉字说拼音 ⇄'}
+        </button>
+      </div>
+
+      <div class="flash-stage" onclick="flipFlashCard()">
+        ${frontMain}
+        ${!flipped ? `<div style="margin-top:14px; font-size:13px; color:#94a3b8;">👆 点击卡片翻面查看答案</div>` : `
+          <div class="flash-back">
+            <div class="flash-big" style="color:#16a34a; font-size:34px;">${escapeHtml(item.w)}</div>
+            <div class="flash-py">${escapeHtml(item.py)}</div>
+            ${item.prompt ? `<div style="margin-top:6px; color:#b45309; font-weight:700;">提示：${escapeHtml(item.prompt)}</div>` : ''}
+          </div>
+        `}
+      </div>
+
+      <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <button type="button" class="pill-btn" onclick="speakChinese('${item.w.replace(/'/g, "\\'")}')">🔊 听朗读</button>
+        ${!flipped
+          ? `<button type="button" class="pill-btn active" onclick="flipFlashCard()">👀 翻面核对</button>`
+          : `
+            <button type="button" class="pill-btn green" onclick="gradeFlash(true)">✅ 已掌握</button>
+            <button type="button" class="pill-btn danger" onclick="gradeFlash(false)">❌ 再记一下</button>
+          `}
+      </div>
+    `;
+  }
+
+  window.toggleFlashFront = function() {
+    pracState.flashFront = pracState.flashFront === 'pinyin' ? 'hanzi' : 'pinyin';
+    pracState.flashFlipped = false;
+    renderFlashCard();
+  };
+
+  window.flipFlashCard = function() {
+    if (!pracState.flashFlipped) {
+      pracState.flashFlipped = true;
+      renderFlashCard();
+      speakChinese(pracState.items[pracState.idx].w);
+    }
+  };
+
+  window.gradeFlash = function(ok) {
+    if (ok) pracState.score++;
+    else pracState.wrongItems.push(pracState.items[pracState.idx]);
+    pracState.idx++;
+    pracState.flashFlipped = false;
+    renderFlashCard();
+  };
+
+  // --- 模式 C：趣味配对连线（每轮 5 组） ---
+  function renderMatchRound() {
+    const perRound = 5;
+    const totalRounds = Math.ceil(pracState.items.length / perRound);
+    if (pracState.matchRound >= totalRounds) {
+      pracState.score = pracState.items.length;
+      renderPracticeResult();
+      return;
+    }
+
+    const slice = pracState.items.slice(pracState.matchRound * perRound, (pracState.matchRound + 1) * perRound);
+    if (!pracState.roundLeft || pracState.roundKey !== pracState.matchRound) {
+      pracState.roundKey = pracState.matchRound;
+      pracState.roundLeft = shuffle(slice);
+      pracState.roundRight = shuffle(slice);
+      pracState.matchMatchedIds = new Set();
+      pracState.matchPickedLeft = null;
+      pracState.matchPickedRight = null;
+    }
+
+    document.getElementById('practiceCounter').textContent = `第 ${pracState.matchRound + 1} / ${totalRounds} 轮`;
+    document.getElementById('practiceProgress').style.width = `${((pracState.matchRound + 1) / totalRounds) * 100}%`;
+
+    document.getElementById('practiceStage').innerHTML = `
+      <div style="text-align:center; color:#64748b; font-size:14px; margin-bottom:14px;">
+        点击左侧<strong>词语</strong>，再点击右侧对应的<strong>拼音 / 提示</strong>完成配对！
+      </div>
+      <div class="match-grid">
+        <div class="match-col">
+          ${pracState.roundLeft.map(it => {
+            const matched = pracState.matchMatchedIds.has(it.id);
+            const picked = pracState.matchPickedLeft === it.id;
+            return `<div class="match-item ${matched ? 'matched' : ''} ${picked ? 'picked' : ''}"
+                         id="ml_${it.id}" onclick="pickMatch('left','${it.id}')">${escapeHtml(it.w)}</div>`;
+          }).join('')}
+        </div>
+        <div class="match-col">
+          ${pracState.roundRight.map(it => {
+            const matched = pracState.matchMatchedIds.has(it.id);
+            const picked = pracState.matchPickedRight === it.id;
+            const rightLabel = it.prompt ? `${it.prompt}（${it.py}）` : it.py;
+            return `<div class="match-item ${matched ? 'matched' : ''} ${picked ? 'picked' : ''}"
+                         style="font-size:15px; font-weight:600;"
+                         id="mr_${it.id}" onclick="pickMatch('right','${it.id}')">${escapeHtml(rightLabel)}</div>`;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  window.pickMatch = function(side, id) {
+    if (pracState.matchMatchedIds.has(id)) return;
+    if (side === 'left') pracState.matchPickedLeft = id;
+    else pracState.matchPickedRight = id;
+
+    if (pracState.matchPickedLeft && pracState.matchPickedRight) {
+      const lId = pracState.matchPickedLeft;
+      const rId = pracState.matchPickedRight;
+      if (lId === rId) {
+        pracState.matchMatchedIds.add(lId);
+        const item = DB.flatMap.get(lId);
+        if (item) speakChinese(item.w);
+        pracState.matchPickedLeft = null;
+        pracState.matchPickedRight = null;
+        renderMatchRound();
+        if (pracState.matchMatchedIds.size === pracState.roundLeft.length) {
+          setTimeout(() => {
+            pracState.matchRound++;
+            renderMatchRound();
+          }, 550);
+        }
+      } else {
+        const elL = document.getElementById('ml_' + lId);
+        const elR = document.getElementById('mr_' + rId);
+        if (elL) elL.classList.add('shake');
+        if (elR) elR.classList.add('shake');
+        pracState.matchPickedLeft = null;
+        pracState.matchPickedRight = null;
+        setTimeout(() => renderMatchRound(), 380);
+      }
+    } else {
+      renderMatchRound();
+    }
+  };
+
+  function renderPracticeResult() {
+    const total = pracState.items.length;
+    const pct = total > 0 ? Math.round((pracState.score / total) * 100) : 100;
+    const hasWrong = pracState.wrongItems.length > 0;
+
+    document.getElementById('practiceProgress').style.width = '100%';
+    document.getElementById('practiceStage').innerHTML = `
+      <div style="text-align:center; padding:20px 10px;">
+        <div style="font-size:52px;">${pct >= 90 ? '🏆' : (pct >= 70 ? '🎉' : '💪')}</div>
+        <h2 style="margin:8px 0; color:var(--emsi-blue-dark);">本次练习完成！</h2>
+        <div style="font-size:48px; font-weight:800; color:var(--emsi-gold-deep); margin:10px 0;">${pct}%</div>
+        <p style="font-size:16px; color:#475569;">共完成 <strong>${total}</strong> 题，答对 / 掌握 <strong>${pracState.score}</strong> 题</p>
+        ${hasWrong ? `
+          <div style="margin:18px auto; max-width:560px; background:#fef2f2; border:1px solid #fecaca; border-radius:12px; padding:14px; text-align:left;">
+            <div style="font-weight:800; color:#991b1b; margin-bottom:8px;">📌 建议再巩固的词汇（${pracState.wrongItems.length} 词）：</div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              ${pracState.wrongItems.map(it => `<span style="background:#fff; border:1px solid #fca5a5; padding:4px 10px; border-radius:8px; font-size:14px;"><strong>${escapeHtml(it.w)}</strong> <span style="color:#64748b; font-size:12px;">${escapeHtml(it.py)}</span></span>`).join('')}
+            </div>
+          </div>
+        ` : ''}
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:20px;">
+          ${hasWrong ? `<button type="button" class="pill-btn gold" onclick="retryWrongItems()">🔁 只重练这 ${pracState.wrongItems.length} 个词</button>` : ''}
+          <button type="button" class="pill-btn active" onclick="openPracticeLauncher()">🎮 再来一轮</button>
+          <button type="button" class="pill-btn" onclick="exitPractice()">返回词汇列表</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.retryWrongItems = function() {
+    pracState.items = shuffle(pracState.wrongItems);
+    pracState.idx = 0;
+    pracState.score = 0;
+    pracState.wrongItems = [];
+    pracState.flashFlipped = false;
+    renderPracticeStage();
+  };
+
+  /* =========================================================
+     12. 弹窗与提示工具
+  ========================================================= */
+  window.closeModal = function(id) {
+    document.getElementById(id).classList.remove('show');
+  };
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  }
+
+  // 点击弹窗遮罩关闭
+  document.querySelectorAll('.modal-mask').forEach(mask => {
+    mask.addEventListener('click', (e) => {
+      if (e.target === mask) mask.classList.remove('show');
+    });
+  });
+
+  initApp();
+})();
+</script>
+</body>
+</html>
