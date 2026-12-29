@@ -6,7 +6,7 @@
     <title>西班牙语自然拼读与看图识词 (Silabario Ilustrado)</title>
     <style>
         /* 全局样式：延续统一教学网站风格 */
-        * {
+- {
             box-sizing: border-box;
         }
 
@@ -456,6 +456,1272 @@
             }
         }
     </style>
+    <!-- ==================== 新增功能样式（进度管理 / 闪卡测试 / 进阶测试） ==================== -->
+    <style id="added-features-style">
+        .feature-hub-bar, .feature-hub-bar *,
+        .progress-panel, .progress-panel *,
+        .study-modal, .study-modal * {
+            box-sizing: border-box;
+        }
+
+        /* 顶部功能枢纽条（进度条 + 三大功能入口） */
+        .feature-hub-bar {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            border: 1px solid #d1f2eb;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .hub-progress-box {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .hub-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .hub-progress-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hub-progress-stats {
+            font-size: 13px;
+            font-weight: 700;
+            color: #00b894;
+            background: #e8f8f5;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        .hub-progress-track {
+            width: 100%;
+            height: 11px;
+            background: #e9ecef;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .hub-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00b894 0%, #55efc4 100%);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        .hub-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-hub {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-hub:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+        }
+
+        .btn-hub-progress {
+            background: #e8f8f5;
+            color: #00896f;
+            border: 1.5px solid #00b894;
+        }
+
+        .btn-hub-progress.open-panel {
+            background: #00b894;
+            color: #ffffff;
+        }
+
+        .btn-hub-flashcard {
+            background: linear-gradient(135deg, #00b894 0%, #00a383 100%);
+            color: #ffffff;
+        }
+
+        .btn-hub-advanced {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: #ffffff;
+        }
+
+        /* 可折叠学习进度管理面板 */
+        .progress-panel {
+            display: none;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 20px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.06);
+            border: 2px solid #00b894;
+        }
+
+        .progress-panel.show {
+            display: block;
+        }
+
+        .progress-panel-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .progress-panel-header h3 {
+            margin: 0;
+            font-size: 17px;
+            color: #2c3e50;
+        }
+
+        .progress-quick-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .progress-quick-select {
+            padding: 6px 10px;
+            border: 1.5px solid #ced4da;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #2c3e50;
+            background: #fff;
+        }
+
+        .btn-mini {
+            padding: 6px 12px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-mini:hover {
+            background: #00b894;
+            color: #fff;
+            border-color: #00b894;
+        }
+
+        .btn-mini-danger:hover {
+            background: #e74c3c;
+            border-color: #e74c3c;
+        }
+
+        .progress-lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+            max-height: 430px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .prog-lesson-card {
+            background: #f8f9fa;
+            border: 1.5px solid #e9ecef;
+            border-radius: 12px;
+            padding: 10px 12px;
+            transition: all 0.2s;
+        }
+
+        .prog-lesson-card.all-done {
+            background: #f0fdf9;
+            border-color: #00b894;
+        }
+
+        .prog-lesson-card.partial-done {
+            background: #fffdf0;
+            border-color: #f1c40f;
+        }
+
+        .prog-lesson-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .prog-lesson-label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #2c3e50;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .prog-lesson-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #00b894;
+            cursor: pointer;
+        }
+
+        .prog-lesson-count {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 12px;
+            background: #e9ecef;
+            color: #6c757d;
+            white-space: nowrap;
+        }
+
+        .prog-lesson-card.all-done .prog-lesson-count {
+            background: #00b894;
+            color: #fff;
+        }
+
+        .prog-lesson-card.partial-done .prog-lesson-count {
+            background: #f1c40f;
+            color: #5c4800;
+        }
+
+        .prog-syl-chips {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 5px;
+        }
+
+        .prog-syl-chip {
+            border: 1.5px solid #dee2e6;
+            background: #ffffff;
+            color: #495057;
+            border-radius: 8px;
+            padding: 5px 2px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.15s;
+        }
+
+        .prog-syl-chip:hover {
+            border-color: #00b894;
+            color: #00b894;
+        }
+
+        .prog-syl-chip.learned {
+            background: #00b894;
+            border-color: #00b894;
+            color: #ffffff;
+        }
+
+        /* 注入到原课程卡片中的学习标记（不改动原排版与朗读交互） */
+        .summary-right-tools {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .lesson-prog-pill {
+            border: 1.5px solid #ced4da;
+            background: #f8f9fa;
+            color: #6c757d;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .lesson-prog-pill:hover {
+            border-color: #00b894;
+            color: #00b894;
+            background: #f0fdf9;
+        }
+
+        .lesson-prog-pill.partial {
+            background: #fff9db;
+            border-color: #f1c40f;
+            color: #7f6000;
+        }
+
+        .lesson-prog-pill.done {
+            background: #00b894;
+            border-color: #00b894;
+            color: #ffffff;
+        }
+
+        .syl-check-btn {
+            position: absolute;
+            top: 5px;
+            left: 6px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 1.5px solid #ced4da;
+            background: #ffffff;
+            color: transparent;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.18s;
+            z-index: 2;
+        }
+
+        .syl-check-btn:hover {
+            border-color: #00b894;
+            transform: scale(1.1);
+        }
+
+        .syllable-box.syl-learned {
+            background: #f0fdf9;
+            border-color: #00b894;
+        }
+
+        .syllable-box.syl-learned .syl-check-btn {
+            background: #00b894;
+            border-color: #00b894;
+            color: #ffffff;
+        }
+
+        .word-card.word-learned {
+            border-left: 5px solid #00b894;
+        }
+
+        .word-learned-tag {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            background: #e8f8f5;
+            color: #00896f;
+            padding: 1px 6px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        /* ==================== 全屏交互模态框（闪卡 & 进阶测试共用框架） ==================== */
+        .study-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(30, 41, 59, 0.72);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            padding: 18px;
+            overflow-y: auto;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .study-modal.open {
+            display: flex;
+        }
+
+        .study-modal-dialog {
+            background: #ffffff;
+            width: 100%;
+            max-width: 820px;
+            margin: 16px auto;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            animation: modalPop 0.22s ease-out;
+        }
+
+        @keyframes modalPop {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .study-modal-header {
+            background: linear-gradient(135deg, #00b894 0%, #009c7d 100%);
+            color: #ffffff;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .study-modal-header.adv-header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+
+        .study-modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .study-modal-body {
+            padding: 24px;
+        }
+
+        /* 配置项卡片 */
+        .setup-section {
+            margin-bottom: 20px;
+        }
+
+        .setup-label {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .choice-card {
+            border: 2px solid #e9ecef;
+            background: #f8f9fa;
+            border-radius: 14px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            position: relative;
+        }
+
+        .choice-card:hover {
+            border-color: #00b894;
+            background: #f0fdf9;
+        }
+
+        .choice-card.selected {
+            border-color: #00b894;
+            background: #e8f8f5;
+            box-shadow: 0 4px 12px rgba(0, 184, 148, 0.16);
+        }
+
+        .choice-card.adv-selected {
+            border-color: #f39c12;
+            background: #fff9db;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.18);
+        }
+
+        .choice-card-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .choice-card-desc {
+            font-size: 12.5px;
+            color: #6c757d;
+            line-height: 1.45;
+        }
+
+        .setup-inline-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .toggle-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #2c3e50;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-check input {
+            width: 17px;
+            height: 17px;
+            accent-color: #00b894;
+            cursor: pointer;
+        }
+
+        .setup-select {
+            padding: 6px 12px;
+            border: 1.5px solid #ced4da;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2c3e50;
+            background: #ffffff;
+        }
+
+        .setup-warning {
+            display: none;
+            background: #fff5f5;
+            border-left: 4px solid #e74c3c;
+            color: #c0392b;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .btn-start-big {
+            width: 100%;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #00b894 0%, #009c7d 100%);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(0, 184, 148, 0.25);
+        }
+
+        .btn-start-big:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 184, 148, 0.32);
+        }
+
+        .btn-start-big.adv-btn {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            box-shadow: 0 8px 20px rgba(243, 156, 18, 0.28);
+        }
+
+        /* ==================== 闪卡测试舞台 ==================== */
+        .stage-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .stage-counter {
+            font-size: 15px;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+
+        .stage-progress-track {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .stage-progress-fill {
+            height: 100%;
+            background: #00b894;
+            width: 0%;
+            transition: width 0.25s ease;
+        }
+
+        .stage-progress-fill.adv-fill {
+            background: #f39c12;
+        }
+
+        .flashcard-scene {
+            perspective: 1200px;
+            width: 100%;
+            max-width: 540px;
+            height: 360px;
+            margin: 0 auto 20px auto;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flashcard-scene.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 22px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px solid #d1f2eb;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(160deg, #ffffff 0%, #f0fdf9 100%);
+        }
+
+        .flashcard-back {
+            background: linear-gradient(160deg, #fffdf2 0%, #fef5d4 100%);
+            border-color: #f1c40f;
+            transform: rotateY(180deg);
+        }
+
+        .fc-badge {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #e8f8f5;
+            color: #00896f;
+        }
+
+        .fc-badge.syl-badge {
+            background: #e8f4fd;
+            color: #1f618d;
+        }
+
+        .fc-flip-hint {
+            position: absolute;
+            bottom: 14px;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+
+        .fc-syl-big-upper {
+            font-size: 72px;
+            font-weight: 900;
+            color: #2c3e50;
+            line-height: 1.05;
+            letter-spacing: 3px;
+        }
+
+        .fc-syl-big-lower {
+            font-size: 56px;
+            font-weight: 700;
+            color: #00b894;
+            font-family: "Comic Sans MS", "Trebuchet MS", cursive, sans-serif;
+            margin-top: 4px;
+        }
+
+        .fc-word-pic {
+            width: 118px;
+            height: 118px;
+            border-radius: 20px;
+            background: #ffffff;
+            border: 2px solid #d1f2eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 72px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 16px rgba(0, 184, 148, 0.1);
+            overflow: hidden;
+        }
+
+        .fc-word-pic svg {
+            width: 88px;
+            height: 88px;
+        }
+
+        .fc-word-es {
+            font-size: 38px;
+            font-weight: 800;
+            color: #2c3e50;
+            margin-bottom: 6px;
+        }
+
+        .fc-word-syl {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00b894;
+            margin-bottom: 6px;
+        }
+
+        .fc-word-zh {
+            font-size: 26px;
+            font-weight: 700;
+            color: #34495e;
+        }
+
+        .fc-tip-box {
+            max-width: 440px;
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #5c4800;
+            margin-top: 12px;
+            line-height: 1.55;
+        }
+
+        .btn-speak-pill {
+            margin-top: 12px;
+            background: #00b894;
+            color: #ffffff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .btn-speak-pill:hover {
+            background: #009c7d;
+            transform: scale(1.04);
+        }
+
+        .fc-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-fc-ctrl {
+            border: 1.5px solid #dee2e6;
+            background: #ffffff;
+            color: #2c3e50;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-fc-ctrl:hover:not(:disabled) {
+            border-color: #00b894;
+            color: #00b894;
+        }
+
+        .btn-fc-ctrl:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-fc-review {
+            background: #fff5f5;
+            border-color: #f5b7b1;
+            color: #c0392b;
+        }
+
+        .btn-fc-review:hover {
+            background: #e74c3c !important;
+            border-color: #e74c3c !important;
+            color: #ffffff !important;
+        }
+
+        .btn-fc-know {
+            background: #e8f8f5;
+            border-color: #00b894;
+            color: #00896f;
+        }
+
+        .btn-fc-know:hover {
+            background: #00b894 !important;
+            color: #ffffff !important;
+        }
+
+        /* ==================== 进阶测试舞台 ==================== */
+        .adv-prompt-card {
+            background: linear-gradient(135deg, #f8fffe 0%, #fffdf5 100%);
+            border: 2px solid #e9ecef;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .adv-mode-tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            margin-bottom: 12px;
+        }
+
+        .adv-prompt-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .adv-pic-big {
+            width: 112px;
+            height: 112px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 2px solid #d1f2eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 68px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .adv-pic-big svg {
+            width: 84px;
+            height: 84px;
+        }
+
+        .adv-zh-big {
+            font-size: 26px;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+
+        .adv-es-big {
+            font-size: 40px;
+            font-weight: 900;
+            color: #2c3e50;
+            letter-spacing: 0.5px;
+        }
+
+        /* 进阶选择题网格 */
+        .adv-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .adv-opt-btn {
+            border: 2px solid #e9ecef;
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 76px;
+            font-family: inherit;
+        }
+
+        .adv-opt-btn:hover:not(:disabled) {
+            border-color: #f39c12;
+            background: #fffdf0;
+            transform: translateY(-2px);
+        }
+
+        .adv-opt-btn:disabled {
+            cursor: default;
+        }
+
+        .adv-opt-btn.opt-correct {
+            border-color: #00b894 !important;
+            background: #e8f8f5 !important;
+            color: #006e58;
+        }
+
+        .adv-opt-btn.opt-wrong {
+            border-color: #e74c3c !important;
+            background: #fdedec !important;
+            color: #922b21;
+        }
+
+        .adv-opt-es-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #2c3e50;
+        }
+
+        .adv-opt-pic {
+            width: 66px;
+            height: 66px;
+            border-radius: 12px;
+            background: #f8fffe;
+            border: 1px solid #d1f2eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            overflow: hidden;
+        }
+
+        .adv-opt-pic svg {
+            width: 52px;
+            height: 52px;
+        }
+
+        .adv-opt-zh-text {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        /* 单词补全题（字母格子 + 西语虚拟键盘） */
+        .spell-boxes-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px 0;
+        }
+
+        .spell-slot {
+            width: 44px;
+            height: 52px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-weight: 800;
+            color: #2c3e50;
+            user-select: none;
+            transition: all 0.15s;
+        }
+
+        .spell-slot.is-blank {
+            background: #ffffff;
+            border: 2px dashed #f39c12;
+            color: #e67e22;
+            cursor: pointer;
+        }
+
+        .spell-slot.is-active {
+            border: 2.5px solid #00b894;
+            background: #e8f8f5;
+            box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.22);
+            transform: translateY(-2px);
+        }
+
+        .spell-slot.slot-ok {
+            border: 2px solid #00b894 !important;
+            background: #d1f2eb !important;
+            color: #006e58 !important;
+        }
+
+        .spell-slot.slot-err {
+            border: 2px solid #e74c3c !important;
+            background: #fadbd8 !important;
+            color: #922b21 !important;
+        }
+
+        .spanish-kbd {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .kbd-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .kbd-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .kbd-key {
+            min-width: 36px;
+            height: 40px;
+            padding: 0 10px;
+            border-radius: 8px;
+            border: 1px solid #ced4da;
+            background: #ffffff;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.12s;
+            box-shadow: 0 2px 0 #dee2e6;
+        }
+
+        .kbd-key:hover:not(:disabled) {
+            background: #00b894;
+            color: #ffffff;
+            border-color: #00b894;
+        }
+
+        .kbd-key:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        .kbd-key.accent-key {
+            background: #fff9db;
+            border-color: #f1c40f;
+            color: #c0392b;
+        }
+
+        .kbd-key.accent-key:hover:not(:disabled) {
+            background: #e74c3c;
+            border-color: #e74c3c;
+            color: #ffffff;
+        }
+
+        .kbd-key.action-key {
+            background: #e9ecef;
+            font-size: 13px;
+            padding: 0 12px;
+        }
+
+        .spell-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        /* 反馈与底部切题栏 */
+        .adv-feedback-banner {
+            display: none;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .adv-feedback-banner.fb-ok {
+            display: block;
+            background: #e8f8f5;
+            border: 1.5px solid #00b894;
+            color: #006e58;
+        }
+
+        .adv-feedback-banner.fb-err {
+            display: block;
+            background: #fdedec;
+            border: 1.5px solid #e74c3c;
+            color: #922b21;
+        }
+
+        .adv-nav-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-top: 12px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* 总结与错题回顾 */
+        .result-box {
+            text-align: center;
+            padding: 10px 4px;
+        }
+
+        .result-score-big {
+            font-size: 58px;
+            font-weight: 900;
+            color: #00b894;
+            line-height: 1.1;
+            margin: 6px 0;
+        }
+
+        .result-score-big.adv-score {
+            color: #f39c12;
+        }
+
+        .result-stats-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 14px 0 18px 0;
+        }
+
+        .result-pill {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 700;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+
+        .mistake-list {
+            text-align: left;
+            max-height: 280px;
+            overflow-y: auto;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .mistake-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #fff9f9;
+            border: 1px solid #fadbd8;
+            border-radius: 12px;
+            padding: 10px 14px;
+        }
+
+        .mistake-pic {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            overflow: hidden;
+        }
+
+        .mistake-pic svg {
+            width: 38px;
+            height: 38px;
+        }
+
+        .mistake-info {
+            flex: 1;
+            font-size: 14px;
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 680px) {
+            .feature-hub-bar {
+                padding: 14px;
+            }
+            .study-modal {
+                padding: 8px;
+            }
+            .study-modal-body {
+                padding: 16px;
+            }
+            .flashcard-scene {
+                height: 320px;
+            }
+            .fc-syl-big-upper {
+                font-size: 56px;
+            }
+            .fc-syl-big-lower {
+                font-size: 44px;
+            }
+            .fc-word-es, .adv-es-big {
+                font-size: 30px;
+            }
+            .adv-options-grid {
+                grid-template-columns: 1fr;
+            }
+            .spell-slot {
+                width: 36px;
+                height: 44px;
+                font-size: 21px;
+            }
+            .kbd-key {
+                min-width: 30px;
+                height: 36px;
+                font-size: 14px;
+                padding: 0 7px;
+            }
+            .lesson-prog-pill {
+                font-size: 11px;
+                padding: 3px 7px;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -473,6 +1739,39 @@
             <button type="button" class="btn-home" onclick="window.location.href='index.html'">🏠 返回主页</button>
         </div>
     </header>
+
+    <!-- ==================== 新增：学习进度条与互动测试入口 ==================== -->
+    <section class="feature-hub-bar" aria-label="学习进度与互动测试">
+        <div class="hub-progress-box">
+            <div class="hub-progress-top">
+                <span class="hub-progress-title">📊 学习进度追踪</span>
+                <span class="hub-progress-stats" id="hubProgressText">已学 0 / 150 音节 (0%) · 已完成 0 / 30 课</span>
+            </div>
+            <div class="hub-progress-track">
+                <div class="hub-progress-fill" id="hubProgressFill"></div>
+            </div>
+        </div>
+        <div class="hub-btn-group">
+            <button type="button" class="btn-hub btn-hub-progress" id="toggleProgressPanelBtn" onclick="toggleProgressPanel()">✅ 选择已学音节</button>
+            <button type="button" class="btn-hub btn-hub-flashcard" onclick="openFlashcardModal()">🃏 闪卡互动测试</button>
+            <button type="button" class="btn-hub btn-hub-advanced" onclick="openAdvancedModal()">🏆 进阶闯关测试</button>
+        </div>
+    </section>
+
+    <!-- ==================== 新增：已学音节快速勾选管理面板 ==================== -->
+    <section class="progress-panel" id="progressPanel">
+        <div class="progress-panel-header">
+            <h3>✅ 勾选已学习的音节（自动保存，也可直接在下方每课卡片上勾选）</h3>
+            <div class="progress-quick-tools">
+                <select id="quickLessonSelect" class="progress-quick-select" title="快速勾选前N课"></select>
+                <button type="button" class="btn-mini" onclick="markUpToSelectedLesson()">⚡ 勾选前N课</button>
+                <button type="button" class="btn-mini" onclick="markAllSyllables(true)">☑️ 全部已学</button>
+                <button type="button" class="btn-mini btn-mini-danger" onclick="markAllSyllables(false)">⬜ 清空进度</button>
+                <button type="button" class="btn-mini" onclick="toggleProgressPanel(false)">收起 ▲</button>
+            </div>
+        </div>
+        <div class="progress-lessons-grid" id="progressLessonsGrid"></div>
+    </section>
 
     <!-- 搜索过滤栏 -->
     <div class="filter-bar">
@@ -1064,6 +2363,1340 @@
 
     // 页面加载初始化
     renderLessons();
+</script>
+
+<!-- ==================== 新增：闪卡互动测试模态框 ==================== -->
+<div class="study-modal" id="flashcardModal" role="dialog" aria-modal="true" aria-label="闪卡互动测试">
+    <div class="study-modal-dialog">
+        <div class="study-modal-header">
+            <h2>🃏 互动闪卡测试 (Tarjetas Interactivas)</h2>
+            <button type="button" class="modal-close-btn" onclick="closeFlashcardModal()">✕ 关闭</button>
+        </div>
+        <div class="study-modal-body">
+            <!-- 闪卡设置页 -->
+            <div id="fcSetupView">
+                <div class="setup-warning" id="fcSetupWarning"></div>
+
+                <div class="setup-section">
+                    <div class="setup-label">1️⃣ 选择测试范围</div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice-card selected" data-fc-scope="learned" onclick="selectFcScope('learned')">
+                            <div class="choice-card-title">🎯 仅已学内容</div>
+                            <div class="choice-card-desc" id="fcLearnedScopeDesc">已选 0 个音节及对应单词</div>
+                        </button>
+                        <button type="button" class="choice-card" data-fc-scope="all" onclick="selectFcScope('all')">
+                            <div class="choice-card-title">📚 全部内容</div>
+                            <div class="choice-card-desc">全部 30 课 · 150 个音节 / 150 个单词</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="setup-label">2️⃣ 选择闪卡模式（三选一）</div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice-card selected" data-fc-type="syllables" onclick="selectFcType('syllables')">
+                            <div class="choice-card-title">🔤 只有音节闪卡</div>
+                            <div class="choice-card-desc">纯音节拼读闪卡（不带图片），专注看音节读音</div>
+                        </button>
+                        <button type="button" class="choice-card" data-fc-type="words" onclick="selectFcType('words')">
+                            <div class="choice-card-title">🖼️ 只有单词闪卡</div>
+                            <div class="choice-card-desc">带图识词闪卡，含配图、红色重音与音节拆分</div>
+                        </button>
+                        <button type="button" class="choice-card" data-fc-type="mixed" onclick="selectFcType('mixed')">
+                            <div class="choice-card-title">🔀 混合闪卡测试</div>
+                            <div class="choice-card-desc">音节卡（无图）+ 单词卡（带图）混合抽查</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="setup-label">3️⃣ 练习偏好设置</div>
+                    <div class="setup-inline-bar">
+                        <label class="toggle-check">
+                            <input type="checkbox" id="fcRandomCheck" checked>
+                            <span>🎲 随机打乱顺序</span>
+                        </label>
+                        <label class="toggle-check">
+                            <span>卡片数量：</span>
+                            <select id="fcLimitSelect" class="setup-select">
+                                <option value="all">全部</option>
+                                <option value="10">10 张</option>
+                                <option value="20" selected>20 张</option>
+                                <option value="30">30 张</option>
+                            </select>
+                        </label>
+                        <label class="toggle-check" id="fcWordFrontWrap">
+                            <span>单词卡正面：</span>
+                            <select id="fcWordFrontSelect" class="setup-select">
+                                <option value="es">图 + 西语（翻转看中文）</option>
+                                <option value="zh">图 + 中文（翻转看西语）</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-start-big" onclick="startFlashcardSession()">🚀 开始闪卡测试</button>
+            </div>
+
+            <!-- 闪卡练习页 -->
+            <div id="fcPlayView" style="display:none;">
+                <div class="stage-topbar">
+                    <span class="stage-counter" id="fcCounter">第 1 / 20 张</span>
+                    <span style="font-size:13px; color:#576574; font-weight:700;" id="fcScoreLive">✅ 会了 0 · 🔄 待巩固 0</span>
+                    <div style="display:flex; gap:6px;">
+                        <button type="button" class="btn-mini" onclick="reshuffleCurrentFlashcards()">🔀 随机洗牌</button>
+                        <button type="button" class="btn-mini" onclick="showFcSetup()">⚙️ 重新设置</button>
+                    </div>
+                </div>
+                <div class="stage-progress-track">
+                    <div class="stage-progress-fill" id="fcProgressFill"></div>
+                </div>
+
+                <div class="flashcard-scene" id="flashcardScene" onclick="flipFlashcard()">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-face flashcard-front" id="fcFrontFace"></div>
+                        <div class="flashcard-face flashcard-back" id="fcBackFace"></div>
+                    </div>
+                </div>
+
+                <div class="fc-controls">
+                    <button type="button" class="btn-fc-ctrl" id="fcPrevBtn" onclick="moveFlashcard(-1)">⬅️ 上一张</button>
+                    <button type="button" class="btn-fc-ctrl" onclick="flipFlashcard()">🔄 翻转卡片</button>
+                    <button type="button" class="btn-fc-ctrl btn-fc-review" onclick="markFlashcardStatus('review')">🔄 还要再练</button>
+                    <button type="button" class="btn-fc-ctrl btn-fc-know" onclick="markFlashcardStatus('known')">✅ 已经会了</button>
+                    <button type="button" class="btn-fc-ctrl" id="fcNextBtn" onclick="moveFlashcard(1)">下一张 ➡️</button>
+                </div>
+            </div>
+
+            <!-- 闪卡完成总结页 -->
+            <div id="fcResultView" style="display:none;">
+                <div class="result-box">
+                    <h3 style="margin:0; font-size:22px; color:#2c3e50;">🎉 闪卡练习完成！</h3>
+                    <div class="result-score-big" id="fcResultRate">100%</div>
+                    <div class="result-stats-pills" id="fcResultStats"></div>
+                    <div class="result-actions">
+                        <button type="button" class="btn-hub btn-hub-advanced" id="fcRetryReviewBtn" onclick="retryReviewFlashcards()" style="display:none;">🔄 只练“还要再练”的卡片</button>
+                        <button type="button" class="btn-hub btn-hub-flashcard" onclick="startFlashcardSession()">🔀 再来一轮（随机）</button>
+                        <button type="button" class="btn-hub btn-hub-progress" onclick="showFcSetup()">⚙️ 更换模式</button>
+                        <button type="button" class="btn-fc-ctrl" onclick="closeFlashcardModal()">✕ 返回课程</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 新增：进阶闯关测试模态框 ==================== -->
+<div class="study-modal" id="advancedModal" role="dialog" aria-modal="true" aria-label="进阶闯关测试">
+    <div class="study-modal-dialog">
+        <div class="study-modal-header adv-header">
+            <h2>🏆 进阶互动测试 (Desafío Avanzado)</h2>
+            <button type="button" class="modal-close-btn" onclick="closeAdvancedModal()">✕ 关闭</button>
+        </div>
+        <div class="study-modal-body">
+            <!-- 进阶测试配置页 -->
+            <div id="advSetupView">
+                <div class="setup-warning" id="advSetupWarning"></div>
+
+                <div class="setup-section">
+                    <div class="setup-label">1️⃣ 选择测试范围</div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice-card adv-selected" data-adv-scope="learned" onclick="selectAdvScope('learned')">
+                            <div class="choice-card-title">🎯 已学音节与单词</div>
+                            <div class="choice-card-desc" id="advLearnedScopeDesc">已选 0 个已学音节对应的单词</div>
+                        </button>
+                        <button type="button" class="choice-card" data-adv-scope="all" onclick="selectAdvScope('all')">
+                            <div class="choice-card-title">📚 全部单词</div>
+                            <div class="choice-card-desc">全部 30 课带图词汇（共 149 个不重复词）</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="setup-label">2️⃣ 选择测试题型</div>
+                    <div class="choice-grid">
+                        <button type="button" class="choice-card adv-selected" data-adv-mode="pic-zh-to-es" onclick="selectAdvMode('pic-zh-to-es')">
+                            <div class="choice-card-title">🖼️ 看图片和中文 → 选西语单词</div>
+                            <div class="choice-card-desc">给出配图与中文释义，四选一挑出正确西语单词</div>
+                        </button>
+                        <button type="button" class="choice-card" data-adv-mode="es-to-pic-zh" onclick="selectAdvMode('es-to-pic-zh')">
+                            <div class="choice-card-title">🇪🇸 看西语单词 → 选图片和中文</div>
+                            <div class="choice-card-desc">给出西语单词（可听发音），选出对应的图片与中文</div>
+                        </button>
+                        <button type="button" class="choice-card" data-adv-mode="complete-es" onclick="selectAdvMode('complete-es')">
+                            <div class="choice-card-title">✍️ 给中文和图片 → 补全西语单词</div>
+                            <div class="choice-card-desc">看图与中文，用西语字母键盘把空缺字母补全</div>
+                        </button>
+                        <button type="button" class="choice-card" data-adv-mode="mixed" onclick="selectAdvMode('mixed')">
+                            <div class="choice-card-title">🎲 三种题型混合随机</div>
+                            <div class="choice-card-desc">综合考查选词、选图与拼写补全</div>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-section">
+                    <div class="setup-label">3️⃣ 题目数量与顺序</div>
+                    <div class="setup-inline-bar">
+                        <label class="toggle-check">
+                            <input type="checkbox" id="advRandomCheck" checked>
+                            <span>🔀 随机抽取与打乱顺序</span>
+                        </label>
+                        <label class="toggle-check">
+                            <span>测试题数：</span>
+                            <select id="advLimitSelect" class="setup-select">
+                                <option value="10" selected>10 题</option>
+                                <option value="20">20 题</option>
+                                <option value="30">30 题</option>
+                                <option value="all">全部题目</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-start-big adv-btn" onclick="startAdvancedSession()">🚀 开始进阶测试</button>
+            </div>
+
+            <!-- 进阶答题页 -->
+            <div id="advPlayView" style="display:none;">
+                <div class="stage-topbar">
+                    <span class="stage-counter" id="advCounter">第 1 / 10 题</span>
+                    <span style="font-size:13.5px; color:#00896f; font-weight:800;" id="advLiveScore">✅ 答对 0 题</span>
+                    <button type="button" class="btn-mini" onclick="showAdvSetup()">⚙️ 重新设置</button>
+                </div>
+                <div class="stage-progress-track">
+                    <div class="stage-progress-fill adv-fill" id="advProgressFill"></div>
+                </div>
+
+                <div class="adv-prompt-card" id="advPromptCard"></div>
+
+                <!-- 选择题区域 -->
+                <div class="adv-options-grid" id="advOptionsGrid" style="display:none;"></div>
+
+                <!-- 补全单词区域 -->
+                <div id="advCompleteArea" style="display:none;">
+                    <div class="spell-boxes-row" id="advSpellSlots"></div>
+                    <div class="spell-action-row">
+                        <button type="button" class="btn-mini" id="advHintBtn" onclick="giveSpellHint()">💡 提示一个字母</button>
+                        <button type="button" class="btn-mini" id="advClearSpellBtn" onclick="clearSpellBlanks()">🧹 清空重填</button>
+                        <button type="button" class="btn-hub btn-hub-flashcard" id="advCheckSpellBtn" onclick="submitSpellAnswer()" style="padding:8px 20px;">✅ 检查拼写</button>
+                    </div>
+                    <div class="spanish-kbd" id="advKeyboard"></div>
+                </div>
+
+                <div class="adv-feedback-banner" id="advFeedbackBanner"></div>
+
+                <div class="adv-nav-row">
+                    <button type="button" class="btn-fc-ctrl" id="advPrevBtn" onclick="stepAdvanced(-1)">⬅️ 上一题</button>
+                    <button type="button" class="btn-hub btn-hub-advanced" id="advNextBtn" onclick="stepAdvanced(1)">下一题 ➡️</button>
+                </div>
+            </div>
+
+            <!-- 进阶测试结果页 -->
+            <div id="advResultView" style="display:none;">
+                <div class="result-box">
+                    <h3 style="margin:0; font-size:22px; color:#2c3e50;" id="advResultTitle">🏆 测试完成！</h3>
+                    <div class="result-score-big adv-score" id="advResultScore">0%</div>
+                    <div class="result-stats-pills" id="advResultStats"></div>
+                    <div id="advMistakeWrap" style="display:none;">
+                        <div style="text-align:left; font-size:14px; font-weight:800; color:#c0392b; margin-top:8px;">📌 错题巩固清单（点击 🔊 听发音）：</div>
+                        <div class="mistake-list" id="advMistakeList"></div>
+                    </div>
+                    <div class="result-actions">
+                        <button type="button" class="btn-hub btn-hub-advanced" id="advRetryMistakesBtn" onclick="retryAdvancedMistakes()" style="display:none;">🔄 只重做错题</button>
+                        <button type="button" class="btn-hub btn-hub-flashcard" onclick="startAdvancedSession()">🔀 再测一轮（重新随机）</button>
+                        <button type="button" class="btn-hub btn-hub-progress" onclick="showAdvSetup()">⚙️ 更换题型/范围</button>
+                        <button type="button" class="btn-fc-ctrl" onclick="closeAdvancedModal()">✕ 返回课程</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== 新增功能脚本（进度追踪 / 闪卡测试 / 进阶测试） ==================== -->
+<script id="added-features-script">
+(function () {
+    const PROGRESS_STORAGE_KEY = 'silabario_learned_syllables_v1';
+    const TOTAL_SYLLABLES = lessonsData.reduce((sum, l) => sum + l.syllables.length, 0);
+
+    // 1. 工具函数
+    function makeSylKey(lessonNum, sylIdx) {
+        return `${lessonNum}-${sylIdx}`;
+    }
+
+    function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+    }
+
+    function getWordVisualHtml(item) {
+        return item.svg && customSVGs[item.svg] ? customSVGs[item.svg] : item.pic;
+    }
+
+    function stripAccents(str) {
+        return (str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    // 2. 学习进度状态管理（持久化到 localStorage）
+    let learnedSet = new Set();
+
+    function loadProgress() {
+        try {
+            const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
+            if (raw) {
+                const arr = JSON.parse(raw);
+                if (Array.isArray(arr)) {
+                    learnedSet = new Set(arr);
+                }
+            }
+        } catch (e) {
+            learnedSet = new Set();
+        }
+    }
+
+    function saveProgress() {
+        try {
+            localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify([...learnedSet]));
+        } catch (e) {}
+    }
+
+    function getLessonLearnedCount(lesson) {
+        let count = 0;
+        lesson.syllables.forEach((_, idx) => {
+            if (learnedSet.has(makeSylKey(lesson.num, idx))) count++;
+        });
+        return count;
+    }
+
+    function initQuickLessonSelect() {
+        const sel = document.getElementById('quickLessonSelect');
+        if (!sel) return;
+        sel.innerHTML = lessonsData.map(l =>
+            `<option value="${l.num}">前 ${l.num} 课（至 ${l.syllables[0]}…）</option>`
+        ).join('');
+        sel.value = '5';
+    }
+
+    function updateProgressSummary() {
+        const learnedCount = learnedSet.size;
+        const pct = Math.round((learnedCount / TOTAL_SYLLABLES) * 100);
+        let completedLessons = 0;
+        lessonsData.forEach(lesson => {
+            if (getLessonLearnedCount(lesson) === lesson.syllables.length) {
+                completedLessons++;
+            }
+        });
+
+        const textEl = document.getElementById('hubProgressText');
+        const fillEl = document.getElementById('hubProgressFill');
+        if (textEl) {
+            textEl.textContent = `已学 ${learnedCount} / ${TOTAL_SYLLABLES} 音节 (${pct}%) · 已完成 ${completedLessons} / ${lessonsData.length} 课`;
+        }
+        if (fillEl) {
+            fillEl.style.width = `${pct}%`;
+        }
+
+        const fcDesc = document.getElementById('fcLearnedScopeDesc');
+        if (fcDesc) {
+            fcDesc.textContent = `当前已选 ${learnedCount} 个音节及对应单词`;
+        }
+        const advDesc = document.getElementById('advLearnedScopeDesc');
+        if (advDesc) {
+            const uniqueLearnedWords = getWordPool('learned').length;
+            advDesc.textContent = `当前已选 ${learnedCount} 个音节（对应 ${uniqueLearnedWords} 个不重复单词）`;
+        }
+    }
+
+    function renderProgressPanel() {
+        const grid = document.getElementById('progressLessonsGrid');
+        if (!grid) return;
+
+        grid.innerHTML = lessonsData.map(lesson => {
+            const doneCount = getLessonLearnedCount(lesson);
+            const total = lesson.syllables.length;
+            const statusClass = doneCount === total ? 'all-done' : (doneCount > 0 ? 'partial-done' : '');
+            const checkedAttr = doneCount === total ? 'checked' : '';
+
+            const chipsHtml = lesson.syllables.map((syl, idx) => {
+                const isLearned = learnedSet.has(makeSylKey(lesson.num, idx));
+                return `<button type="button" class="prog-syl-chip ${isLearned ? 'learned' : ''}"
+                    onclick="toggleSyllableLearned(${lesson.num}, ${idx})"
+                    title="第${lesson.num}课音节 ${syl}（对应单词：${lesson.words[idx].word}）">
+                    ${isLearned ? '✓ ' : ''}${syl}
+                </button>`;
+            }).join('');
+
+            return `
+                <div class="prog-lesson-card ${statusClass}">
+                    <div class="prog-lesson-top">
+                        <label class="prog-lesson-label">
+                            <input type="checkbox" ${checkedAttr} onchange="toggleLessonLearned(${lesson.num}, this.checked)">
+                            <span>第 ${lesson.num} 课 · ${lesson.title.split('(')[0].trim()}</span>
+                        </label>
+                        <span class="prog-lesson-count">${doneCount}/${total}</span>
+                    </div>
+                    <div class="prog-syl-chips">${chipsHtml}</div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // 非破坏性增强：在原有渲染出的课程卡片上同步挂载进度勾选按钮
+    function enhanceLessonsWithProgress() {
+        const detailsList = document.querySelectorAll('#lessonsContainer details.lesson-container');
+        detailsList.forEach(detailsEl => {
+            const badge = detailsEl.querySelector('.summary-badge');
+            if (!badge) return;
+            const m = badge.textContent.match(/\d+/);
+            if (!m) return;
+            const lessonNum = parseInt(m[0], 10);
+            const lesson = lessonsData.find(l => l.num === lessonNum);
+            if (!lesson) return;
+
+            const doneCount = getLessonLearnedCount(lesson);
+            const total = lesson.syllables.length;
+
+            // 1) 在 summary 右侧同步课次完成徽章按钮
+            const summary = detailsEl.querySelector('summary');
+            const arrow = summary.querySelector('.summary-arrow');
+            let rightTools = summary.querySelector('.summary-right-tools');
+            if (!rightTools && arrow) {
+                rightTools = document.createElement('div');
+                rightTools.className = 'summary-right-tools';
+                summary.insertBefore(rightTools, arrow);
+                rightTools.appendChild(arrow);
+            }
+            if (rightTools) {
+                let pill = rightTools.querySelector('.lesson-prog-pill');
+                if (!pill) {
+                    pill = document.createElement('button');
+                    pill.type = 'button';
+                    pill.className = 'lesson-prog-pill';
+                    pill.title = '点击快速标记或取消本课全部音节为已学';
+                    pill.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const currentDone = getLessonLearnedCount(lesson);
+                        window.toggleLessonLearned(lessonNum, currentDone < total);
+                    });
+                    rightTools.insertBefore(pill, arrow);
+                }
+                pill.classList.remove('done', 'partial');
+                if (doneCount === total) {
+                    pill.classList.add('done');
+                    pill.textContent = `✓ 已学 ${doneCount}/${total}`;
+                } else if (doneCount > 0) {
+                    pill.classList.add('partial');
+                    pill.textContent = `学习中 ${doneCount}/${total}`;
+                } else {
+                    pill.textContent = `○ 未学 0/${total}`;
+                }
+            }
+
+            // 2) 在每个音节格左上角同步勾选圆钮
+            const sylBoxes = detailsEl.querySelectorAll('.syllable-box');
+            sylBoxes.forEach((box, idx) => {
+                const isLearned = learnedSet.has(makeSylKey(lessonNum, idx));
+                box.classList.toggle('syl-learned', isLearned);
+                let chkBtn = box.querySelector('.syl-check-btn');
+                if (!chkBtn) {
+                    chkBtn = document.createElement('button');
+                    chkBtn.type = 'button';
+                    chkBtn.className = 'syl-check-btn';
+                    chkBtn.textContent = '✓';
+                    chkBtn.title = '点击标记/取消该音节已学';
+                    chkBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        window.toggleSyllableLearned(lessonNum, idx);
+                    });
+                    box.appendChild(chkBtn);
+                }
+            });
+
+            // 3) 在对应单词卡上同步“已学”标识
+            const wordCards = detailsEl.querySelectorAll('.word-card');
+            wordCards.forEach((card, idx) => {
+                const isLearned = learnedSet.has(makeSylKey(lessonNum, idx));
+                card.classList.toggle('word-learned', isLearned);
+                const sylRow = card.querySelector('.word-syllables');
+                if (sylRow) {
+                    let tag = sylRow.querySelector('.word-learned-tag');
+                    if (isLearned && !tag) {
+                        tag = document.createElement('span');
+                        tag.className = 'word-learned-tag';
+                        tag.textContent = '✓ 已学';
+                        sylRow.appendChild(tag);
+                    } else if (!isLearned && tag) {
+                        tag.remove();
+                    }
+                }
+            });
+        });
+    }
+
+    function syncAllProgressUI() {
+        saveProgress();
+        updateProgressSummary();
+        renderProgressPanel();
+        enhanceLessonsWithProgress();
+    }
+
+    window.toggleProgressPanel = function (forceState) {
+        const panel = document.getElementById('progressPanel');
+        const btn = document.getElementById('toggleProgressPanelBtn');
+        const nextShow = typeof forceState === 'boolean' ? forceState : !panel.classList.contains('show');
+        panel.classList.toggle('show', nextShow);
+        btn.classList.toggle('open-panel', nextShow);
+        btn.textContent = nextShow ? '✅ 收起音节选择' : '✅ 选择已学音节';
+    };
+
+    window.toggleSyllableLearned = function (lessonNum, sylIdx) {
+        const key = makeSylKey(lessonNum, sylIdx);
+        if (learnedSet.has(key)) learnedSet.delete(key);
+        else learnedSet.add(key);
+        syncAllProgressUI();
+    };
+
+    window.toggleLessonLearned = function (lessonNum, state) {
+        const lesson = lessonsData.find(l => l.num === lessonNum);
+        if (!lesson) return;
+        const targetState = typeof state === 'boolean'
+            ? state
+            : getLessonLearnedCount(lesson) < lesson.syllables.length;
+        lesson.syllables.forEach((_, idx) => {
+            const key = makeSylKey(lessonNum, idx);
+            if (targetState) learnedSet.add(key);
+            else learnedSet.delete(key);
+        });
+        syncAllProgressUI();
+    };
+
+    window.markUpToSelectedLesson = function () {
+        const sel = document.getElementById('quickLessonSelect');
+        const maxNum = parseInt(sel.value, 10) || 1;
+        lessonsData.forEach(lesson => {
+            lesson.syllables.forEach((_, idx) => {
+                const key = makeSylKey(lesson.num, idx);
+                if (lesson.num <= maxNum) learnedSet.add(key);
+            });
+        });
+        syncAllProgressUI();
+    };
+
+    window.markAllSyllables = function (state) {
+        if (state) {
+            lessonsData.forEach(lesson => {
+                lesson.syllables.forEach((_, idx) => learnedSet.add(makeSylKey(lesson.num, idx)));
+            });
+        } else {
+            learnedSet.clear();
+        }
+        syncAllProgressUI();
+    };
+
+    // 包装原 renderLessons，保证搜索筛选后仍自动挂载进度标记，不改动原函数体
+    const _originalRenderLessons = window.renderLessons;
+    window.renderLessons = function (filterText = '') {
+        _originalRenderLessons(filterText);
+        enhanceLessonsWithProgress();
+    };
+
+    // 3. 数据池提取（音节池 & 单词池）
+    function getSyllablePool(scope) {
+        const list = [];
+        lessonsData.forEach(lesson => {
+            lesson.syllables.forEach((syl, idx) => {
+                if (scope === 'all' || learnedSet.has(makeSylKey(lesson.num, idx))) {
+                    list.push({
+                        cardType: 'syllable',
+                        lessonNum: lesson.num,
+                        lessonTitle: lesson.title,
+                        syl: syl,
+                        tipEs: lesson.tipEs,
+                        tipZh: lesson.tipZh
+                    });
+                }
+            });
+        });
+        return list;
+    }
+
+    function getWordPool(scope) {
+        const list = [];
+        const seen = new Set();
+        lessonsData.forEach(lesson => {
+            lesson.words.forEach((w, idx) => {
+                if (scope === 'all' || learnedSet.has(makeSylKey(lesson.num, idx))) {
+                    const norm = w.word.toLowerCase();
+                    if (!seen.has(norm)) {
+                        seen.add(norm);
+                        list.push({
+                            cardType: 'word',
+                            lessonNum: lesson.num,
+                            lessonTitle: lesson.title,
+                            targetSyl: lesson.syllables[idx],
+                            ...w
+                        });
+                    }
+                }
+            });
+        });
+        return list;
+    }
+
+    // =========================================================================
+    // 4. 互动闪卡测试模块
+    // =========================================================================
+    const fcState = {
+        scope: 'learned',       // 'learned' | 'all'
+        type: 'syllables',      // 'syllables' | 'words' | 'mixed'
+        wordFront: 'es',        // 'es' | 'zh'
+        deck: [],
+        index: 0,
+        flipped: false,
+        statuses: {}            // index -> 'known' | 'review'
+    };
+
+    window.openFlashcardModal = function () {
+        updateProgressSummary();
+        // 如果尚未勾选任何已学音节，自动帮用户高亮提醒，默认也可手动切“全部内容”
+        if (learnedSet.size === 0 && fcState.scope === 'learned') {
+            selectFcScope('all');
+        } else {
+            selectFcScope(fcState.scope);
+        }
+        showFcSetup();
+        document.getElementById('flashcardModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeFlashcardModal = function () {
+        document.getElementById('flashcardModal').classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    window.selectFcScope = function (scope) {
+        fcState.scope = scope;
+        document.querySelectorAll('[data-fc-scope]').forEach(el => {
+            el.classList.toggle('selected', el.dataset.fcScope === scope);
+        });
+        document.getElementById('fcSetupWarning').style.display = 'none';
+    };
+
+    window.selectFcType = function (type) {
+        fcState.type = type;
+        document.querySelectorAll('[data-fc-type]').forEach(el => {
+            el.classList.toggle('selected', el.dataset.fcType === type);
+        });
+        const wfWrap = document.getElementById('fcWordFrontWrap');
+        if (wfWrap) {
+            wfWrap.style.display = type === 'syllables' ? 'none' : 'inline-flex';
+        }
+        document.getElementById('fcSetupWarning').style.display = 'none';
+    };
+
+    window.showFcSetup = function () {
+        document.getElementById('fcSetupView').style.display = 'block';
+        document.getElementById('fcPlayView').style.display = 'none';
+        document.getElementById('fcResultView').style.display = 'none';
+        selectFcType(fcState.type);
+    };
+
+    window.startFlashcardSession = function (customDeck) {
+        const warn = document.getElementById('fcSetupWarning');
+        warn.style.display = 'none';
+
+        let deck = [];
+        if (Array.isArray(customDeck)) {
+            deck = [...customDeck];
+        } else {
+            if (fcState.scope === 'learned' && learnedSet.size === 0) {
+                warn.textContent = '⚠️ 您还没有勾选已学习的音节！请先点击“选择已学音节”勾选进度，或切换为“全部内容”。';
+                warn.style.display = 'block';
+                return;
+            }
+            const sylPool = getSyllablePool(fcState.scope);
+            const wordPool = getWordPool(fcState.scope);
+
+            if (fcState.type === 'syllables') {
+                deck = sylPool;
+            } else if (fcState.type === 'words') {
+                deck = wordPool;
+            } else {
+                deck = [...sylPool, ...wordPool];
+            }
+
+            if (document.getElementById('fcRandomCheck').checked) {
+                deck = shuffleArray(deck);
+            }
+
+            const limitVal = document.getElementById('fcLimitSelect').value;
+            if (limitVal !== 'all') {
+                deck = deck.slice(0, parseInt(limitVal, 10));
+            }
+        }
+
+        if (deck.length === 0) {
+            warn.textContent = '⚠️ 当前范围内没有可练习的卡片。';
+            warn.style.display = 'block';
+            return;
+        }
+
+        fcState.wordFront = document.getElementById('fcWordFrontSelect').value;
+        fcState.deck = deck;
+        fcState.index = 0;
+        fcState.flipped = false;
+        fcState.statuses = {};
+
+        document.getElementById('fcSetupView').style.display = 'none';
+        document.getElementById('fcResultView').style.display = 'none';
+        document.getElementById('fcPlayView').style.display = 'block';
+        renderCurrentFlashcard();
+    };
+
+    function renderCurrentFlashcard() {
+        const card = fcState.deck[fcState.index];
+        const total = fcState.deck.length;
+        const scene = document.getElementById('flashcardScene');
+
+        fcState.flipped = false;
+        scene.classList.remove('flipped');
+
+        document.getElementById('fcCounter').textContent = `第 ${fcState.index + 1} / ${total} 张`;
+        document.getElementById('fcProgressFill').style.width = `${((fcState.index + 1) / total) * 100}%`;
+        document.getElementById('fcPrevBtn').disabled = fcState.index === 0;
+        document.getElementById('fcNextBtn').textContent = fcState.index === total - 1 ? '查看总结 🏁' : '下一张 ➡️';
+
+        const vals = Object.values(fcState.statuses);
+        const knownCnt = vals.filter(v => v === 'known').length;
+        const revCnt = vals.filter(v => v === 'review').length;
+        document.getElementById('fcScoreLive').textContent = `✅ 会了 ${knownCnt} · 🔄 待巩固 ${revCnt}`;
+
+        const front = document.getElementById('fcFrontFace');
+        const back = document.getElementById('fcBackFace');
+
+        if (card.cardType === 'syllable') {
+            // 音节闪卡：严格不带图片
+            front.innerHTML = `
+                <span class="fc-badge syl-badge">🔤 音节闪卡 · 第 ${card.lessonNum} 课</span>
+                <div class="fc-syl-big-upper">${card.syl.toUpperCase()}</div>
+                <div class="fc-syl-big-lower">${card.syl}</div>
+                <button type="button" class="btn-speak-pill" onclick="event.stopPropagation(); speakSpanish('${card.syl}')">🔊 听音节发音</button>
+                <span class="fc-flip-hint">点击卡片翻转查看所属音节组与拼读提示</span>
+            `;
+            back.innerHTML = `
+                <span class="fc-badge syl-badge">🔤 音节提示 · 第 ${card.lessonNum} 课</span>
+                <div style="font-size:36px; font-weight:900; color:#2c3e50;">${card.syl.toUpperCase()} · <span style="color:#00b894;">${card.syl}</span></div>
+                <div style="font-size:15px; font-weight:700; color:#7f6000; margin-top:4px;">${card.lessonTitle}</div>
+                <div class="fc-tip-box">💡 ${card.tipZh}</div>
+                <button type="button" class="btn-speak-pill" onclick="event.stopPropagation(); speakSpanish('${card.syl}')">🔊 再听一遍</button>
+                <span class="fc-flip-hint">点击卡片翻回正面</span>
+            `;
+        } else {
+            // 单词闪卡：必须带图片
+            const picHtml = getWordVisualHtml(card);
+            if (fcState.wordFront === 'es') {
+                front.innerHTML = `
+                    <span class="fc-badge">🖼️ 单词闪卡 · 第 ${card.lessonNum} 课</span>
+                    <div class="fc-word-pic">${picHtml}</div>
+                    <div class="fc-word-es">${card.html}</div>
+                    <button type="button" class="btn-speak-pill" onclick="event.stopPropagation(); speakSpanish('${card.word}')">🔊 听单词发音</button>
+                    <span class="fc-flip-hint">点击卡片翻转查看中文与音节拆分</span>
+                `;
+                back.innerHTML = `
+                    <span class="fc-badge">🖼️ 释义与音节 · 第 ${card.lessonNum} 课</span>
+                    <div class="fc-word-pic">${picHtml}</div>
+                    <div class="fc-word-es" style="font-size:30px;">${card.html}</div>
+                    <div class="fc-word-syl">${card.syl}</div>
+                    <div class="fc-word-zh">${card.zh}</div>
+                    <button type="button" class="btn-speak-pill" onclick="event.stopPropagation(); speakSpanish('${card.word}')">🔊 再听一遍</button>
+                `;
+            } else {
+                front.innerHTML = `
+                    <span class="fc-badge">🖼️ 单词闪卡 · 第 ${card.lessonNum} 课</span>
+                    <div class="fc-word-pic">${picHtml}</div>
+                    <div class="fc-word-zh" style="font-size:30px; margin-top:6px;">${card.zh}</div>
+                    <span class="fc-flip-hint">想一想西语怎么说？点击卡片翻转核对</span>
+                `;
+                back.innerHTML = `
+                    <span class="fc-badge">🖼️ 西语答案 · 第 ${card.lessonNum} 课</span>
+                    <div class="fc-word-pic">${picHtml}</div>
+                    <div class="fc-word-es" style="font-size:32px;">${card.html}</div>
+                    <div class="fc-word-syl">${card.syl}</div>
+                    <div class="fc-word-zh" style="font-size:20px;">${card.zh}</div>
+                    <button type="button" class="btn-speak-pill" onclick="event.stopPropagation(); speakSpanish('${card.word}')">🔊 听单词发音</button>
+                `;
+            }
+        }
+    }
+
+    window.flipFlashcard = function () {
+        const scene = document.getElementById('flashcardScene');
+        fcState.flipped = !fcState.flipped;
+        scene.classList.toggle('flipped', fcState.flipped);
+    };
+
+    window.moveFlashcard = function (delta) {
+        const nextIdx = fcState.index + delta;
+        if (nextIdx < 0) return;
+        if (nextIdx >= fcState.deck.length) {
+            showFlashcardResult();
+            return;
+        }
+        fcState.index = nextIdx;
+        renderCurrentFlashcard();
+    };
+
+    window.markFlashcardStatus = function (status) {
+        fcState.statuses[fcState.index] = status;
+        moveFlashcard(1);
+    };
+
+    window.reshuffleCurrentFlashcards = function () {
+        fcState.deck = shuffleArray(fcState.deck);
+        fcState.index = 0;
+        fcState.statuses = {};
+        renderCurrentFlashcard();
+    };
+
+    function showFlashcardResult() {
+        const total = fcState.deck.length;
+        const knownCnt = Object.values(fcState.statuses).filter(v => v === 'known').length;
+        const reviewCards = fcState.deck.filter((_, i) => fcState.statuses[i] === 'review');
+        const rate = Math.round((knownCnt / total) * 100);
+
+        document.getElementById('fcPlayView').style.display = 'none';
+        document.getElementById('fcResultView').style.display = 'block';
+        document.getElementById('fcResultRate').textContent = `${rate}%`;
+        document.getElementById('fcResultStats').innerHTML = `
+            <span class="result-pill">🃏 共练 ${total} 张</span>
+            <span class="result-pill" style="color:#00896f;">✅ 已经会了 ${knownCnt} 张</span>
+            <span class="result-pill" style="color:#c0392b;">🔄 还要再练 ${reviewCards.length} 张</span>
+        `;
+        const retryBtn = document.getElementById('fcRetryReviewBtn');
+        retryBtn.style.display = reviewCards.length > 0 ? 'inline-flex' : 'none';
+    }
+
+    window.retryReviewFlashcards = function () {
+        const reviewCards = fcState.deck.filter((_, i) => fcState.statuses[i] === 'review');
+        if (reviewCards.length > 0) {
+            startFlashcardSession(shuffleArray(reviewCards));
+        }
+    };
+
+    // =========================================================================
+    // 5. 进阶闯关测试模块
+    // =========================================================================
+    const advState = {
+        scope: 'learned',         // 'learned' | 'all'
+        mode: 'pic-zh-to-es',     // 'pic-zh-to-es' | 'es-to-pic-zh' | 'complete-es' | 'mixed'
+        questions: [],
+        index: 0,
+        activeBlankIdx: null
+    };
+
+    const ALL_UNIQUE_WORDS = getWordPool('all');
+
+    window.openAdvancedModal = function () {
+        updateProgressSummary();
+        if (learnedSet.size === 0 && advState.scope === 'learned') {
+            selectAdvScope('all');
+        } else {
+            selectAdvScope(advState.scope);
+        }
+        showAdvSetup();
+        document.getElementById('advancedModal').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    };
+
+    window.closeAdvancedModal = function () {
+        document.getElementById('advancedModal').classList.remove('open');
+        document.body.style.overflow = '';
+    };
+
+    window.selectAdvScope = function (scope) {
+        advState.scope = scope;
+        document.querySelectorAll('[data-adv-scope]').forEach(el => {
+            el.classList.toggle('adv-selected', el.dataset.advScope === scope);
+        });
+        document.getElementById('advSetupWarning').style.display = 'none';
+    };
+
+    window.selectAdvMode = function (mode) {
+        advState.mode = mode;
+        document.querySelectorAll('[data-adv-mode]').forEach(el => {
+            el.classList.toggle('adv-selected', el.dataset.advMode === mode);
+        });
+        document.getElementById('advSetupWarning').style.display = 'none';
+    };
+
+    window.showAdvSetup = function () {
+        document.getElementById('advSetupView').style.display = 'block';
+        document.getElementById('advPlayView').style.display = 'none';
+        document.getElementById('advResultView').style.display = 'none';
+    };
+
+    function createGapIndices(word) {
+        const len = word.length;
+        const gapCount = Math.max(1, Math.min(len - 1, Math.round(len * 0.45)));
+        const allIdx = [];
+        for (let i = 0; i < len; i++) {
+            if (word[i] !== ' ') allIdx.push(i);
+        }
+        return shuffleArray(allIdx).slice(0, gapCount).sort((a, b) => a - b);
+    }
+
+    function buildQuestion(item, qMode) {
+        const q = {
+            item: item,
+            qMode: qMode,
+            answered: false,
+            isCorrect: false,
+            userAnswer: null,
+            options: null,
+            gaps: null,
+            filled: null
+        };
+
+        if (qMode === 'pic-zh-to-es' || qMode === 'es-to-pic-zh') {
+            // 干扰项优先从当前范围抽取，不够4个则从总词库补充，避免重复词或相同中文
+            let candidatePool = getWordPool(advState.scope).filter(w =>
+                w.word.toLowerCase() !== item.word.toLowerCase() && w.zh !== item.zh
+            );
+            if (candidatePool.length < 3) {
+                const extra = ALL_UNIQUE_WORDS.filter(w =>
+                    w.word.toLowerCase() !== item.word.toLowerCase() &&
+                    w.zh !== item.zh &&
+                    !candidatePool.some(c => c.word.toLowerCase() === w.word.toLowerCase())
+                );
+                candidatePool = [...candidatePool, ...extra];
+            }
+            const distractors = shuffleArray(candidatePool).slice(0, 3);
+            q.options = shuffleArray([item, ...distractors]);
+        } else {
+            // 单词补全题
+            q.gaps = createGapIndices(item.word);
+            q.filled = item.word.split('').map((ch, idx) => q.gaps.includes(idx) ? '' : ch);
+        }
+        return q;
+    }
+
+    window.startAdvancedSession = function (customItems) {
+        const warn = document.getElementById('advSetupWarning');
+        warn.style.display = 'none';
+
+        let pool = [];
+        if (Array.isArray(customItems)) {
+            pool = [...customItems];
+        } else {
+            if (advState.scope === 'learned' && learnedSet.size === 0) {
+                warn.textContent = '⚠️ 您还没有勾选已学习的音节！请先点击“选择已学音节”勾选进度，或切换为“全部单词”。';
+                warn.style.display = 'block';
+                return;
+            }
+            pool = getWordPool(advState.scope);
+            if (document.getElementById('advRandomCheck').checked) {
+                pool = shuffleArray(pool);
+            }
+            const limitVal = document.getElementById('advLimitSelect').value;
+            if (limitVal !== 'all') {
+                pool = pool.slice(0, parseInt(limitVal, 10));
+            }
+        }
+
+        if (pool.length === 0) {
+            warn.textContent = '⚠️ 当前范围内没有可测试的单词。';
+            warn.style.display = 'block';
+            return;
+        }
+
+        const subModes = ['pic-zh-to-es', 'es-to-pic-zh', 'complete-es'];
+        advState.questions = pool.map(item => {
+            const m = advState.mode === 'mixed'
+                ? subModes[Math.floor(Math.random() * subModes.length)]
+                : advState.mode;
+            return buildQuestion(item, m);
+        });
+        advState.index = 0;
+        advState.activeBlankIdx = null;
+
+        document.getElementById('advSetupView').style.display = 'none';
+        document.getElementById('advResultView').style.display = 'none';
+        document.getElementById('advPlayView').style.display = 'block';
+        renderSpanishKeyboard();
+        renderAdvancedQuestion();
+    };
+
+    function renderSpanishKeyboard() {
+        const kbd = document.getElementById('advKeyboard');
+        if (!kbd || kbd.dataset.built === '1') return;
+        const rows = [
+            ['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'],
+            ['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'ñ'],
+            ['z', 'x', 'c', 'v', 'b', 'n', 'm', '⌫ 退格'],
+            ['á', 'é', 'í', 'ó', 'ú', 'ü']
+        ];
+        const accentChars = new Set(['á', 'é', 'í', 'ó', 'ú', 'ü', 'ñ']);
+        kbd.innerHTML = rows.map(row => `
+            <div class="kbd-row">
+                ${row.map(key => {
+                    if (key.startsWith('⌫')) {
+                        return `<button type="button" class="kbd-key action-key" onclick="handleKbdBackspace()">${key}</button>`;
+                    }
+                    const cls = accentChars.has(key) ? 'kbd-key accent-key' : 'kbd-key';
+                    return `<button type="button" class="${cls}" onclick="handleKbdLetter('${key}')">${key}</button>`;
+                }).join('')}
+            </div>
+        `).join('');
+        kbd.dataset.built = '1';
+    }
+
+    function updateAdvHeaderStats() {
+        const total = advState.questions.length;
+        const correctCnt = advState.questions.filter(q => q.answered && q.isCorrect).length;
+        document.getElementById('advCounter').textContent = `第 ${advState.index + 1} / ${total} 题`;
+        document.getElementById('advLiveScore').textContent = `✅ 答对 ${correctCnt} 题`;
+        document.getElementById('advProgressFill').style.width = `${((advState.index + 1) / total) * 100}%`;
+        document.getElementById('advPrevBtn').disabled = advState.index === 0;
+        document.getElementById('advNextBtn').textContent = advState.index === total - 1 ? '查看成绩单 🏆' : '下一题 ➡️';
+    }
+
+    function renderAdvancedQuestion() {
+        const q = advState.questions[advState.index];
+        const item = q.item;
+        const picHtml = getWordVisualHtml(item);
+
+        updateAdvHeaderStats();
+
+        const promptCard = document.getElementById('advPromptCard');
+        const optionsGrid = document.getElementById('advOptionsGrid');
+        const completeArea = document.getElementById('advCompleteArea');
+        const feedback = document.getElementById('advFeedbackBanner');
+
+        optionsGrid.style.display = 'none';
+        completeArea.style.display = 'none';
+        feedback.className = 'adv-feedback-banner';
+        feedback.innerHTML = '';
+
+        if (q.qMode === 'pic-zh-to-es') {
+            promptCard.innerHTML = `
+                <div class="adv-mode-tag">🖼️ 看图片和中文 → 选出正确的西语单词</div>
+                <div class="adv-prompt-visual">
+                    <div class="adv-pic-big">${picHtml}</div>
+                    <div class="adv-zh-big">${item.zh}</div>
+                </div>
+            `;
+            optionsGrid.style.display = 'grid';
+            optionsGrid.innerHTML = q.options.map((opt, idx) => {
+                let extraCls = '';
+                if (q.answered) {
+                    if (opt.word === item.word) extraCls = 'opt-correct';
+                    else if (q.userAnswer === opt.word) extraCls = 'opt-wrong';
+                }
+                return `
+                    <button type="button" class="adv-opt-btn ${extraCls}" ${q.answered ? 'disabled' : ''} onclick="selectAdvMcqOption(${idx})">
+                        <span class="adv-opt-es-text">${opt.html}</span>
+                    </button>
+                `;
+            }).join('');
+        } else if (q.qMode === 'es-to-pic-zh') {
+            promptCard.innerHTML = `
+                <div class="adv-mode-tag">🇪🇸 看西语单词 → 选出正确的图片和中文</div>
+                <div class="adv-prompt-visual">
+                    <div class="adv-es-big">${item.html}</div>
+                    <button type="button" class="btn-speak-pill" onclick="speakSpanish('${item.word}')">🔊 听发音</button>
+                </div>
+            `;
+            optionsGrid.style.display = 'grid';
+            optionsGrid.innerHTML = q.options.map((opt, idx) => {
+                let extraCls = '';
+                if (q.answered) {
+                    if (opt.word === item.word) extraCls = 'opt-correct';
+                    else if (q.userAnswer === opt.word) extraCls = 'opt-wrong';
+                }
+                return `
+                    <button type="button" class="adv-opt-btn ${extraCls}" ${q.answered ? 'disabled' : ''} onclick="selectAdvMcqOption(${idx})">
+                        <div class="adv-opt-pic">${getWordVisualHtml(opt)}</div>
+                        <span class="adv-opt-zh-text">${opt.zh}</span>
+                    </button>
+                `;
+            }).join('');
+        } else {
+            // complete-es: 给中文和图片，补全西语单词
+            promptCard.innerHTML = `
+                <div class="adv-mode-tag">✍️ 看图片和中文 → 补全西语单词（可点击下方键盘或直接打字）</div>
+                <div class="adv-prompt-visual">
+                    <div class="adv-pic-big">${picHtml}</div>
+                    <div class="adv-zh-big">${item.zh}</div>
+                    <button type="button" class="btn-speak-pill" onclick="speakSpanish('${item.word}')">🔊 听发音提示</button>
+                </div>
+            `;
+            completeArea.style.display = 'block';
+            if (!q.answered) {
+                const firstEmpty = q.gaps.find(i => !q.filled[i]);
+                advState.activeBlankIdx = firstEmpty !== undefined ? firstEmpty : q.gaps[0];
+            } else {
+                advState.activeBlankIdx = null;
+            }
+            renderSpellSlots(q);
+            document.getElementById('advHintBtn').disabled = q.answered;
+            document.getElementById('advClearSpellBtn').disabled = q.answered;
+            document.getElementById('advCheckSpellBtn').disabled = q.answered;
+            document.querySelectorAll('#advKeyboard .kbd-key').forEach(btn => btn.disabled = q.answered);
+        }
+
+        if (q.answered) {
+            showAdvFeedbackBanner(q);
+        }
+    }
+
+    function renderSpellSlots(q) {
+        const container = document.getElementById('advSpellSlots');
+        const targetChars = q.item.word.split('');
+        container.innerHTML = q.filled.map((ch, idx) => {
+            const isBlank = q.gaps.includes(idx);
+            let cls = 'spell-slot';
+            if (isBlank) cls += ' is-blank';
+            if (!q.answered && advState.activeBlankIdx === idx) cls += ' is-active';
+            if (q.answered && isBlank) {
+                cls += ch.toLowerCase() === targetChars[idx].toLowerCase() ? ' slot-ok' : ' slot-err';
+            }
+            return `<div class="${cls}" onclick="focusSpellBlank(${idx})">${ch}</div>`;
+        }).join('');
+    }
+
+    function showAdvFeedbackBanner(q) {
+        const feedback = document.getElementById('advFeedbackBanner');
+        const item = q.item;
+        if (q.isCorrect) {
+            feedback.className = 'adv-feedback-banner fb-ok';
+            feedback.innerHTML = `✅ ¡Muy bien! 回答正确！ ${item.html}（${item.syl}）= ${item.zh}`;
+        } else {
+            let extraHint = '';
+            if (q.qMode === 'complete-es' && q.userAnswer && stripAccents(q.userAnswer) === stripAccents(item.word)) {
+                extraHint = '（拼写字母对了，注意红色重音符号哦！）';
+            }
+            feedback.className = 'adv-feedback-banner fb-err';
+            feedback.innerHTML = `❌ 正确答案：${item.html}（${item.syl}）= ${item.zh} ${extraHint}`;
+        }
+    }
+
+    window.selectAdvMcqOption = function (optIdx) {
+        const q = advState.questions[advState.index];
+        if (q.answered) return;
+        const picked = q.options[optIdx];
+        q.answered = true;
+        q.userAnswer = picked.word;
+        q.isCorrect = picked.word === q.item.word;
+        speakSpanish(q.item.word);
+        renderAdvancedQuestion();
+    };
+
+    window.focusSpellBlank = function (idx) {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || !q.gaps.includes(idx)) return;
+        advState.activeBlankIdx = idx;
+        renderSpellSlots(q);
+    };
+
+    window.handleKbdLetter = function (char) {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || q.qMode !== 'complete-es') return;
+        if (advState.activeBlankIdx === null || !q.gaps.includes(advState.activeBlankIdx)) {
+            advState.activeBlankIdx = q.gaps[0];
+        }
+        const targetChar = q.item.word[advState.activeBlankIdx];
+        // 若原词首字母为专有名词大写（如 Supermán / Gru / Mogli），自动保留大小写观感
+        const displayChar = (targetChar === targetChar.toUpperCase() && targetChar !== targetChar.toLowerCase())
+            ? char.toUpperCase()
+            : char.toLowerCase();
+        q.filled[advState.activeBlankIdx] = displayChar;
+
+        // 自动跳到下一个空缺格
+        const curPos = q.gaps.indexOf(advState.activeBlankIdx);
+        let nextBlank = null;
+        for (let k = curPos + 1; k < q.gaps.length; k++) {
+            if (!q.filled[q.gaps[k]]) {
+                nextBlank = q.gaps[k];
+                break;
+            }
+        }
+        if (nextBlank === null) {
+            const anyEmpty = q.gaps.find(i => !q.filled[i]);
+            nextBlank = anyEmpty !== undefined ? anyEmpty : q.gaps[Math.min(curPos + 1, q.gaps.length - 1)];
+        }
+        advState.activeBlankIdx = nextBlank;
+        renderSpellSlots(q);
+    };
+
+    window.handleKbdBackspace = function () {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || q.qMode !== 'complete-es') return;
+        if (advState.activeBlankIdx === null) return;
+        if (q.filled[advState.activeBlankIdx]) {
+            q.filled[advState.activeBlankIdx] = '';
+        } else {
+            const curPos = q.gaps.indexOf(advState.activeBlankIdx);
+            if (curPos > 0) {
+                advState.activeBlankIdx = q.gaps[curPos - 1];
+                q.filled[advState.activeBlankIdx] = '';
+            }
+        }
+        renderSpellSlots(q);
+    };
+
+    window.giveSpellHint = function () {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || q.qMode !== 'complete-es') return;
+        let targetIdx = advState.activeBlankIdx;
+        if (targetIdx === null || q.filled[targetIdx].toLowerCase() === q.item.word[targetIdx].toLowerCase()) {
+            targetIdx = q.gaps.find(i => q.filled[i].toLowerCase() !== q.item.word[i].toLowerCase());
+        }
+        if (targetIdx === undefined) return;
+        q.filled[targetIdx] = q.item.word[targetIdx];
+        const nextEmpty = q.gaps.find(i => !q.filled[i]);
+        advState.activeBlankIdx = nextEmpty !== undefined ? nextEmpty : targetIdx;
+        renderSpellSlots(q);
+    };
+
+    window.clearSpellBlanks = function () {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || q.qMode !== 'complete-es') return;
+        q.gaps.forEach(i => { q.filled[i] = ''; });
+        advState.activeBlankIdx = q.gaps[0];
+        renderSpellSlots(q);
+    };
+
+    window.submitSpellAnswer = function () {
+        const q = advState.questions[advState.index];
+        if (!q || q.answered || q.qMode !== 'complete-es') return;
+        const userWord = q.filled.join('');
+        q.answered = true;
+        q.userAnswer = userWord;
+        q.isCorrect = userWord.toLowerCase() === q.item.word.toLowerCase();
+        speakSpanish(q.item.word);
+        renderAdvancedQuestion();
+    };
+
+    window.stepAdvanced = function (delta) {
+        const nextIdx = advState.index + delta;
+        if (nextIdx < 0) return;
+        if (nextIdx >= advState.questions.length) {
+            showAdvancedResult();
+            return;
+        }
+        advState.index = nextIdx;
+        renderAdvancedQuestion();
+    };
+
+    function showAdvancedResult() {
+        const total = advState.questions.length;
+        const correctCnt = advState.questions.filter(q => q.answered && q.isCorrect).length;
+        const mistakes = advState.questions.filter(q => !q.answered || !q.isCorrect);
+        const score = Math.round((correctCnt / total) * 100);
+
+        document.getElementById('advPlayView').style.display = 'none';
+        document.getElementById('advResultView').style.display = 'block';
+        document.getElementById('advResultScore').textContent = `${score}%`;
+
+        let titleMsg = '💪 继续加油，多练一次就熟啦！';
+        if (score === 100) titleMsg = '🌟 ¡Perfecto! 全部满分，太厉害啦！';
+        else if (score >= 80) titleMsg = '🎉 ¡Excelente! 表现非常棒！';
+        else if (score >= 60) titleMsg = '👍 ¡Muy bien! 已经掌握大部分啦！';
+        document.getElementById('advResultTitle').textContent = titleMsg;
+
+        document.getElementById('advResultStats').innerHTML = `
+            <span class="result-pill">📝 总题数 ${total} 题</span>
+            <span class="result-pill" style="color:#00896f;">✅ 答对 ${correctCnt} 题</span>
+            <span class="result-pill" style="color:#c0392b;">❌ 待巩固 ${mistakes.length} 题</span>
+        `;
+
+        const mistakeWrap = document.getElementById('advMistakeWrap');
+        const mistakeList = document.getElementById('advMistakeList');
+        const retryBtn = document.getElementById('advRetryMistakesBtn');
+
+        if (mistakes.length > 0) {
+            mistakeWrap.style.display = 'block';
+            retryBtn.style.display = 'inline-flex';
+            mistakeList.innerHTML = mistakes.map(q => `
+                <div class="mistake-item">
+                    <div class="mistake-pic">${getWordVisualHtml(q.item)}</div>
+                    <div class="mistake-info">
+                        <div style="font-size:17px; font-weight:800; color:#2c3e50;">${q.item.html} <span style="font-size:13px; color:#00b894;">(${q.item.syl})</span></div>
+                        <div style="color:#576574;">中文：${q.item.zh} · 你的作答：${q.userAnswer ? q.userAnswer : '未作答'}</div>
+                    </div>
+                    <button type="button" class="btn-mini" onclick="speakSpanish('${q.item.word}')">🔊</button>
+                </div>
+            `).join('');
+        } else {
+            mistakeWrap.style.display = 'none';
+            retryBtn.style.display = 'none';
+        }
+    }
+
+    window.retryAdvancedMistakes = function () {
+        const mistakeItems = advState.questions
+            .filter(q => !q.answered || !q.isCorrect)
+            .map(q => q.item);
+        if (mistakeItems.length > 0) {
+            startAdvancedSession(shuffleArray(mistakeItems));
+        }
+    };
+
+    // 6. 键盘快捷支持（仅在弹窗打开时生效，不影响原搜索框）
+    document.addEventListener('keydown', function (e) {
+        const fcOpen = document.getElementById('flashcardModal').classList.contains('open');
+        const advOpen = document.getElementById('advancedModal').classList.contains('open');
+        if (!fcOpen && !advOpen) return;
+
+        if (e.key === 'Escape') {
+            if (fcOpen) closeFlashcardModal();
+            if (advOpen) closeAdvancedModal();
+            return;
+        }
+
+        if (fcOpen && document.getElementById('fcPlayView').style.display !== 'none') {
+            if (e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                flipFlashcard();
+            } else if (e.key === 'ArrowLeft') {
+                moveFlashcard(-1);
+            } else if (e.key === 'ArrowRight') {
+                moveFlashcard(1);
+            }
+            return;
+        }
+
+        if (advOpen && document.getElementById('advPlayView').style.display !== 'none') {
+            const q = advState.questions[advState.index];
+            if (!q) return;
+            if (q.qMode === 'complete-es' && !q.answered) {
+                if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    handleKbdBackspace();
+                } else if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitSpellAnswer();
+                } else if (e.key.length === 1 && /^[a-zA-ZáéíóúüñÁÉÍÓÚÜÑ]$/.test(e.key)) {
+                    e.preventDefault();
+                    handleKbdLetter(e.key.toLowerCase());
+                }
+            } else if (q.answered && (e.key === 'Enter' || e.key === 'ArrowRight')) {
+                e.preventDefault();
+                stepAdvanced(1);
+            }
+        }
+    });
+
+    // 初始化新增模块
+    loadProgress();
+    initQuickLessonSelect();
+    syncAllProgressUI();
+})();
 </script>
 </body>
 </html>
