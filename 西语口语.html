@@ -297,6 +297,7 @@
 
     .sentence-content {
       flex: 1;
+      min-width: 0;
     }
 
     .es-text {
@@ -320,6 +321,52 @@
       border-radius: 6px;
       margin-left: 6px;
       vertical-align: middle;
+    }
+
+    .edited-tag {
+      display: inline-block;
+      font-size: 11px;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* 卡片右侧修改/删除操作按钮 */
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-action-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+
+    .card-action-btn.edit-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .card-action-btn.delete-btn:hover {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: var(--danger);
     }
 
     /* 底部悬浮今日练习条 */
@@ -750,6 +797,35 @@
     </div>
   </div>
 
+  <!-- 弹窗4：修改句子 -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-box" style="max-width: 520px;">
+      <div class="modal-header">
+        <div class="modal-title">✏️ 修改句子</div>
+        <button class="close-modal-btn" onclick="closeModal('editModal')">✖ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>西班牙语句子</label>
+          <input type="text" id="editEsInput" placeholder="输入西班牙语句子" />
+        </div>
+        <div class="form-group">
+          <label>中文翻译</label>
+          <input type="text" id="editZhInput" placeholder="输入中文翻译" />
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:6px;">
+          <div>
+            <button class="btn btn-outline" id="restoreOrigBtn" onclick="restoreOriginalSentence()" style="display:none;">↩️ 恢复原句</button>
+          </div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" onclick="closeModal('editModal')">取消</button>
+            <button class="btn btn-primary" onclick="saveEditedSentence()">保存修改</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // 内置 6 大模块完整 300 句数据（已按西班牙小学生真实口语习惯优化）
     const DEFAULT_DATA = [
@@ -1099,6 +1175,7 @@
     let selectedIds = new Set();
     let currentTabId = "mod1";
     let showOnlySelected = false;
+    let editingUid = null;
 
     // 练习状态
     let speakItems = [];
@@ -1183,6 +1260,25 @@
       document.getElementById("selectedCount").textContent = selectedIds.size;
     }
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function findSentenceByUid(uid) {
+      for (const mod of modulesData) {
+        const index = mod.items.findIndex(it => it.uid === uid);
+        if (index !== -1) {
+          return { mod, index, item: mod.items[index] };
+        }
+      }
+      return null;
+    }
+
     // 渲染模块标签
     function renderTabs() {
       const tabsBar = document.getElementById("tabsBar");
@@ -1240,14 +1336,124 @@
           <div class="check-circle">${isSelected ? "✓" : ""}</div>
           <div class="sentence-content">
             <div class="es-text">
-              ${item.es}
+              ${escapeHtml(item.es)}
               ${item.custom ? '<span class="custom-tag">新增</span>' : ""}
+              ${!item.custom && item.edited ? '<span class="edited-tag">已修改</span>' : ""}
             </div>
-            <div class="zh-text">${item.zh}</div>
+            <div class="zh-text">${escapeHtml(item.zh)}</div>
           </div>
         `;
+
+        const actions = document.createElement("div");
+        actions.className = "card-actions";
+
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = "card-action-btn edit-btn";
+        editBtn.title = "修改句子";
+        editBtn.textContent = "✏️";
+        editBtn.onclick = (e) => {
+          e.stopPropagation();
+          openEditModal(item.uid);
+        };
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.type = "button";
+        deleteBtn.className = "card-action-btn delete-btn";
+        deleteBtn.title = "删除句子";
+        deleteBtn.textContent = "🗑️";
+        deleteBtn.onclick = (e) => {
+          e.stopPropagation();
+          deleteSentence(item.uid);
+        };
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+        card.appendChild(actions);
+
         grid.appendChild(card);
       });
+    }
+
+    // ================= 临时修改 / 删除句子 =================
+    function openEditModal(uid) {
+      const found = findSentenceByUid(uid);
+      if (!found) return;
+      editingUid = uid;
+      const { item } = found;
+      document.getElementById("editEsInput").value = item.es;
+      document.getElementById("editZhInput").value = item.zh;
+
+      const restoreBtn = document.getElementById("restoreOrigBtn");
+      if (!item.custom && item.edited && item.origEs !== undefined) {
+        restoreBtn.style.display = "inline-flex";
+      } else {
+        restoreBtn.style.display = "none";
+      }
+
+      document.getElementById("editModal").classList.add("open");
+    }
+
+    function saveEditedSentence() {
+      const found = findSentenceByUid(editingUid);
+      if (!found) return;
+
+      const esVal = document.getElementById("editEsInput").value.trim();
+      const zhVal = document.getElementById("editZhInput").value.trim();
+      if (!esVal || !zhVal) {
+        alert("西班牙语句子和中文翻译都不能为空！");
+        return;
+      }
+
+      const { item } = found;
+      if (!item.custom && item.origEs === undefined) {
+        item.origEs = item.es;
+        item.origZh = item.zh;
+      }
+
+      item.es = esVal;
+      item.zh = zhVal;
+
+      if (!item.custom && item.origEs !== undefined) {
+        item.edited = (item.es !== item.origEs || item.zh !== item.origZh);
+      }
+
+      saveData();
+      renderSentences();
+      closeModal("editModal");
+      editingUid = null;
+    }
+
+    function restoreOriginalSentence() {
+      const found = findSentenceByUid(editingUid);
+      if (!found) return;
+      const { item } = found;
+      if (item.origEs !== undefined && item.origZh !== undefined) {
+        item.es = item.origEs;
+        item.zh = item.origZh;
+        item.edited = false;
+        saveData();
+        renderSentences();
+        closeModal("editModal");
+        editingUid = null;
+      }
+    }
+
+    function deleteSentence(uid) {
+      const found = findSentenceByUid(uid);
+      if (!found) return;
+      const { mod, index, item } = found;
+      const ok = confirm(`确定要删除这句吗？\n\n${item.es}\n${item.zh}`);
+      if (!ok) return;
+
+      mod.items.splice(index, 1);
+      if (selectedIds.has(uid)) {
+        selectedIds.delete(uid);
+        saveSelected();
+      }
+      saveData();
+      renderTabs();
+      renderSentences();
     }
 
     function toggleSelect(uid) {
@@ -1784,6 +1990,7 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }, "image/png");
     }
+
     // ================= 导出 / 导入自己上传的自定义数据 =================
     function exportCustomData() {
       const defaultModIds = new Set(DEFAULT_DATA.map(m => m.id));
