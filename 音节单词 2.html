@@ -3,126 +3,444 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMSI-西语发音与词汇练习 (复合音节篇)</title>
+    <title>EMSI - 西语字母与音节书写动画</title>
     <style>
-        /* 基础样式复刻 */
+        /* =========================================================
+           1. 基础变量与全局样式（EMSI 品牌视觉规范）
+           ========================================================= */
+        :root {
+            --emsi-blue: #1a4a8e;
+            --emsi-blue-dark: #12366b;
+            --emsi-blue-light: #eef4fc;
+            --emsi-gold: #f1c40f;
+            --emsi-gold-soft: #fffbeb;
+            --bg: #f5f7fa;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --start-green: #16a34a;
+            --stop-red: #dc2626;
+            --stroke-active: #e11d48;
+            --radius-lg: 20px;
+            --radius-md: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', 'PingFang SC', -apple-system, sans-serif;
-            background-color: #f5f7fa;
+            font-family: 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            line-height: 1.5;
         }
 
-        /* --- 页眉设计 --- */
+        /* =========================================================
+           2. 页眉设计
+           ========================================================= */
         .header {
-            background-color: white;
+            background-color: #ffffff;
             text-align: center;
-            padding: 40px 20px 0 20px;
-            border-bottom: 5px solid #f1c40f;
+            padding: 32px 20px 0 20px;
+            border-bottom: 5px solid var(--emsi-gold);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
         }
 
         .header h1 {
-            color: #1a4a8e;
-            font-size: 42px;
-            font-weight: 600;
+            color: var(--emsi-blue);
+            font-size: 38px;
+            font-weight: 700;
             margin: 0;
-            letter-spacing: 2px;
+            letter-spacing: 1.5px;
         }
 
         .header h1 span {
-            font-weight: 800;
-            margin-right: 15px;
+            font-weight: 900;
+            margin-right: 12px;
         }
 
         .header .subtitle {
-            color: #6b7280;
-            font-size: 20px;
-            margin-top: 10px;
-            margin-bottom: 25px;
+            color: var(--text-muted);
+            font-size: 17px;
+            margin: 10px 0 22px 0;
             font-weight: 400;
         }
 
-        /* --- 工具栏/返回按钮区域 --- */
+        /* =========================================================
+           3. 宽屏工具栏与模式切换
+           ========================================================= */
         .toolbar {
-            width: 100%;
-            max-width: 900px;
-            margin: 30px auto 0 auto;
-            padding: 0 20px;
-            box-sizing: border-box;
+            width: 96%;
+            max-width: 1200px;
+            margin: 22px auto 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
         }
 
         .btn-back {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 35px; 
-            background-color: white;
-            color: #1a4a8e;
+            padding: 10px 24px;
+            background-color: #ffffff;
+            color: var(--emsi-blue);
             text-decoration: none;
             border-radius: 50px;
-            font-size: 20px;
-            font-weight: 600;
-            box-shadow: 0 8px 20px rgba(26, 74, 142, 0.1); 
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
+            font-size: 16px;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(26, 74, 142, 0.08);
+            border: 1.5px solid var(--border);
+            transition: all 0.2s ease;
         }
 
         .btn-back::before {
             content: "←";
-            margin-right: 12px;
+            margin-right: 8px;
             font-weight: 800;
-            font-size: 24px;
-            line-height: 1;
-            transform: translateY(-2px);
+            font-size: 18px;
         }
 
         .btn-back:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 25px rgba(26, 74, 142, 0.15);
-            color: #153a70;
+            transform: translateY(-2px);
+            border-color: var(--emsi-blue);
+            box-shadow: 0 10px 20px rgba(26, 74, 142, 0.14);
         }
 
-        .btn-back:active {
-            transform: translateY(-1px);
-            box-shadow: 0 5px 10px rgba(26, 74, 142, 0.1);
+        .tab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        /* --- 内容卡片区 --- */
+        .tab-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--emsi-blue);
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--emsi-blue);
+            background: var(--emsi-blue-light);
+        }
+
+        .tab-btn.active {
+            background: var(--emsi-blue);
+            color: #ffffff;
+            border-color: var(--emsi-blue);
+            box-shadow: 0 4px 12px rgba(26, 74, 142, 0.22);
+        }
+
+        /* =========================================================
+           4. 主体卡片与双栏书写工作室
+           ========================================================= */
         .main-content {
             flex: 1;
             display: flex;
             justify-content: center;
             align-items: flex-start;
-            padding: 20px 20px 40px 20px; 
+            padding: 20px 0 44px 0;
         }
 
         .card {
-            background: white;
-            width: 100%;
-            max-width: 900px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            border: 1px solid #eee;
-            padding: 30px;
-            box-sizing: border-box;
+            background: #ffffff;
+            width: 96%;
+            max-width: 1200px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 28px rgba(26, 74, 142, 0.07);
+            border: 1px solid #eef2f6;
+            padding: 28px 30px;
         }
-        
-        /* 章节分割线样式 */
+
+        .studio-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 30px;
+        }
+
+        /* 左侧演示台 */
+        .stage-panel {
+            background: #f8fafc;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            padding: 18px 20px;
+        }
+
+        .stage-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .seg-group {
+            display: inline-flex;
+            background: #e2e8f0;
+            padding: 3px;
+            border-radius: 10px;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .seg-btn.active {
+            background: var(--emsi-blue);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(26, 74, 142, 0.2);
+        }
+
+        .stage-top-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .target-badge {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--emsi-blue);
+            background: var(--emsi-blue-light);
+            border: 1px solid #cbd5e1;
+            padding: 5px 14px;
+            border-radius: 999px;
+        }
+
+        .btn-speak {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--emsi-blue);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+        }
+
+        .btn-speak:hover {
+            border-color: var(--emsi-blue);
+            background: var(--emsi-blue-light);
+        }
+
+        /* 四线三格 SVG + 描红 Canvas 容器 */
+        .writing-canvas-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(15, 23, 42, 0.03);
+        }
+
+        .writing-canvas-wrap svg,
+        .writing-canvas-wrap canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .writing-canvas-wrap canvas {
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .writing-canvas-wrap canvas.trace-active {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* 图例栏 */
+        .legend-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px 20px;
+            margin-top: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 操作按钮栏 */
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            justify-content: center;
+        }
+
+        .ctrl-btn {
+            border: 1.5px solid var(--emsi-blue);
+            background: #ffffff;
+            color: var(--emsi-blue);
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            font-family: inherit;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--emsi-blue-light);
+            transform: translateY(-1px);
+        }
+
+        .ctrl-btn.primary {
+            background: var(--emsi-blue);
+            color: #ffffff;
+        }
+
+        .ctrl-btn.primary:hover {
+            background: var(--emsi-blue-dark);
+        }
+
+        .ctrl-btn.active {
+            background: var(--emsi-gold);
+            border-color: #d97706;
+            color: var(--emsi-blue-dark);
+        }
+
+        /* 右侧书写要点面板 */
+        .guide-panel {
+            background: var(--emsi-gold-soft);
+            border: 1.5px solid #fde68a;
+            border-radius: 16px;
+            padding: 20px;
+        }
+
+        .guide-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--emsi-blue);
+            margin: 0 0 10px 0;
+        }
+
+        .guide-summary {
+            margin: 0;
+            color: #334155;
+            font-size: 14.5px;
+            line-height: 1.65;
+        }
+
+        .stroke-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 14px;
+            max-height: 310px;
+            overflow-y: auto;
+            padding-right: 2px;
+        }
+
+        .stroke-step-item {
+            background: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            transition: all 0.15s ease;
+        }
+
+        .stroke-step-item:hover {
+            border-color: var(--emsi-blue);
+            background: #f8fafc;
+        }
+
+        .stroke-step-item.active {
+            border-color: var(--stroke-active);
+            background: #fff1f2;
+            color: #9f1239;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: var(--start-green);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 800;
+            flex-shrink: 0;
+            margin-right: 6px;
+        }
+
+        .step-play-tag {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           5. 底部字母与音节选择器
+           ========================================================= */
         .category-divider {
             text-align: center;
-            margin: 40px 0 20px 0;
+            margin: 26px 0 18px 0;
             position: relative;
         }
-        
+
         .category-divider h2 {
-            font-size: 24px;
-            color: #1a4a8e;
-            background: white;
+            font-size: 20px;
+            color: var(--emsi-blue);
+            background: #ffffff;
             display: inline-block;
-            padding: 0 20px;
+            padding: 0 18px;
             position: relative;
             z-index: 1;
             margin: 0;
@@ -134,1194 +452,1274 @@
             top: 50%;
             left: 0;
             right: 0;
-            border-top: 2px solid #f1c40f;
-            z-index: 0;
+            border-top: 2px solid var(--emsi-gold);
         }
 
-        /* --- 下拉框 (Accordion) 样式 --- */
-        details {
-            margin-bottom: 15px;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            background: #fff;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        details[open] {
-            box-shadow: 0 4px 15px rgba(26, 74, 142, 0.08);
-            border-color: #1a4a8e;
-        }
-
-        summary {
-            font-size: 20px;
-            font-weight: 600;
-            color: #1a4a8e;
-            padding: 16px 20px;
-            cursor: pointer;
-            background-color: #f8fafc;
-            outline: none;
-            list-style: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background-color 0.3s ease;
-        }
-
-        summary::-webkit-details-marker {
-            display: none;
-        }
-
-        summary::after {
-            content: '▼';
-            font-size: 16px;
-            color: #1a4a8e;
-            transition: transform 0.3s ease;
-        }
-
-        details[open] summary::after {
-            transform: rotate(180deg);
-        }
-
-        details[open] summary {
-            background-color: #eef2f9;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .details-content {
-            padding: 25px 20px;
-        }
-
-        /* --- 内部组件样式 --- */
-        .section-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
-            margin: 0 0 15px 0;
-            border-left: 5px solid #f1c40f;
-            padding-left: 12px;
-            display: flex;
-            align-items: center;
-        }
-
-        /* 音节框 */
-        .syllable-box {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            background: #f8fafc;
-            border: 2px dashed #cbd5e1;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 30px;
-            flex-wrap: wrap;
-        }
-
-        .syllable-box span {
-            font-size: 22px;
-            font-weight: bold;
-            color: #1a4a8e;
-            background: white;
-            padding: 8px 16px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-
-        /* 表格响应式容器 */
-        .table-responsive {
-            width: 100%;
-            overflow-x: auto;
-            margin-bottom: 30px;
-            border-radius: 10px;
-            border: 1px solid #e5e7eb;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 650px; 
-        }
-
-        th, td {
-            padding: 12px 15px;
-            text-align: left;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        th:nth-child(3), td:nth-child(3) {
-            border-right: 2px dashed #e5e7eb;
-        }
-
-        th {
-            background-color: #f1f5f9;
-            color: #1a4a8e;
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        td {
-            font-size: 16px;
-        }
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-        tr:hover td {
-            background-color: #f8fafc;
-        }
-
-        .emoji-cell {
-            width: 40px;
-            text-align: center;
-            font-size: 22px;
-        }
-
-        .es-cell {
-            font-weight: 600;
-            color: #333;
-            width: 25%;
-        }
-
-        .zh-cell {
-            color: #64748b;
-        }
-
-        /* 句子区域 */
-        .sentences-container {
+        .picker-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
             gap: 12px;
         }
 
-        .sentence-box {
-            background: #fdfdfd;
-            border-left: 4px solid #1a4a8e;
-            padding: 15px;
-            border-radius: 0 8px 8px 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-            border-top: 1px solid #f1f5f9;
-            border-right: 1px solid #f1f5f9;
-            border-bottom: 1px solid #f1f5f9;
+        .picker-card {
+            position: relative;
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.16s ease;
         }
 
-        .es-sent {
+        .picker-card:hover {
+            border-color: var(--emsi-blue);
+            transform: translateY(-2px);
+        }
+
+        .picker-card.vowel-card {
+            background: #fffdf2;
+            border-color: #fde68a;
+        }
+
+        .picker-card.active {
+            border-color: var(--emsi-blue);
+            background: var(--emsi-blue-light);
+            box-shadow: 0 4px 12px rgba(26, 74, 142, 0.12);
+        }
+
+        .vowel-badge {
+            position: absolute;
+            top: 5px;
+            right: 6px;
+            font-size: 10px;
+            font-weight: 800;
+            background: var(--emsi-gold);
+            color: var(--emsi-blue-dark);
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .picker-glyph {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--emsi-blue);
+            line-height: 1.25;
+        }
+
+        .picker-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .syllable-chips-wrap {
+            margin-top: 16px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+        }
+
+        .syllable-chips-label {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .syllable-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .syl-chip {
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--emsi-blue);
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+        }
+
+        .syl-chip:hover {
+            border-color: var(--emsi-blue);
+            background: var(--emsi-blue-light);
+        }
+
+        .syl-chip.active {
+            background: var(--emsi-gold);
+            border-color: #d97706;
+            color: var(--emsi-blue-dark);
+            box-shadow: 0 3px 8px rgba(241, 196, 15, 0.35);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================================
+           6. 轻量级 Toast 与页脚
+           ========================================================= */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(18px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 14px;
             font-weight: 600;
-            color: #1a4a8e;
-            margin: 0 0 6px 0;
-            font-size: 17px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 999;
         }
 
-        .zh-sent {
-            margin: 0;
-            color: #64748b;
-            font-size: 15px;
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
-        /* --- 页脚设计 --- */
         .footer {
-            background-color: #1a4a8e;
-            color: white;
+            background-color: var(--emsi-blue);
+            color: #ffffff;
             text-align: center;
             padding: 18px 20px;
             font-size: 15px;
             letter-spacing: 0.5px;
+            margin-top: auto;
         }
 
-        .footer span {
-            opacity: 0.9;
-        }
-
-        /* 移动端适配 */
-        @media (max-width: 768px) {
-            .header h1 { font-size: 32px; }
-            .card { padding: 20px 15px; }
-            .syllable-box span { font-size: 18px; padding: 6px 12px; }
-            summary { font-size: 18px; padding: 14px 15px; }
-            .details-content { padding: 20px 15px; }
-            .es-sent { font-size: 16px; }
-            th, td { font-size: 14px; padding: 10px; }
-            .category-divider h2 { font-size: 20px; }
+        /* =========================================================
+           7. 移动端响应式适配
+           ========================================================= */
+        @media (max-width: 900px) {
+            .studio-grid {
+                grid-template-columns: 1fr;
+            }
+            .header h1 {
+                font-size: 28px;
+            }
+            .card {
+                padding: 20px 16px;
+            }
+            .picker-grid {
+                grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            }
         }
     </style>
 </head>
 <body>
 
+    <!-- 页眉 -->
     <header class="header">
         <h1><span>EMSI</span> 马德里国际中文学校</h1>
-        <div class="subtitle">Colegio Chino Internacional de Madrid</div>
+        <div class="subtitle">西语字母与音节书写动画 · 起笔与停笔规范演示</div>
     </header>
 
+    <!-- 顶部工具栏 -->
     <div class="toolbar">
         <a href="index.html" class="btn-back">返回首页</a>
+        <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-mode="letters" onclick="switchMode('letters', this)">🔤 字母大小写书写</button>
+            <button type="button" class="tab-btn" data-mode="compuestas" onclick="switchMode('compuestas', this)">🧩 复合音节书写</button>
+            <button type="button" class="tab-btn" data-mode="inversas" onclick="switchMode('inversas', this)">↩️ 反向音节书写</button>
+            <button type="button" class="tab-btn" data-mode="diptongos" onclick="switchMode('diptongos', this)">🔗 二重元音书写</button>
+        </div>
     </div>
 
+    <!-- 主体区 -->
     <main class="main-content">
         <div class="card">
 
-            <!-- ================= Parte 1: Sílabas Compuestas ================= -->
-            <div class="category-divider">
-                <h2>📚 Sílabas Compuestas 复合音节 (Parte 1)</h2>
+            <!-- 双栏书写演示区 -->
+            <div class="studio-grid">
+                <!-- 左侧：四线三格动画舞台 -->
+                <section class="stage-panel">
+                    <div class="stage-top">
+                        <!-- 字母模式切换：小写 / 大写 / 大小写同屏 -->
+                        <div class="seg-group" id="letterCaseGroup">
+                            <button type="button" class="seg-btn active" data-case="lower" onclick="setLetterCase('lower', this)">小写 (a)</button>
+                            <button type="button" class="seg-btn" data-case="upper" onclick="setLetterCase('upper', this)">大写 (A)</button>
+                            <button type="button" class="seg-btn" data-case="both" onclick="setLetterCase('both', this)">大小写同屏 (A a)</button>
+                        </div>
+
+                        <!-- 音节模式切换：首字母大写 / 全小写 -->
+                        <div class="seg-group hidden" id="syllableCaseGroup">
+                            <button type="button" class="seg-btn active" data-sylcase="cap" onclick="setSyllableCase('cap', this)">首字母大写 (Bra)</button>
+                            <button type="button" class="seg-btn" data-sylcase="lower" onclick="setSyllableCase('lower', this)">全小写 (bra)</button>
+                        </div>
+
+                        <div class="stage-top-right">
+                            <span class="target-badge" id="currentTargetBadge">当前：a</span>
+                            <button type="button" class="btn-speak" onclick="speakCurrentTarget()">🔊 西语朗读</button>
+                        </div>
+                    </div>
+
+                    <!-- SVG 动画 + Canvas 描红叠加层 -->
+                    <div class="writing-canvas-wrap">
+                        <svg id="guideSvg" viewBox="0 0 600 300" aria-label="西语四线三格书写动画">
+                            <!-- 四线三格基准线 -->
+                            <line x1="50" y1="45" x2="582" y2="45" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+                            <line x1="50" y1="115" x2="582" y2="115" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.5" />
+                            <line x1="50" y1="185" x2="582" y2="185" stroke="#1a4a8e" stroke-width="2" />
+                            <line x1="50" y1="255" x2="582" y2="255" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4" />
+
+                            <!-- 左侧四线中文标注 -->
+                            <text x="14" y="49" font-size="12" fill="#94a3b8" font-weight="600">顶线</text>
+                            <text x="14" y="119" font-size="12" fill="#e11d48" opacity="0.7" font-weight="600">中线</text>
+                            <text x="14" y="189" font-size="12" fill="#1a4a8e" font-weight="700">基线</text>
+                            <text x="14" y="259" font-size="12" fill="#94a3b8" font-weight="600">下线</text>
+
+                            <!-- 浅灰底稿、已完成笔画、当前动画笔画、方向箭头、起止点标记、动态笔尖 -->
+                            <g id="ghostLayer" opacity="0.16"></g>
+                            <g id="doneStrokesLayer"></g>
+                            <g id="activeStrokeLayer"></g>
+                            <g id="arrowLayer"></g>
+                            <g id="markersLayer"></g>
+                            <circle id="penTip" cx="-50" cy="-50" r="8" fill="#e11d48" stroke="#ffffff" stroke-width="2.5" />
+                        </svg>
+                        <canvas id="traceCanvas" width="600" height="300"></canvas>
+                    </div>
+
+                    <!-- 图例说明 -->
+                    <div class="legend-bar">
+                        <span class="legend-item">🟢 起笔点(带笔顺序号)</span>
+                        <span class="legend-item">➤ 行笔方向</span>
+                        <span class="legend-item">🔴 停笔点</span>
+                        <span class="legend-item">◎ 闭合回起点停笔</span>
+                    </div>
+
+                    <!-- 控制按钮组 -->
+                    <div class="controls-row">
+                        <button type="button" class="ctrl-btn primary" onclick="playAllStrokes()">▶ 播放全部</button>
+                        <button type="button" class="ctrl-btn" onclick="playNextStroke()">⏭ 逐笔演示</button>
+                        <button type="button" class="ctrl-btn" id="loopBtn" onclick="toggleLoop()">🔁 循环：关</button>
+                        <button type="button" class="ctrl-btn" id="speedBtn" onclick="toggleSpeed()">🐢 慢速：关</button>
+                        <button type="button" class="ctrl-btn" id="traceBtn" onclick="toggleTrace()">✍️ 描红画板：关</button>
+                        <button type="button" class="ctrl-btn" onclick="clearTrace()">🧹 清空描红</button>
+                    </div>
+                </section>
+
+                <!-- 右侧：书写要点与单笔步进列表 -->
+                <aside class="guide-panel">
+                    <h3 class="guide-title" id="guideTitle">字母 a / A 书写要点</h3>
+                    <p class="guide-summary" id="guideSummary"></p>
+                    <div class="stroke-steps" id="strokeStepsList"></div>
+                </aside>
             </div>
 
-            <!-- BR -->
-            <details>
-                <summary>📚 复合音节：Br</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Bra</span><span>Bre</span><span>Bri</span><span>Bro</span><span>Bru</span>
-                    </div>
+            <!-- 模式 1：27 个西语字母表 -->
+            <section id="section-letters">
+                <div class="category-divider"><h2>🔤 西语 27 个字母表（金色标记为 5 个元音）</h2></div>
+                <div class="picker-grid" id="letterPicker"></div>
+            </section>
 
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">💪</td><td class="es-cell">Brazo</td><td class="zh-cell">手臂</td>
-                                <td class="emoji-cell">😂</td><td class="es-cell">Broma</td><td class="zh-cell">玩笑</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🧙‍♀️</td><td class="es-cell">Bruja</td><td class="zh-cell">女巫</td>
-                                <td class="emoji-cell">🧥</td><td class="es-cell">Abrigo</td><td class="zh-cell">大衣</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">La bruja tiene un sombrero negro.</p>
-                            <p class="zh-sent">那个女巫有一顶黑色的帽子。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Me duele el brazo.</p>
-                            <p class="zh-sent">我的手臂疼。</p>
-                        </div>
-                    </div>
+            <!-- 模式 2：复合音节 -->
+            <section id="section-compuestas" class="hidden">
+                <div class="category-divider"><h2>🧩 复合音节（Sílabas Compuestas）</h2></div>
+                <div class="picker-grid" id="compuestasPicker"></div>
+                <div class="syllable-chips-wrap">
+                    <div class="syllable-chips-label">点击具体音节播放连写动画：</div>
+                    <div id="compuestasSubChips" class="syllable-chips"></div>
                 </div>
-            </details>
+            </section>
 
-            <!-- PR -->
-            <details>
-                <summary>📚 复合音节：Pr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Pra</span><span>Pre</span><span>Pri</span><span>Pro</span><span>Pru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">👨‍🏫</td><td class="es-cell">Profesor</td><td class="zh-cell">老师</td>
-                                <td class="emoji-cell">🏆</td><td class="es-cell">Premio</td><td class="zh-cell">奖品</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">👦</td><td class="es-cell">Primo</td><td class="zh-cell">表兄弟</td>
-                                <td class="emoji-cell">🏞️</td><td class="es-cell">Prado</td><td class="zh-cell">草地</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El profesor da una clase.</p>
-                            <p class="zh-sent">老师正在上课。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Mi primo ganó el primer premio.</p>
-                            <p class="zh-sent">我的表哥赢得了第一名（一等奖）。</p>
-                        </div>
-                    </div>
+            <!-- 模式 3：反向音节 -->
+            <section id="section-inversas" class="hidden">
+                <div class="category-divider"><h2>↩️ 反向音节（Sílabas Inversas）</h2></div>
+                <div class="picker-grid" id="inversasPicker"></div>
+                <div class="syllable-chips-wrap">
+                    <div class="syllable-chips-label">点击具体音节播放连写动画：</div>
+                    <div id="inversasSubChips" class="syllable-chips"></div>
                 </div>
-            </details>
+            </section>
 
-            <!-- CR -->
-            <details>
-                <summary>📚 复合音节：Cr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Cra</span><span>Cre</span><span>Cri</span><span>Cro</span><span>Cru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🧴</td><td class="es-cell">Crema</td><td class="zh-cell">面霜 / 奶油</td>
-                                <td class="emoji-cell">✝️</td><td class="es-cell">Cruz</td><td class="zh-cell">十字架</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🤫</td><td class="es-cell">Secreto</td><td class="zh-cell">秘密</td>
-                                <td class="emoji-cell">🪟</td><td class="es-cell">Cristal</td><td class="zh-cell">玻璃 / 水晶</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Tengo un secreto para ti.</p>
-                            <p class="zh-sent">我有一个秘密要告诉你。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">La ventana es de cristal.</p>
-                            <p class="zh-sent">窗户是玻璃做的。</p>
-                        </div>
-                    </div>
+            <!-- 模式 4：二重元音 -->
+            <section id="section-diptongos" class="hidden">
+                <div class="category-divider"><h2>🔗 二重元音（Diptongos）</h2></div>
+                <div class="picker-grid" id="diptongosPicker"></div>
+                <div class="syllable-chips-wrap">
+                    <div class="syllable-chips-label">点击具体音节播放连写动画：</div>
+                    <div id="diptongosSubChips" class="syllable-chips"></div>
                 </div>
-            </details>
-
-            <!-- FR -->
-            <details>
-                <summary>📚 复合音节：Fr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Fra</span><span>Fre</span><span>Fri</span><span>Fro</span><span>Fru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🍓</td><td class="es-cell">Fresa</td><td class="zh-cell">草莓</td>
-                                <td class="emoji-cell">🍎</td><td class="es-cell">Fruta</td><td class="zh-cell">水果</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🥶</td><td class="es-cell">Frío</td><td class="zh-cell">寒冷</td>
-                                <td class="emoji-cell">🧰</td><td class="es-cell">Cofre</td><td class="zh-cell">宝箱</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Me gusta la fruta fresca.</p>
-                            <p class="zh-sent">我喜欢新鲜的水果。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">En invierno hace mucho frío.</p>
-                            <p class="zh-sent">冬天非常冷。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- GR -->
-            <details>
-                <summary>📚 复合音节：Gr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Gra</span><span>Gre</span><span>Gri</span><span>Gro</span><span>Gru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🐅</td><td class="es-cell">Tigre</td><td class="zh-cell">老虎</td>
-                                <td class="emoji-cell">🐘</td><td class="es-cell">Grande</td><td class="zh-cell">大的</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🚰</td><td class="es-cell">Grifo</td><td class="zh-cell">水龙头</td>
-                                <td class="emoji-cell">👥</td><td class="es-cell">Grupo</td><td class="zh-cell">团体 / 小组</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El tigre es muy grande y fuerte.</p>
-                            <p class="zh-sent">老虎非常大且强壮。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Abre el grifo del agua.</p>
-                            <p class="zh-sent">打开水龙头。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- TR -->
-            <details>
-                <summary>📚 复合音节：Tr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Tra</span><span>Tre</span><span>Tri</span><span>Tro</span><span>Tru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🚂</td><td class="es-cell">Tren</td><td class="zh-cell">火车</td>
-                                <td class="emoji-cell">⭐</td><td class="es-cell">Estrella</td><td class="zh-cell">星星</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🌾</td><td class="es-cell">Trigo</td><td class="zh-cell">小麦</td>
-                                <td class="emoji-cell">4️⃣</td><td class="es-cell">Cuatro</td><td class="zh-cell">四</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El tren viaja por la vía.</p>
-                            <p class="zh-sent">火车在铁轨上行驶。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Veo cuatro estrellas en el cielo.</p>
-                            <p class="zh-sent">我在天空中看到四颗星星。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- DR -->
-            <details>
-                <summary>📚 复合音节：Dr</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Dra</span><span>Dre</span><span>Dri</span><span>Dro</span><span>Dru</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🐉</td><td class="es-cell">Dragón</td><td class="zh-cell">龙</td>
-                                <td class="emoji-cell">🪨</td><td class="es-cell">Piedra</td><td class="zh-cell">石头</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🖼️</td><td class="es-cell">Cuadro</td><td class="zh-cell">画作 / 画框</td>
-                                <td class="emoji-cell">🌅</td><td class="es-cell">Madrugada</td><td class="zh-cell">清晨 / 凌晨</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El dragón vuela muy alto.</p>
-                            <p class="zh-sent">龙飞得很高。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Hay una piedra en el camino.</p>
-                            <p class="zh-sent">路上有一块石头。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- BL -->
-            <details>
-                <summary>📚 复合音节：Bl</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Bla</span><span>Ble</span><span>Bli</span><span>Blo</span><span>Blu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">⚪</td><td class="es-cell">Blanco</td><td class="zh-cell">白色</td>
-                                <td class="emoji-cell">👚</td><td class="es-cell">Blusa</td><td class="zh-cell">女衬衫</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🏘️</td><td class="es-cell">Pueblo</td><td class="zh-cell">村庄</td>
-                                <td class="emoji-cell">🪑</td><td class="es-cell">Mueble</td><td class="zh-cell">家具</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Mi blusa es de color blanco.</p>
-                            <p class="zh-sent">我的衬衫是白色的。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Vamos de viaje a mi pueblo.</p>
-                            <p class="zh-sent">我们要去我的村庄旅行。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- PL -->
-            <details>
-                <summary>📚 复合音节：Pl</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Pla</span><span>Ple</span><span>Pli</span><span>Plo</span><span>Plu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🍽️</td><td class="es-cell">Plato</td><td class="zh-cell">盘子</td>
-                                <td class="emoji-cell">🏖️</td><td class="es-cell">Playa</td><td class="zh-cell">沙滩</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🍌</td><td class="es-cell">Plátano</td><td class="zh-cell">香蕉</td>
-                                <td class="emoji-cell">🪶</td><td class="es-cell">Pluma</td><td class="zh-cell">羽毛 / 钢笔</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">En verano voy a la playa.</p>
-                            <p class="zh-sent">夏天我去沙滩。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Pon el plátano en el plato.</p>
-                            <p class="zh-sent">把香蕉放在盘子里。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- CL -->
-            <details>
-                <summary>📚 复合音节：Cl</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Cla</span><span>Cle</span><span>Cli</span><span>Clo</span><span>Clu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🏫</td><td class="es-cell">Clase</td><td class="zh-cell">课堂</td>
-                                <td class="emoji-cell">🔨</td><td class="es-cell">Clavo</td><td class="zh-cell">钉子</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🚲</td><td class="es-cell">Bicicleta</td><td class="zh-cell">自行车</td>
-                                <td class="emoji-cell">⌨️</td><td class="es-cell">Teclado</td><td class="zh-cell">键盘</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Voy a clase en bicicleta.</p>
-                            <p class="zh-sent">我骑自行车去上课。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Cuidado con ese clavo.</p>
-                            <p class="zh-sent">小心那个钉子。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- FL -->
-            <details>
-                <summary>📚 复合音节：Fl</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Fla</span><span>Fle</span><span>Fli</span><span>Flo</span><span>Flu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🌸</td><td class="es-cell">Flor</td><td class="zh-cell">花</td>
-                                <td class="emoji-cell">🪈</td><td class="es-cell">Flauta</td><td class="zh-cell">长笛</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🏹</td><td class="es-cell">Flecha</td><td class="zh-cell">箭</td>
-                                <td class="emoji-cell">🦩</td><td class="es-cell">Flamenco</td><td class="zh-cell">火烈鸟</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El flamenco está junto a la flor.</p>
-                            <p class="zh-sent">火烈鸟在花朵旁边。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Mi amigo toca la flauta.</p>
-                            <p class="zh-sent">我的朋友吹长笛。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- GL -->
-            <details>
-                <summary>📚 复合音节：Gl</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Gla</span><span>Gle</span><span>Gli</span><span>Glo</span><span>Glu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🎈</td><td class="es-cell">Globo</td><td class="zh-cell">气球</td>
-                                <td class="emoji-cell">⛪</td><td class="es-cell">Iglesia</td><td class="zh-cell">教堂</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">📏</td><td class="es-cell">Regla</td><td class="zh-cell">尺子</td>
-                                <td class="emoji-cell">🧊</td><td class="es-cell">Iglú</td><td class="zh-cell">冰屋</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El globo rojo vuela alto.</p>
-                            <p class="zh-sent">红色的气球飞得很高。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Dibuja una línea con la regla.</p>
-                            <p class="zh-sent">用尺子画一条线。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- ================= Parte 2: Sílabas Inversas y Diptongos ================= -->
-            <div class="category-divider">
-                <h2>📚 Sílabas Inversas 反向音节 (Parte 2)</h2>
-            </div>
-
-            <!-- AS/ES/IS/OS/US -->
-            <details>
-                <summary>📚 反向音节：As, Es, Is, Os, Us</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>As</span><span>Es</span><span>Is</span><span>Os</span><span>Us</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🏝️</td><td class="es-cell">Isla</td><td class="zh-cell">岛屿</td>
-                                <td class="emoji-cell">⭐</td><td class="es-cell">Estrella</td><td class="zh-cell">星星</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🧹</td><td class="es-cell">Escoba</td><td class="zh-cell">扫帚</td>
-                                <td class="emoji-cell">🚌</td><td class="es-cell">Autobús</td><td class="zh-cell">公交车</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">La estrella brilla en la isla.</p>
-                            <p class="zh-sent">星星在岛屿上闪耀。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Yo voy en autobús.</p>
-                            <p class="zh-sent">我坐公交车去。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AL/EL/IL/OL/UL -->
-            <details>
-                <summary>📚 反向音节：Al, El, Il, Ol, Ul</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Al</span><span>El</span><span>Il</span><span>Ol</span><span>Ul</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">☀️</td><td class="es-cell">Sol</td><td class="zh-cell">太阳</td>
-                                <td class="emoji-cell">🐌</td><td class="es-cell">Caracol</td><td class="zh-cell">蜗牛</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🐙</td><td class="es-cell">Pulpo</td><td class="zh-cell">章鱼</td>
-                                <td class="emoji-cell">🍰</td><td class="es-cell">Pastel</td><td class="zh-cell">蛋糕</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El caracol camina despacio.</p>
-                            <p class="zh-sent">蜗牛慢慢地走。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Me gusta comer pastel.</p>
-                            <p class="zh-sent">我喜欢吃蛋糕。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AN/EN/IN/ON/UN -->
-            <details>
-                <summary>📚 反向音节：An, En, In, On, Un</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>An</span><span>En</span><span>In</span><span>On</span><span>Un</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">📡</td><td class="es-cell">Antena</td><td class="zh-cell">天线</td>
-                                <td class="emoji-cell">🌉</td><td class="es-cell">Puente</td><td class="zh-cell">桥</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🐭</td><td class="es-cell">Ratón</td><td class="zh-cell">老鼠</td>
-                                <td class="emoji-cell">🌍</td><td class="es-cell">Mundo</td><td class="zh-cell">世界</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El ratón cruza el puente.</p>
-                            <p class="zh-sent">老鼠穿过那座桥。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Es el mejor del mundo.</p>
-                            <p class="zh-sent">这是世界上最好的。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AR/ER/IR/OR/UR -->
-            <details>
-                <summary>📚 反向音节：Ar, Er, Ir, Or, Ur</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Ar</span><span>Er</span><span>Ir</span><span>Or</span><span>Ur</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🌳</td><td class="es-cell">Árbol</td><td class="zh-cell">树</td>
-                                <td class="emoji-cell">🍴</td><td class="es-cell">Tenedor</td><td class="zh-cell">叉子</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">💻</td><td class="es-cell">Ordenador</td><td class="zh-cell">电脑</td>
-                                <td class="emoji-cell">📿</td><td class="es-cell">Collar</td><td class="zh-cell">项链</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El árbol tiene hojas verdes.</p>
-                            <p class="zh-sent">树有绿色的叶子。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Yo uso el ordenador para trabajar.</p>
-                            <p class="zh-sent">我用电脑工作。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AM/EM/IM/OM/UM -->
-            <details>
-                <summary>📚 反向音节：Am, Em, Im, Om, Um</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Am</span><span>Em</span><span>Im</span><span>Om</span><span>Um</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🔔</td><td class="es-cell">Campana</td><td class="zh-cell">钟 / 铃铛</td>
-                                <td class="emoji-cell">🚒</td><td class="es-cell">Bombero</td><td class="zh-cell">消防员</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🧲</td><td class="es-cell">Imán</td><td class="zh-cell">磁铁</td>
-                                <td class="emoji-cell">⛱️</td><td class="es-cell">Sombrilla</td><td class="zh-cell">遮阳伞</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El bombero toca la campana.</p>
-                            <p class="zh-sent">消防员敲响了钟。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">El imán atrae el metal.</p>
-                            <p class="zh-sent">磁铁吸引金属。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AC/EC/IC/OC/UC -->
-            <details>
-                <summary>📚 反向音节：Ac, Ec, Ic, Oc, Uc</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Ac</span><span>Ec</span><span>Ic</span><span>Oc</span><span>Uc</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">👨‍⚕️</td><td class="es-cell">Doctor</td><td class="zh-cell">医生</td>
-                                <td class="emoji-cell">📅</td><td class="es-cell">Octubre</td><td class="zh-cell">十月</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🌵</td><td class="es-cell">Cactus</td><td class="zh-cell">仙人掌</td>
-                                <td class="emoji-cell">🐛</td><td class="es-cell">Insecto</td><td class="zh-cell">昆虫</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El doctor trabaja en el hospital.</p>
-                            <p class="zh-sent">医生在医院工作。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Tengo un cactus en mi casa.</p>
-                            <p class="zh-sent">我家里有一盆仙人掌。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AZ/EZ/IZ/OZ/UZ -->
-            <details>
-                <summary>📚 反向音节：Az, Ez, Iz, Oz, Uz</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Az</span><span>Ez</span><span>Iz</span><span>Oz</span><span>Uz</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">✏️</td><td class="es-cell">Lápiz</td><td class="zh-cell">铅笔</td>
-                                <td class="emoji-cell">👃</td><td class="es-cell">Nariz</td><td class="zh-cell">鼻子</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🔟</td><td class="es-cell">Diez</td><td class="zh-cell">十</td>
-                                <td class="emoji-cell">💡</td><td class="es-cell">Luz</td><td class="zh-cell">光 / 灯光</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Escribe con el lápiz.</p>
-                            <p class="zh-sent">用铅笔写字。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Enciende la luz, por favor.</p>
-                            <p class="zh-sent">请开灯。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AY/EY/IY/OY/UY -->
-            <details>
-                <summary>📚 反向音节：Ay, Ey, Iy, Oy, Uy</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Ay</span><span>Ey</span><span>Iy</span><span>Oy</span><span>Uy</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">👑</td><td class="es-cell">Rey</td><td class="zh-cell">国王</td>
-                                <td class="emoji-cell">⚖️</td><td class="es-cell">Ley</td><td class="zh-cell">法律</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🐂</td><td class="es-cell">Buey</td><td class="zh-cell">公牛</td>
-                                <td class="emoji-cell">🧥</td><td class="es-cell">Jersey</td><td class="zh-cell">毛衣</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El rey tiene una corona.</p>
-                            <p class="zh-sent">国王有一顶王冠。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Hoy me pongo un jersey.</p>
-                            <p class="zh-sent">今天我穿了一件毛衣。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <div class="category-divider">
-                <h2>📚 Diptongos 二重元音 (Parte 2)</h2>
-            </div>
-
-            <!-- IA/IE/IO/UA/UE -->
-            <details>
-                <summary>📚 二重元音：Ia, Ie, Io, Ua, Ue</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Ia</span><span>Ie</span><span>Io</span><span>Ua</span><span>Ue</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🎹</td><td class="es-cell">Piano</td><td class="zh-cell">钢琴</td>
-                                <td class="emoji-cell">🧊</td><td class="es-cell">Hielo</td><td class="zh-cell">冰</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🔥</td><td class="es-cell">Fuego</td><td class="zh-cell">火</td>
-                                <td class="emoji-cell">💧</td><td class="es-cell">Agua</td><td class="zh-cell">水</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">Me gusta tocar el piano.</p>
-                            <p class="zh-sent">我喜欢弹钢琴。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Bebo agua con hielo.</p>
-                            <p class="zh-sent">我喝加冰的水。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- AI/EI/OI/AU/EU -->
-            <details>
-                <summary>📚 二重元音：Ai, Ei, Oi, Au, Eu</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Ai</span><span>Ei</span><span>Oi</span><span>Au</span><span>Eu</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🌬️</td><td class="es-cell">Aire</td><td class="zh-cell">空气</td>
-                                <td class="emoji-cell">🪮</td><td class="es-cell">Peine</td><td class="zh-cell">梳子</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🕸️</td><td class="es-cell">Jaula</td><td class="zh-cell">笼子</td>
-                                <td class="emoji-cell">🚗</td><td class="es-cell">Auto</td><td class="zh-cell">汽车</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El pájaro está en la jaula.</p>
-                            <p class="zh-sent">鸟在笼子里。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">Usa el peine para el pelo.</p>
-                            <p class="zh-sent">用梳子梳头发。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
-
-            <!-- CIA/CIE/CIO/GUA/GUO -->
-            <details>
-                <summary>📚 二重元音：Cia, Cie, Cio, Gua, Guo</summary>
-                <div class="details-content">
-                    <div class="section-title">🧩 音节组合 (Sílabas)</div>
-                    <div class="syllable-box">
-                        <span>Cia</span><span>Cie</span><span>Cio</span><span>Gua</span><span>Guo</span>
-                    </div>
-
-                    <div class="section-title">📝 词汇表 (Vocabulario)</div>
-                    <div class="table-responsive">
-                        <table>
-                            <tr>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                                <th class="emoji-cell">🖼️</th><th class="es-cell">Español</th><th class="zh-cell">中文</th>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">👮</td><td class="es-cell">Policía</td><td class="zh-cell">警察</td>
-                                <td class="emoji-cell">🌌</td><td class="es-cell">Cielo</td><td class="zh-cell">天空</td>
-                            </tr>
-                            <tr>
-                                <td class="emoji-cell">🧤</td><td class="es-cell">Guante</td><td class="zh-cell">手套</td>
-                                <td class="emoji-cell">🏺</td><td class="es-cell">Antiguo</td><td class="zh-cell">古老的</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="section-title">📖 双语例句 (Oraciones)</div>
-                    <div class="sentences-container">
-                        <div class="sentence-box">
-                            <p class="es-sent">El cielo es azul.</p>
-                            <p class="zh-sent">天空是蓝色的。</p>
-                        </div>
-                        <div class="sentence-box">
-                            <p class="es-sent">El policía ayuda a la gente.</p>
-                            <p class="zh-sent">警察帮助人们。</p>
-                        </div>
-                    </div>
-                </div>
-            </details>
+            </section>
 
         </div>
     </main>
 
+    <!-- 页脚 -->
     <footer class="footer">
-        <span>© 2026 EMSI 马德里国际中文学校 | Educación para un futuro mejor</span>
+        © 2026 EMSI 马德里国际中文学校 | Educación para un futuro mejor
     </footer>
 
+    <!-- Toast 提示 -->
+    <div id="toast" class="toast"></div>
+
+    <script>
+        /* =========================================================
+           1. 全部 27 个西语字母手工精校笔画库
+              四线三格规范：顶线 T=45, 中线 M=115, 基线 B=185, 下线 D=255
+              仅使用绝对 M / L / C 命令，支持精确平移与起止点提取
+           ========================================================= */
+        const VOWELS = new Set(['a', 'e', 'i', 'o', 'u']);
+
+        const LETTER_STROKES = {
+            a: {
+                label: 'a / A',
+                tip: '小写占中格，先逆时针绕圆再写右侧竖画；大写占上中两格，先左斜、再右斜、最后中间横连。',
+                lower: { w: 76, strokes: [
+                    { name: '逆时针绕圆', d: 'M 62 130 C 52 112 12 115 12 150 C 12 185 52 188 62 170' },
+                    { name: '右侧竖画收笔', d: 'M 64 115 L 64 185' }
+                ]},
+                upper: { w: 96, strokes: [
+                    { name: '左上向左下斜', d: 'M 48 45 L 10 185' },
+                    { name: '左上向右下斜', d: 'M 48 45 L 86 185' },
+                    { name: '中间横连', d: 'M 22 142 L 74 142' }
+                ]}
+            },
+            b: {
+                label: 'b / B',
+                tip: '小写占上中两格，先写左侧长竖，再写右侧饱满圆肚；大写先左竖，再依次写上半圆和下半圆。',
+                lower: { w: 76, strokes: [
+                    { name: '左侧长竖', d: 'M 14 45 L 14 185' },
+                    { name: '右侧圆肚', d: 'M 14 134 C 24 112 66 115 66 150 C 66 185 24 188 14 166' }
+                ]},
+                upper: { w: 84, strokes: [
+                    { name: '左侧长竖', d: 'M 14 45 L 14 185' },
+                    { name: '上半圆', d: 'M 14 45 L 44 45 C 74 45 74 112 44 112 L 14 112' },
+                    { name: '下半圆', d: 'M 14 112 L 48 112 C 80 112 80 185 48 185 L 14 185' }
+                ]}
+            },
+            c: {
+                label: 'c / C',
+                tip: '大小写均由一笔逆时针半圆弧完成，起笔在右上、收笔在右下，注意开口清晰。',
+                lower: { w: 70, strokes: [
+                    { name: '逆时针半圆弧', d: 'M 60 130 C 48 110 12 115 12 150 C 12 185 48 190 60 170' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '逆时针大弧', d: 'M 78 68 C 62 40 12 45 12 115 C 12 185 62 190 78 162' }
+                ]}
+            },
+            d: {
+                label: 'd / D',
+                tip: '小写先写左侧圆肚，再从顶线直下写右侧长竖（注意与 b 区分）；大写先左竖，再一笔写右侧大弧。',
+                lower: { w: 76, strokes: [
+                    { name: '左侧圆肚', d: 'M 62 132 C 52 112 12 115 12 150 C 12 185 52 188 62 168' },
+                    { name: '右侧长竖', d: 'M 64 45 L 64 185' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '左侧长竖', d: 'M 14 45 L 14 185' },
+                    { name: '右侧大弧', d: 'M 14 45 L 36 45 C 84 45 84 185 36 185 L 14 185' }
+                ]}
+            },
+            e: {
+                label: 'e / E',
+                tip: '小写从中横向右起笔，顺势逆时针绕圈至右下停笔；大写先左竖，再自上而下写三横。',
+                lower: { w: 74, strokes: [
+                    { name: '中横向右再逆时针绕圈', d: 'M 14 148 L 64 148 C 64 114 12 112 12 150 C 12 186 52 188 62 172' }
+                ]},
+                upper: { w: 80, strokes: [
+                    { name: '左侧长竖', d: 'M 16 45 L 16 185' },
+                    { name: '上横', d: 'M 16 45 L 70 45' },
+                    { name: '中横', d: 'M 16 113 L 62 113' },
+                    { name: '下横', d: 'M 16 185 L 72 185' }
+                ]}
+            },
+            f: {
+                label: 'f / F',
+                tip: '小写从顶部略向右弯钩起笔，直下至基线，再在中线加横；大写先左竖，再写上横与中横。',
+                lower: { w: 58, strokes: [
+                    { name: '顶部弯钩直下至基线', d: 'M 50 52 C 36 42 24 48 24 72 L 24 185' },
+                    { name: '中线横画', d: 'M 10 115 L 48 115' }
+                ]},
+                upper: { w: 76, strokes: [
+                    { name: '左侧长竖', d: 'M 16 45 L 16 185' },
+                    { name: '上横', d: 'M 16 45 L 68 45' },
+                    { name: '中横', d: 'M 16 113 L 60 113' }
+                ]}
+            },
+            g: {
+                label: 'g / G',
+                tip: '小写占中下两格，先逆时针绕圆，再从右侧竖画下延至下线向左弯钩；大写先写大弧上折，再加中间短横。',
+                lower: { w: 76, strokes: [
+                    { name: '逆时针绕圆', d: 'M 62 132 C 52 112 12 115 12 150 C 12 185 52 188 62 168' },
+                    { name: '右侧竖画下延弯钩', d: 'M 64 115 L 64 228 C 64 256 24 258 14 240' }
+                ]},
+                upper: { w: 92, strokes: [
+                    { name: '逆时针大弧上折', d: 'M 78 68 C 62 40 12 45 12 115 C 12 185 64 190 80 162 L 80 120' },
+                    { name: '中间短横', d: 'M 50 120 L 80 120' }
+                ]}
+            },
+            h: {
+                label: 'h / H',
+                tip: '小写先写左侧长竖，再写右肩拱形下竖至基线；大写先左竖、再右竖，最后中间横连。',
+                lower: { w: 74, strokes: [
+                    { name: '左侧长竖', d: 'M 14 45 L 14 185' },
+                    { name: '右肩拱形下竖', d: 'M 14 142 C 20 114 62 114 62 142 L 62 185' }
+                ]},
+                upper: { w: 84, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '右竖', d: 'M 70 45 L 70 185' },
+                    { name: '中横', d: 'M 14 113 L 70 113' }
+                ]}
+            },
+            i: {
+                label: 'i / I',
+                tip: '小写先写中格短竖，再在上方点圆点；大写先写中竖，再分别写顶横与底横。',
+                lower: { w: 38, strokes: [
+                    { name: '中线短竖', d: 'M 19 115 L 19 185' },
+                    { name: '顶部圆点', d: 'M 19 88 L 19 90' }
+                ]},
+                upper: { w: 56, strokes: [
+                    { name: '中竖', d: 'M 28 45 L 28 185' },
+                    { name: '顶横', d: 'M 12 45 L 44 45' },
+                    { name: '底横', d: 'M 12 185 L 44 185' }
+                ]}
+            },
+            j: {
+                label: 'j / J',
+                tip: '小写从中线直下伸入下格向左弯钩，最后点顶部圆点；大写先写长竖左弯钩，再补顶横。',
+                lower: { w: 50, strokes: [
+                    { name: '中线竖画下延左钩', d: 'M 34 115 L 34 226 C 34 252 16 256 8 244' },
+                    { name: '顶部圆点', d: 'M 34 88 L 34 90' }
+                ]},
+                upper: { w: 72, strokes: [
+                    { name: '长竖左弯钩', d: 'M 54 45 L 54 152 C 54 185 16 188 12 162' },
+                    { name: '顶横', d: 'M 30 45 L 66 45' }
+                ]}
+            },
+            k: {
+                label: 'k / K',
+                tip: '大小写均为三笔：先左长竖，再从右上斜向左中，最后由中斜向右下收笔。',
+                lower: { w: 70, strokes: [
+                    { name: '左侧长竖', d: 'M 14 45 L 14 185' },
+                    { name: '右上斜向左中', d: 'M 58 116 L 16 154' },
+                    { name: '中斜向右下', d: 'M 30 142 L 60 185' }
+                ]},
+                upper: { w: 82, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '右上斜向左中', d: 'M 70 45 L 16 122' },
+                    { name: '中斜向右下', d: 'M 34 98 L 72 185' }
+                ]}
+            },
+            l: {
+                label: 'l / L',
+                tip: '小写单笔从顶线直下至基线；大写先写左竖，再在基线上向右写底横。',
+                lower: { w: 38, strokes: [
+                    { name: '单笔长竖', d: 'M 19 45 L 19 185' }
+                ]},
+                upper: { w: 74, strokes: [
+                    { name: '左竖', d: 'M 16 45 L 16 185' },
+                    { name: '底横', d: 'M 16 185 L 66 185' }
+                ]}
+            },
+            m: {
+                label: 'm / M',
+                tip: '小写占中格，先短竖再连续写两个等宽拱门；大写占上中两格，四笔依次完成左右竖与中间折角。',
+                lower: { w: 108, strokes: [
+                    { name: '左短竖', d: 'M 12 115 L 12 185' },
+                    { name: '第一个拱门', d: 'M 12 138 C 18 114 54 114 54 140 L 54 185' },
+                    { name: '第二个拱门', d: 'M 54 138 C 60 114 96 114 96 140 L 96 185' }
+                ]},
+                upper: { w: 108, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '左斜下', d: 'M 14 45 L 54 145' },
+                    { name: '右斜上', d: 'M 54 145 L 94 45' },
+                    { name: '右竖', d: 'M 94 45 L 94 185' }
+                ]}
+            },
+            n: {
+                label: 'n / N',
+                tip: '小写占中格，先短竖再写一个右拱门；大写先左竖、再从左上斜向右下、最后写右竖。',
+                lower: { w: 74, strokes: [
+                    { name: '左短竖', d: 'M 14 115 L 14 185' },
+                    { name: '右拱门', d: 'M 14 140 C 20 114 62 114 62 142 L 62 185' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '斜线向右下', d: 'M 14 45 L 74 185' },
+                    { name: '右竖', d: 'M 74 45 L 74 185' }
+                ]}
+            },
+            'ñ': {
+                label: 'ñ / Ñ',
+                tip: '西语特色字母！先按 n / N 的笔顺写主体，最后一笔在顶部加上波浪号（virgulilla）。',
+                lower: { w: 74, strokes: [
+                    { name: '左短竖', d: 'M 14 115 L 14 185' },
+                    { name: '右拱门', d: 'M 14 140 C 20 114 62 114 62 142 L 62 185' },
+                    { name: '顶部波浪号 (virgulilla)', d: 'M 16 94 C 26 80 48 104 60 90' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '左竖', d: 'M 14 54 L 14 185' },
+                    { name: '斜线向右下', d: 'M 14 54 L 74 185' },
+                    { name: '右竖', d: 'M 74 54 L 74 185' },
+                    { name: '顶部波浪号 (virgulilla)', d: 'M 20 34 C 34 18 56 46 70 30' }
+                ]}
+            },
+            o: {
+                label: 'o / O',
+                tip: '大小写均为一笔逆时针绕整圆，最后精准回到起笔点闭合停笔（图中显示绿底红圈）。',
+                lower: { w: 76, strokes: [
+                    { name: '逆时针绕整圆回起点停笔', d: 'M 38 115 C 6 115 6 185 38 185 C 70 185 70 115 38 115' }
+                ]},
+                upper: { w: 96, strokes: [
+                    { name: '逆时针绕大圆回起点停笔', d: 'M 48 45 C 4 45 4 185 48 185 C 92 185 92 45 48 45' }
+                ]}
+            },
+            p: {
+                label: 'p / P',
+                tip: '小写占中下两格，先写左侧下延竖，再写右侧圆肚；大写占上中两格，先左竖再写上半圆。',
+                lower: { w: 76, strokes: [
+                    { name: '左侧下延竖', d: 'M 14 115 L 14 252' },
+                    { name: '右侧圆肚', d: 'M 14 134 C 24 112 66 115 66 150 C 66 185 24 188 14 166' }
+                ]},
+                upper: { w: 82, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '上半圆', d: 'M 14 45 L 44 45 C 76 45 76 118 44 118 L 14 118' }
+                ]}
+            },
+            q: {
+                label: 'q / Q',
+                tip: '小写先写左侧圆肚，再写右侧下延竖至下线（注意与 p 区分）；大写先逆时针绕大圆，再加右下斜尾巴。',
+                lower: { w: 76, strokes: [
+                    { name: '左侧圆肚', d: 'M 62 132 C 52 112 12 115 12 150 C 12 185 52 188 62 168' },
+                    { name: '右侧下延竖', d: 'M 64 115 L 64 252' }
+                ]},
+                upper: { w: 96, strokes: [
+                    { name: '逆时针绕大圆', d: 'M 48 45 C 4 45 4 185 48 185 C 92 185 92 45 48 45' },
+                    { name: '右下斜尾巴', d: 'M 56 152 L 86 192' }
+                ]}
+            },
+            r: {
+                label: 'r / R',
+                tip: '小写先写左短竖，再在右肩起笔写小弧；大写先左竖、上半圆，最后写右下斜腿。',
+                lower: { w: 56, strokes: [
+                    { name: '左短竖', d: 'M 14 115 L 14 185' },
+                    { name: '右肩小弧', d: 'M 14 140 C 20 116 40 114 50 124' }
+                ]},
+                upper: { w: 86, strokes: [
+                    { name: '左竖', d: 'M 14 45 L 14 185' },
+                    { name: '上半圆', d: 'M 14 45 L 44 45 C 76 45 76 116 44 116 L 14 116' },
+                    { name: '右下斜腿', d: 'M 46 116 L 76 185' }
+                ]}
+            },
+            s: {
+                label: 's / S',
+                tip: '大小写均为一笔流畅的 S 形曲线，从右上起笔，先向左弯再向右弯，最后在左下收笔。',
+                lower: { w: 66, strokes: [
+                    { name: '一笔S形曲线', d: 'M 56 128 C 52 112 14 112 14 132 C 14 152 58 148 58 168 C 58 188 16 188 10 172' }
+                ]},
+                upper: { w: 84, strokes: [
+                    { name: '一笔大写S形曲线', d: 'M 72 68 C 66 40 14 42 14 78 C 14 114 74 112 74 150 C 74 188 16 190 10 162' }
+                ]}
+            },
+            t: {
+                label: 't / T',
+                tip: '小写先写竖弯小钩（起笔在上格偏下），再在中线加横；大写先写顶横，再写中竖。',
+                lower: { w: 58, strokes: [
+                    { name: '竖弯小钩', d: 'M 28 65 L 28 170 C 28 186 42 188 52 182' },
+                    { name: '中线横画', d: 'M 10 115 L 48 115' }
+                ]},
+                upper: { w: 84, strokes: [
+                    { name: '顶横', d: 'M 10 45 L 74 45' },
+                    { name: '中竖', d: 'M 42 45 L 42 185' }
+                ]}
+            },
+            u: {
+                label: 'u / U',
+                tip: '小写占中格，先写 U 形弧线，再补右侧短竖收笔；大写占上中两格，一笔完成大写 U 形。',
+                lower: { w: 74, strokes: [
+                    { name: 'U形向下右弯向上', d: 'M 14 115 L 14 162 C 14 188 56 188 62 162' },
+                    { name: '右侧短竖收笔', d: 'M 62 115 L 62 185' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '一笔大写U形', d: 'M 14 45 L 14 145 C 14 190 74 190 74 145 L 74 45' }
+                ]}
+            },
+            v: {
+                label: 'v / V',
+                tip: '大小写均为一笔 V 形折线，从左上斜向下至基线折点，再斜向右上停笔。',
+                lower: { w: 72, strokes: [
+                    { name: '一笔V形折线', d: 'M 10 115 L 36 185 L 62 115' }
+                ]},
+                upper: { w: 92, strokes: [
+                    { name: '一笔大写V形折线', d: 'M 10 45 L 46 185 L 82 45' }
+                ]}
+            },
+            w: {
+                label: 'w / W',
+                tip: '大小写均由左右两个相连的 V 形组成，注意中间折点保持对称平衡。',
+                lower: { w: 104, strokes: [
+                    { name: '左侧V形', d: 'M 10 115 L 30 185 L 52 126' },
+                    { name: '右侧V形', d: 'M 52 126 L 74 185 L 94 115' }
+                ]},
+                upper: { w: 120, strokes: [
+                    { name: '左侧大V', d: 'M 10 45 L 34 185 L 60 85' },
+                    { name: '右侧大V', d: 'M 60 85 L 86 185 L 110 45' }
+                ]}
+            },
+            x: {
+                label: 'x / X',
+                tip: '大小写均为两笔交叉斜线：先左上向右下斜，再右上向左下斜，交叉于正中。',
+                lower: { w: 68, strokes: [
+                    { name: '左上向右下斜', d: 'M 12 115 L 56 185' },
+                    { name: '右上向左下斜', d: 'M 56 115 L 12 185' }
+                ]},
+                upper: { w: 88, strokes: [
+                    { name: '左上向右下斜', d: 'M 12 45 L 76 185' },
+                    { name: '右上向左下斜', d: 'M 76 45 L 12 185' }
+                ]}
+            },
+            y: {
+                label: 'y / Y',
+                tip: '小写占中下两格，先短斜再写长斜直达下线；大写先写左右两短斜汇于中心，再向下写中竖。',
+                lower: { w: 72, strokes: [
+                    { name: '左上向右下短斜', d: 'M 12 115 L 36 182' },
+                    { name: '右上向左下长斜下延', d: 'M 60 115 L 11 252' }
+                ]},
+                upper: { w: 86, strokes: [
+                    { name: '左上斜向中心', d: 'M 10 45 L 43 118' },
+                    { name: '右上斜向中心', d: 'M 76 45 L 43 118' },
+                    { name: '中心向下竖画', d: 'M 43 118 L 43 185' }
+                ]}
+            },
+            z: {
+                label: 'z / Z',
+                tip: '大小写均为一笔 Z 形折线：先上横、再斜向左下、最后下横收笔。',
+                lower: { w: 66, strokes: [
+                    { name: '一笔Z形折线', d: 'M 12 115 L 56 115 L 12 185 L 56 185' }
+                ]},
+                upper: { w: 86, strokes: [
+                    { name: '一笔大写Z形折线', d: 'M 12 45 L 74 45 L 12 185 L 74 185' }
+                ]}
+            }
+        };
+
+        const LETTER_ORDER = [
+            'a','b','c','d','e','f','g','h','i','j','k','l','m',
+            'n','ñ','o','p','q','r','s','t','u','v','w','x','y','z'
+        ];
+
+        /* =========================================================
+           2. 音节分组数据（完整保留原页面全部音节）
+           ========================================================= */
+        const GROUPS = {
+            compuestas: [
+                { key: 'Br', items: ['Bra', 'Bre', 'Bri', 'Bro', 'Bru'] },
+                { key: 'Pr', items: ['Pra', 'Pre', 'Pri', 'Pro', 'Pru'] },
+                { key: 'Cr', items: ['Cra', 'Cre', 'Cri', 'Cro', 'Cru'] },
+                { key: 'Fr', items: ['Fra', 'Fre', 'Fri', 'Fro', 'Fru'] },
+                { key: 'Gr', items: ['Gra', 'Gre', 'Gri', 'Gro', 'Gru'] },
+                { key: 'Tr', items: ['Tra', 'Tre', 'Tri', 'Tro', 'Tru'] },
+                { key: 'Dr', items: ['Dra', 'Dre', 'Dri', 'Dro', 'Dru'] },
+                { key: 'Bl', items: ['Bla', 'Ble', 'Bli', 'Blo', 'Blu'] },
+                { key: 'Pl', items: ['Pla', 'Ple', 'Pli', 'Plo', 'Plu'] },
+                { key: 'Cl', items: ['Cla', 'Cle', 'Cli', 'Clo', 'Clu'] },
+                { key: 'Fl', items: ['Fla', 'Fle', 'Fli', 'Flo', 'Flu'] },
+                { key: 'Gl', items: ['Gla', 'Gle', 'Gli', 'Glo', 'Glu'] }
+            ],
+            inversas: [
+                { key: 'S系', items: ['As', 'Es', 'Is', 'Os', 'Us'] },
+                { key: 'L系', items: ['Al', 'El', 'Il', 'Ol', 'Ul'] },
+                { key: 'N系', items: ['An', 'En', 'In', 'On', 'Un'] },
+                { key: 'R系', items: ['Ar', 'Er', 'Ir', 'Or', 'Ur'] },
+                { key: 'M系', items: ['Am', 'Em', 'Im', 'Om', 'Um'] },
+                { key: 'C系', items: ['Ac', 'Ec', 'Ic', 'Oc', 'Uc'] },
+                { key: 'Z系', items: ['Az', 'Ez', 'Iz', 'Oz', 'Uz'] },
+                { key: 'Y系', items: ['Ay', 'Ey', 'Iy', 'Oy', 'Uy'] }
+            ],
+            diptongos: [
+                { key: '组1', items: ['Ia', 'Ie', 'Io', 'Ua', 'Ue'] },
+                { key: '组2', items: ['Ai', 'Ei', 'Oi', 'Au', 'Eu'] },
+                { key: '组3', items: ['Cia', 'Cie', 'Cio', 'Gua', 'Guo'] }
+            ]
+        };
+
+        /* =========================================================
+           3. 各模式独立状态管理（切换标签绝不串音节）
+           ========================================================= */
+        const state = {
+            mode: 'letters',
+            letterKey: 'a',
+            letterCase: 'lower',     // 'lower' | 'upper' | 'both'
+            syllableCase: 'cap',     // 'cap' | 'lower'
+            tabState: {
+                compuestas: { groupKey: 'Br', syl: 'Bra' },
+                inversas:   { groupKey: 'S系', syl: 'As' },
+                diptongos:  { groupKey: '组1', syl: 'Ia' }
+            },
+            slow: false,
+            loop: false,
+            stepCursor: 0,
+            animTimer: null,
+            rafId: null
+        };
+
+        /* =========================================================
+           4. 精确 SVG 路径平移与端点解析工具（彻底修复三次贝塞尔偏移）
+           ========================================================= */
+        function shiftPath(d, dx) {
+            const tokens = d.match(/[MLC]|-?\d*\.?\d+/g);
+            if (!tokens) return d;
+            const out = [];
+            let isX = true;
+            for (const tok of tokens) {
+                if (/^[MLC]$/.test(tok)) {
+                    out.push(tok);
+                    isX = true;
+                } else {
+                    const num = parseFloat(tok);
+                    out.push(isX ? +(num + dx).toFixed(2) : num);
+                    isX = !isX;
+                }
+            }
+            return out.join(' ');
+        }
+
+        function getPathEndpoints(d) {
+            const nums = d.match(/-?\d*\.?\d+/g);
+            if (!nums || nums.length < 2) {
+                return { start: [0, 0], stop: [0, 0] };
+            }
+            return {
+                start: [parseFloat(nums[0]), parseFloat(nums[1])],
+                stop: [parseFloat(nums[nums.length - 2]), parseFloat(nums[nums.length - 1])]
+            };
+        }
+
+        function clearTimers() {
+            if (state.animTimer) {
+                clearTimeout(state.animTimer);
+                state.animTimer = null;
+            }
+            if (state.rafId) {
+                cancelAnimationFrame(state.rafId);
+                state.rafId = null;
+            }
+        }
+
+        /* =========================================================
+           5. 动态居中布局与笔画序列生成
+           ========================================================= */
+        function formatSyllableDisplay(rawSyl) {
+            if (state.syllableCase === 'lower') {
+                return rawSyl.toLowerCase();
+            }
+            return rawSyl.charAt(0).toUpperCase() + rawSyl.slice(1).toLowerCase();
+        }
+
+        function getCurrentTargetText() {
+            if (state.mode === 'letters') {
+                const k = state.letterKey;
+                if (state.letterCase === 'upper') return k.toUpperCase();
+                if (state.letterCase === 'both') return `${k.toUpperCase()} ${k}`;
+                return k;
+            }
+            return formatSyllableDisplay(state.tabState[state.mode].syl);
+        }
+
+        function getActiveStrokes() {
+            const sequence = [];
+            let gap = 16;
+
+            if (state.mode === 'letters') {
+                const def = LETTER_STROKES[state.letterKey];
+                if (state.letterCase === 'lower') {
+                    sequence.push({ glyph: def.lower, ch: state.letterKey, isUpper: false, tag: '' });
+                } else if (state.letterCase === 'upper') {
+                    sequence.push({ glyph: def.upper, ch: state.letterKey.toUpperCase(), isUpper: true, tag: '' });
+                } else {
+                    gap = 46;
+                    sequence.push({ glyph: def.upper, ch: state.letterKey.toUpperCase(), isUpper: true, tag: '大写·' });
+                    sequence.push({ glyph: def.lower, ch: state.letterKey, isUpper: false, tag: '小写·' });
+                }
+            } else {
+                const text = formatSyllableDisplay(state.tabState[state.mode].syl);
+                gap = 14;
+                Array.from(text).forEach((ch, idx) => {
+                    const lowKey = ch.toLowerCase();
+                    const def = LETTER_STROKES[lowKey] || LETTER_STROKES.a;
+                    const isUpper = (state.syllableCase === 'cap' && idx === 0);
+                    sequence.push({
+                        glyph: isUpper ? def.upper : def.lower,
+                        ch,
+                        isUpper,
+                        tag: `「${ch}」`
+                    });
+                });
+            }
+
+            // 计算总宽并居中于 600px 画布（避开左侧 50px 文字标签区，视觉中心约 315）
+            const totalW = sequence.reduce((sum, item) => sum + item.glyph.w, 0) + gap * (sequence.length - 1);
+            let cursorX = (600 - totalW) / 2 + 12;
+
+            const strokes = [];
+            sequence.forEach(item => {
+                item.glyph.strokes.forEach(s => {
+                    const shiftedD = shiftPath(s.d, cursorX);
+                    const { start, stop } = getPathEndpoints(shiftedD);
+                    strokes.push({
+                        name: item.tag ? `${item.tag} ${s.name}` : s.name,
+                        d: shiftedD,
+                        start,
+                        stop
+                    });
+                });
+                cursorX += item.glyph.w + gap;
+            });
+
+            return strokes;
+        }
+
+        /* =========================================================
+           6. 渲染底稿、起止点标记、方向箭头与动画播放
+           ========================================================= */
+        function drawGhost(strokes) {
+            const ghostLayer = document.getElementById('ghostLayer');
+            ghostLayer.innerHTML = strokes.map(s =>
+                `<path d="${s.d}" fill="none" stroke="#1a4a8e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />`
+            ).join('');
+        }
+
+        function renderMarkers(strokes, activeIndex = -1) {
+            const markersLayer = document.getElementById('markersLayer');
+            markersLayer.innerHTML = '';
+
+            strokes.forEach((s, i) => {
+                const isActive = (i === activeIndex);
+                const [sx, sy] = s.start;
+                const [ex, ey] = s.stop;
+                const isClosed = Math.hypot(sx - ex, sy - ey) < 12;
+
+                // 1) 闭合回起点停笔（如 o / O / Q）：在绿色起点外画醒目红色外环
+                if (isClosed) {
+                    const outerRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    outerRing.setAttribute('cx', sx);
+                    outerRing.setAttribute('cy', sy);
+                    outerRing.setAttribute('r', isActive ? 14 : 11.5);
+                    outerRing.setAttribute('fill', 'none');
+                    outerRing.setAttribute('stroke', '#dc2626');
+                    outerRing.setAttribute('stroke-width', '3');
+                    markersLayer.appendChild(outerRing);
+                } else {
+                    // 2) 非闭合笔画：单独绘制红色停笔点
+                    const stopCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    stopCircle.setAttribute('cx', ex);
+                    stopCircle.setAttribute('cy', ey);
+                    stopCircle.setAttribute('r', isActive ? 7.5 : 5.5);
+                    stopCircle.setAttribute('fill', '#ffffff');
+                    stopCircle.setAttribute('stroke', '#dc2626');
+                    stopCircle.setAttribute('stroke-width', '3');
+                    markersLayer.appendChild(stopCircle);
+                }
+
+                // 3) 绿色起笔点 + 居中笔顺序号
+                const startCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                startCircle.setAttribute('cx', sx);
+                startCircle.setAttribute('cy', sy);
+                startCircle.setAttribute('r', isActive ? 10 : 8);
+                startCircle.setAttribute('fill', '#16a34a');
+                startCircle.setAttribute('stroke', '#ffffff');
+                startCircle.setAttribute('stroke-width', '2');
+                markersLayer.appendChild(startCircle);
+
+                const numText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                numText.setAttribute('x', sx);
+                numText.setAttribute('y', sy + 3.8);
+                numText.setAttribute('text-anchor', 'middle');
+                numText.setAttribute('font-size', isActive ? '11' : '9.5');
+                numText.setAttribute('font-weight', '800');
+                numText.setAttribute('fill', '#ffffff');
+                numText.textContent = String(i + 1);
+                markersLayer.appendChild(numText);
+            });
+        }
+
+        function drawDirectionArrow(pathEl, totalLen) {
+            const arrowLayer = document.getElementById('arrowLayer');
+            arrowLayer.innerHTML = '';
+            if (!pathEl || totalLen <= 25) return;
+
+            const p1 = pathEl.getPointAtLength(totalLen * 0.18);
+            const p2 = pathEl.getPointAtLength(totalLen * 0.22);
+            const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+
+            const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            arrow.setAttribute('points', '-6,-5 7,0 -6,5 -3,0');
+            arrow.setAttribute('fill', '#f59e0b');
+            arrow.setAttribute('stroke', '#92400e');
+            arrow.setAttribute('stroke-width', '1');
+            arrow.setAttribute('transform', `translate(${p1.x.toFixed(1)}, ${p1.y.toFixed(1)}) rotate(${angle.toFixed(1)})`);
+            arrowLayer.appendChild(arrow);
+        }
+
+        function renderGuidePanel(strokes, activeIndex = -1) {
+            const badgeEl = document.getElementById('currentTargetBadge');
+            const titleEl = document.getElementById('guideTitle');
+            const sumEl = document.getElementById('guideSummary');
+            const listEl = document.getElementById('strokeStepsList');
+
+            const targetText = getCurrentTargetText();
+            badgeEl.textContent = `当前：${targetText}`;
+
+            if (state.mode === 'letters') {
+                const def = LETTER_STROKES[state.letterKey];
+                titleEl.textContent = `字母 ${def.label} 书写要点`;
+                sumEl.textContent = def.tip;
+            } else {
+                titleEl.textContent = `音节「${targetText}」连写要点`;
+                sumEl.textContent = `按从左到右顺序依次书写「${targetText}」的每一个字母。观察绿色带序号起笔点、金色行笔方向箭头与红色停笔点，保持字母平稳贴合基线。`;
+            }
+
+            listEl.innerHTML = strokes.map((s, i) => `
+                <div class="stroke-step-item ${i === activeIndex ? 'active' : ''}" onclick="playSingleStroke(${i})">
+                    <span style="display:flex;align-items:center;">
+                        <span class="step-num">${i + 1}</span>
+                        <span>${s.name}</span>
+                    </span>
+                    <span class="step-play-tag">▶ 单笔</span>
+                </div>
+            `).join('');
+        }
+
+        function animateStrokeIndex(strokes, index, onComplete) {
+            clearTimers();
+            const doneLayer = document.getElementById('doneStrokesLayer');
+            const activeLayer = document.getElementById('activeStrokeLayer');
+            const arrowLayer = document.getElementById('arrowLayer');
+            const penTip = document.getElementById('penTip');
+
+            doneLayer.innerHTML = strokes.slice(0, index).map(s =>
+                `<path d="${s.d}" fill="none" stroke="#1a4a8e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />`
+            ).join('');
+
+            const stroke = strokes[index];
+            if (!stroke) {
+                activeLayer.innerHTML = '';
+                arrowLayer.innerHTML = '';
+                penTip.setAttribute('cx', -50);
+                penTip.setAttribute('cy', -50);
+                renderMarkers(strokes, -1);
+                renderGuidePanel(strokes, -1);
+                if (onComplete) onComplete();
+                return;
+            }
+
+            renderMarkers(strokes, index);
+            renderGuidePanel(strokes, index);
+
+            activeLayer.innerHTML = `<path id="animPath" d="${stroke.d}" fill="none" stroke="#e11d48" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />`;
+            const pathEl = document.getElementById('animPath');
+            const totalLen = Math.max(1, pathEl.getTotalLength());
+            drawDirectionArrow(pathEl, totalLen);
+
+            pathEl.style.strokeDasharray = totalLen;
+            pathEl.style.strokeDashoffset = totalLen;
+
+            // 极短笔画（如 i / j 的点）缩短动画时长
+            const baseDuration = totalLen < 12 ? 260 : (state.slow ? 1250 : 650);
+            const startTime = performance.now();
+
+            function frame(now) {
+                const progress = Math.min(1, (now - startTime) / baseDuration);
+                pathEl.style.strokeDashoffset = totalLen * (1 - progress);
+                const pt = pathEl.getPointAtLength(totalLen * progress);
+                penTip.setAttribute('cx', pt.x);
+                penTip.setAttribute('cy', pt.y);
+
+                if (progress < 1) {
+                    state.rafId = requestAnimationFrame(frame);
+                } else {
+                    if (onComplete) onComplete();
+                }
+            }
+            state.rafId = requestAnimationFrame(frame);
+        }
+
+        function playAllStrokes() {
+            clearTimers();
+            const strokes = getActiveStrokes();
+            drawGhost(strokes);
+            let i = 0;
+
+            const run = () => {
+                if (i >= strokes.length) {
+                    animateStrokeIndex(strokes, strokes.length, () => {
+                        if (state.loop) {
+                            state.animTimer = setTimeout(() => playAllStrokes(), state.slow ? 1100 : 750);
+                        }
+                    });
+                    return;
+                }
+                animateStrokeIndex(strokes, i, () => {
+                    i++;
+                    state.animTimer = setTimeout(run, state.slow ? 420 : 200);
+                });
+            };
+            run();
+        }
+
+        function playNextStroke() {
+            clearTimers();
+            const strokes = getActiveStrokes();
+            drawGhost(strokes);
+            if (state.stepCursor >= strokes.length) state.stepCursor = 0;
+            const current = state.stepCursor;
+            state.stepCursor = (state.stepCursor + 1) % strokes.length;
+            animateStrokeIndex(strokes, current);
+        }
+
+        function playSingleStroke(idx) {
+            clearTimers();
+            const strokes = getActiveStrokes();
+            state.stepCursor = idx;
+            drawGhost(strokes);
+            animateStrokeIndex(strokes, idx);
+        }
+
+        /* =========================================================
+           7. 语音朗读与控制开关
+           ========================================================= */
+        function speakCurrentTarget() {
+            if (!('speechSynthesis' in window)) {
+                showToast('当前浏览器不支持语音朗读');
+                return;
+            }
+            try {
+                window.speechSynthesis.cancel();
+                const text = state.mode === 'letters'
+                    ? state.letterKey
+                    : state.tabState[state.mode].syl.toLowerCase();
+                const u = new SpeechSynthesisUtterance(text);
+                u.lang = 'es-ES';
+                u.rate = 0.85;
+                window.speechSynthesis.speak(u);
+            } catch (e) {
+                showToast('语音播放失败，请检查设备音量');
+            }
+        }
+
+        function toggleSpeed() {
+            state.slow = !state.slow;
+            const btn = document.getElementById('speedBtn');
+            btn.textContent = `🐢 慢速：${state.slow ? '开' : '关'}`;
+            btn.classList.toggle('active', state.slow);
+        }
+
+        function toggleLoop() {
+            state.loop = !state.loop;
+            const btn = document.getElementById('loopBtn');
+            btn.textContent = `🔁 循环：${state.loop ? '开' : '关'}`;
+            btn.classList.toggle('active', state.loop);
+            if (state.loop) playAllStrokes();
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+        }
+
+        /* =========================================================
+           8. 模式切换、大小写切换与选择器渲染
+           ========================================================= */
+        function switchMode(mode, btn) {
+            clearTimers();
+            state.mode = mode;
+            state.stepCursor = 0;
+
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            ['letters', 'compuestas', 'inversas', 'diptongos'].forEach(m => {
+                document.getElementById(`section-${m}`).classList.toggle('hidden', m !== mode);
+            });
+
+            const isLetters = (mode === 'letters');
+            document.getElementById('letterCaseGroup').classList.toggle('hidden', !isLetters);
+            document.getElementById('syllableCaseGroup').classList.toggle('hidden', isLetters);
+
+            if (!isLetters) {
+                renderSyllableChips(mode);
+            }
+            clearTrace();
+            playAllStrokes();
+        }
+
+        function setLetterCase(caseMode, btn) {
+            clearTimers();
+            state.letterCase = caseMode;
+            state.stepCursor = 0;
+            document.querySelectorAll('#letterCaseGroup .seg-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            clearTrace();
+            playAllStrokes();
+        }
+
+        function setSyllableCase(sylCase, btn) {
+            clearTimers();
+            state.syllableCase = sylCase;
+            state.stepCursor = 0;
+            document.querySelectorAll('#syllableCaseGroup .seg-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+
+            // 同步刷新当前音节芯片的大小写显示
+            ['compuestas', 'inversas', 'diptongos'].forEach(renderSyllableChips);
+            clearTrace();
+            playAllStrokes();
+        }
+
+        function buildPickers() {
+            // 1. 27 个字母表
+            const letterPicker = document.getElementById('letterPicker');
+            letterPicker.innerHTML = LETTER_ORDER.map(k => {
+                const def = LETTER_STROKES[k];
+                const isVowel = VOWELS.has(k);
+                return `
+                    <div class="picker-card ${isVowel ? 'vowel-card' : ''} ${k === state.letterKey ? 'active' : ''}" onclick="selectLetter('${k}', this)">
+                        ${isVowel ? '<span class="vowel-badge">元音</span>' : ''}
+                        <div class="picker-glyph">${def.label}</div>
+                        <div class="picker-sub">点击演示</div>
+                    </div>
+                `;
+            }).join('');
+
+            // 2. 三大音节板块
+            ['compuestas', 'inversas', 'diptongos'].forEach(mode => {
+                const picker = document.getElementById(`${mode}Picker`);
+                const activeGroupKey = state.tabState[mode].groupKey;
+                picker.innerHTML = GROUPS[mode].map(g => `
+                    <div class="picker-card ${g.key === activeGroupKey ? 'active' : ''}" onclick="selectSyllableGroup('${mode}', '${g.key}', this)">
+                        <div class="picker-glyph">${g.key}</div>
+                        <div class="picker-sub">${g.items.join(' · ')}</div>
+                    </div>
+                `).join('');
+                renderSyllableChips(mode);
+            });
+        }
+
+        function renderSyllableChips(mode) {
+            const chips = document.getElementById(`${mode}SubChips`);
+            if (!chips) return;
+            const tab = state.tabState[mode];
+            const group = GROUPS[mode].find(g => g.key === tab.groupKey) || GROUPS[mode][0];
+            chips.innerHTML = group.items.map(rawSyl => {
+                const displaySyl = formatSyllableDisplay(rawSyl);
+                const isActive = rawSyl.toLowerCase() === tab.syl.toLowerCase();
+                return `<button type="button" class="syl-chip ${isActive ? 'active' : ''}" onclick="selectSyllable('${mode}', '${rawSyl}', this)">${displaySyl}</button>`;
+            }).join('');
+        }
+
+        function selectLetter(key, el) {
+            clearTimers();
+            state.letterKey = key;
+            state.stepCursor = 0;
+            document.querySelectorAll('#letterPicker .picker-card').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            clearTrace();
+            playAllStrokes();
+        }
+
+        function selectSyllableGroup(mode, groupKey, el) {
+            clearTimers();
+            const group = GROUPS[mode].find(g => g.key === groupKey) || GROUPS[mode][0];
+            state.tabState[mode].groupKey = group.key;
+            state.tabState[mode].syl = group.items[0];
+            state.stepCursor = 0;
+
+            document.querySelectorAll(`#${mode}Picker .picker-card`).forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderSyllableChips(mode);
+            clearTrace();
+            playAllStrokes();
+        }
+
+        function selectSyllable(mode, rawSyl, btn) {
+            clearTimers();
+            state.tabState[mode].syl = rawSyl;
+            state.stepCursor = 0;
+            btn.parentElement.querySelectorAll('.syl-chip').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            clearTrace();
+            playAllStrokes();
+        }
+
+        /* =========================================================
+           9. 描红画板（Pointer Events 统一适配鼠标与触摸屏）
+           ========================================================= */
+        const canvas = document.getElementById('traceCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function toggleTrace() {
+            const active = canvas.classList.toggle('trace-active');
+            const btn = document.getElementById('traceBtn');
+            btn.textContent = `✍️ 描红画板：${active ? '开' : '关'}`;
+            btn.classList.toggle('active', active);
+        }
+
+        function clearTrace() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        function getCanvasPoint(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                y: (e.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (!canvas.classList.contains('trace-active')) return;
+            e.preventDefault();
+            canvas.setPointerCapture(e.pointerId);
+            isDrawing = true;
+            const p = getCanvasPoint(e);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.strokeStyle = 'rgba(245, 158, 11, 0.78)';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const p = getCanvasPoint(e);
+            ctx.lineTo(p.x, p.y);
+            ctx.stroke();
+        });
+
+        function stopDrawing(e) {
+            if (!isDrawing) return;
+            isDrawing = false;
+            try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+
+        canvas.addEventListener('pointerup', stopDrawing);
+        canvas.addEventListener('pointercancel', stopDrawing);
+
+        /* =========================================================
+           10. 初始化启动
+           ========================================================= */
+        window.onload = function () {
+            buildPickers();
+            playAllStrokes();
+        };
+    </script>
 </body>
 </html>
